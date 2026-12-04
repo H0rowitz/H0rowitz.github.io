@@ -325,19 +325,20 @@ time { white-space: nowrap; }
 .dw text { font-family: var(--serif); fill: var(--ink); }
 .dw .mono { font-family: var(--mono); }
 .dw .head { font-variant-caps: all-small-caps; letter-spacing: .1em; fill: var(--grey-2); }
-.dw .g { fill: var(--grey); }
+/* Main labels inherit ink; .g is only for secondary notes, never lighter than grey-2. */
+.dw .g { fill: var(--grey-2); }
 .dw .rt, .dw .rf { fill: var(--red); }
-.dw .ink { stroke: var(--ink); stroke-width: 1.4; fill: none; }
-.dw .thin { stroke: var(--ink); stroke-width: .8; fill: none; }
+.dw .ink { stroke: var(--ink); stroke-width: 2; fill: none; }
+.dw .thin { stroke: var(--ink); stroke-width: 1.2; fill: none; }
 .dw .rthin { stroke: var(--red); stroke-width: .8; fill: none; }
-.dw .ext { stroke: var(--grey); stroke-width: .8; fill: none; }
-.dw .ext-d { stroke: var(--grey); stroke-width: .8; fill: none; stroke-dasharray: 3 3; }
-.dw .wall { stroke: var(--ink); stroke-width: 4; fill: none; }
+.dw .ext { stroke: var(--grey); stroke-width: 1; fill: none; }
+.dw .ext-d { stroke: var(--grey); stroke-width: 1; fill: none; stroke-dasharray: 4 3; }
+.dw .wall { stroke: var(--ink); stroke-width: 5; fill: none; }
 .dw .rs { stroke: var(--red); stroke-width: 2.4; fill: none; }
 .dw .rwall { stroke: var(--red); stroke-width: 6; fill: none; }
 .dw .solid { fill: var(--ink); }
 .dw .ko { fill: var(--bg); }
-.dw .box { fill: var(--bg); stroke: var(--ink); stroke-width: 1.4; }
+.dw .box { fill: var(--bg); stroke: var(--ink); stroke-width: 2; }
 .dw .hidden { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 5 3; }
 
 /* ---------- Index lists (home) ---------- */
