@@ -36,7 +36,7 @@ Tooling lives outside `site/` so it never ships:
 
 ## Deployment
 
-Deploy `site/` minus `*.preview.html`, `directions/` and `README.md`. Two files of the parent folder
+Deploy `site/` minus `*.preview.html`, `README.md` and the capture folders. `directions/*.html` is published (the essays link to the hero variants); only `directions/captures/` is excluded. Two files of the parent folder
 must stay private while P5, P10 and P11 are sealed: `predictions-wave1.md` holds their
 text and `tripwires.md` describes them closely enough to guess them. The sealed set is
 valid only as long as neither is published before the reveal date.
