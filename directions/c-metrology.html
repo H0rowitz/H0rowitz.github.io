@@ -210,6 +210,8 @@ a:active { color: var(--grey); }
 /* SVG drafting classes */
 .dw text { font-family: var(--mono); fill: var(--black); }
 .dw .lbl { font-family: var(--serif); }
+/* A mono comma fills a whole cell and reads as "10, 791"; the serif comma is narrow. */
+.dw .sep { font-family: var(--serif); }
 .dw .hl { stroke: var(--black); stroke-width: 1; fill: none; }
 .dw .thin { stroke: var(--black); stroke-width: .6; fill: none; }
 .dw .ext { stroke: var(--grey); stroke-width: .6; fill: none; }
@@ -288,7 +290,7 @@ a:active { color: var(--grey); }
         <p class="ratio" aria-hidden="true">×38<span class="u">ratio</span></p>
         <div>
           <p class="claim" id="h-claim"><span class="vh">Thirty-eight times more content. </span>Same browser profile, same IP, same page: with no window, the challenge returns <span class="m">284</span> <span class="u">char.</span> With a real window, <span class="m">10,791</span> <span class="u">char.</span></p>
-          <p class="src">The wall only opens for a browser that looks like a browser. The desk’s own measurement, logged in the woro README on 26 Nov 2026; no run file is published for this figure.</p>
+          <p class="src">The wall only opens for a browser that looks like a browser. My own measurement, logged in the woro README on 26 Nov 2026; no run file is published for this figure.</p>
           <p class="links"><a href="#essay">Read the essay</a><a href="#essay">The protocol</a></p>
         </div>
       </div>
@@ -296,7 +298,7 @@ a:active { color: var(--grey); }
       <figure class="drawing" aria-labelledby="dw-cap">
         <figcaption id="dw-cap" class="vh">Dimensioned drawing of the Turnstile trace. References held constant: A, browser profile; B, IP address. Station 1, conditions fixed. Station 2, no window: 284 characters, break, the wall. Station 3, real window: 10,791 characters. Ratio ×38. Tolerance not published, a single measurement.</figcaption>
         <!-- Wide drawing: stations on a datum line, then the two rendered
-             lengths to the same scale (720 units = 10 791 car.). -->
+             lengths to the same scale (720 units = 10,791 char.). -->
         <svg class="dw wide" viewBox="0 0 760 300" aria-hidden="true">
           <!-- datum references -->
           <rect class="datum" x="20" y="20" width="18" height="18"/><text x="29" y="33" font-size="14" text-anchor="middle">A</text>
@@ -314,7 +316,7 @@ a:active { color: var(--grey); }
           <text class="lbl redtext" x="330" y="108" font-size="14" text-anchor="middle">no window (WALL)</text>
           <circle class="datum" cx="620" cy="80" r="11"/><text x="620" y="84" font-size="13" text-anchor="middle">3</text>
           <text class="lbl" x="620" y="108" font-size="14" text-anchor="middle">real window (OK)</text>
-          <!-- part 2: 284 car. (2.6 % of 720 ≈ 19) -->
+          <!-- part 2: 284 char. (2.6 % of 720 ≈ 19) -->
           <line class="ext" x1="20" y1="140" x2="20" y2="250"/>
           <rect class="redfill" x="20" y="166" width="19" height="14"/>
           <line class="ext" x1="39" y1="150" x2="39" y2="166"/>
@@ -323,13 +325,13 @@ a:active { color: var(--grey); }
           <line class="thin" x1="39" y1="155" x2="80" y2="155"/>
           <text class="redtext" x="84" y="159" font-size="14">284</text><text class="lbl redtext" x="116" y="159" font-size="14" font-variant="small-caps">char.</text>
           <text class="lbl" x="48" y="178" font-size="13" fill="#4f4f4c">station 2</text>
-          <!-- part 3: 10 791 car. = 720 -->
+          <!-- part 3: 10,791 char. = 720 -->
           <rect class="part" x="20" y="212" width="720" height="14"/>
           <line class="ext" x1="740" y1="190" x2="740" y2="250"/>
           <line class="thin" x1="20" y1="200" x2="740" y2="200"/>
           <path class="solid" d="M20 200 l7 -3 v6z M740 200 l-7 -3 v6z"/>
           <rect x="330" y="189" width="114" height="20" fill="#f4f4f2"/>
-          <text x="352" y="204" font-size="14">10,791</text><text class="lbl" x="406" y="204" font-size="14" font-variant="small-caps">char.</text>
+          <text x="352" y="204" font-size="14">10<tspan class="sep">,</tspan>791 <tspan class="lbl" font-variant="small-caps">char.</tspan></text>
           <text class="lbl" x="28" y="242" font-size="13" fill="#4f4f4c">station 3</text>
           <!-- ratio balloon -->
           <line class="thin" x1="640" y1="226" x2="680" y2="266"/>
@@ -350,7 +352,7 @@ a:active { color: var(--grey); }
           <text class="lbl redtext" x="62" y="138" font-size="13">no window (WALL)</text>
           <circle class="datum" cx="40" cy="190" r="11"/><text x="40" y="194" font-size="11" text-anchor="middle">3</text>
           <text class="lbl" x="62" y="194" font-size="13">real window (OK)</text>
-          <!-- lengths: 300 units = 10 791 car.; 284 → 8 -->
+          <!-- lengths: 300 units = 10,791 char.; 284 → 8 -->
           <line class="ext" x1="20" y1="226" x2="20" y2="330"/>
           <rect class="redfill" x="20" y="244" width="8" height="12"/>
           <line class="thin" x1="28" y1="250" x2="60" y2="250"/>
@@ -360,7 +362,7 @@ a:active { color: var(--grey); }
           <line class="thin" x1="20" y1="280" x2="320" y2="280"/>
           <path class="solid" d="M20 280 l7 -3 v6z M320 280 l-7 -3 v6z"/>
           <rect x="124" y="270" width="100" height="18" fill="#f4f4f2"/>
-          <text x="132" y="284" font-size="13">10,791</text><text class="lbl" x="182" y="284" font-size="13" font-variant="small-caps">char.</text>
+          <text x="132" y="284" font-size="13">10<tspan class="sep">,</tspan>791 <tspan class="lbl" font-variant="small-caps">char.</tspan></text>
           <circle class="datum" cx="290" cy="342" r="22"/><text x="290" y="347" font-size="14" font-weight="700" text-anchor="middle">×38</text>
           <line class="thin" x1="270" y1="304" x2="282" y2="322"/>
           <text class="lbl" x="12" y="346" font-size="12" fill="#4f4f4c">Tol. not published, n = 1</text>
@@ -403,7 +405,7 @@ a:active { color: var(--grey); }
     <div>
       <h3 id="h-sub">Get every measurement and every verdict</h3>
       <p class="form-lead">One email per publication, nothing else. The P12 verdict goes out on the deadline, held or missed.</p>
-      <form action="/abonnement" method="post" data-subscribe>
+      <form action="/subscribe" method="post" data-subscribe>
         <div class="field">
           <label for="email-c">Email address</label>
           <input id="email-c" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="name@domain.com" aria-describedby="email-c-hint email-c-err">
@@ -453,10 +455,10 @@ a:active { color: var(--grey); }
               <line class="ext" x1="10" y1="6" x2="10" y2="112"/>
               <text class="lbl" x="16" y="18" font-size="12">browsing agent</text>
               <rect class="hidden" x="10" y="26" width="300" height="14"/>
-              <text x="310" y="18" font-size="12" text-anchor="end">68,400</text>
+              <text x="310" y="18" font-size="12" text-anchor="end">68<tspan class="sep">,</tspan>400</text>
               <text class="lbl" x="16" y="70" font-size="12">agent running a script</text>
               <rect class="hidden" x="10" y="78" width="43" height="14"/>
-              <text x="310" y="70" font-size="12" text-anchor="end">9,800</text>
+              <text x="310" y="70" font-size="12" text-anchor="end">9<tspan class="sep">,</tspan>800</text>
               <text class="lbl" x="62" y="90" font-size="11" fill="#4f4f4c">≈ 7 to 1, not verified</text>
             </svg>
           </div>
@@ -469,7 +471,7 @@ a:active { color: var(--grey); }
               <text class="redtext" x="310" y="18" font-size="12" text-anchor="end">284</text>
               <text class="lbl" x="16" y="70" font-size="12">real window</text>
               <rect class="solid" x="10" y="78" width="300" height="14"/>
-              <text x="310" y="70" font-size="12" text-anchor="end">10,791</text>
+              <text x="310" y="70" font-size="12" text-anchor="end">10<tspan class="sep">,</tspan>791</text>
               <text x="310" y="112" font-size="12" font-weight="700" text-anchor="end">×38</text>
             </svg>
           </div>
