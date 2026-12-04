@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=B612+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
-<link rel="stylesheet" href="styles.css?v=85909038">
-<script src="site.js?v=25654822" defer></script>
+<link rel="stylesheet" href="styles.css?v=ee7be080">
+<script src="site.js?v=321e7d5d" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -68,9 +68,9 @@
     <p class="spec">
       <a href="#protocol">protocol <b>Turnstile</b></a>
       <a href="data/runs/fatou-2026-11-24/results.jsonl">run <b>fatou</b> → JSONL</a>
-      <span>license <b>CC BY 4.0</b></span>
+      <span>licence <b>CC BY 4.0</b></span>
       <span>reading <b>5 min</b></span>
-      <a href="#cite">cite</a>
+      <a class="spec__cite" href="#cite">cite</a>
     </p>
     <p class="epistemic"><b>Epistemic status:</b> high confidence in my own measurements, medium in the generalisation. The Reduck figures cited here are theirs, self-declared, and I take them as such.</p>
   </header>
@@ -87,7 +87,7 @@
       <div class="fig-panels">
         <div>
           <div class="panel-h">
-            <h3>A: tokens for one LinkedIn search<span>Reduck's figures, in tokens</span></h3>
+            <h3>A: tokens for one LinkedIn search<span>Reduck’s figures, in tokens</span></h3>
             <span class="stamp stamp--unmeasured stamp--sm">Not measured<small>self-declared</small></span>
           </div>
           <svg class="dw" viewBox="0 0 320 124" role="img" aria-label="Not measured, figures announced by Reduck. Browsing agent: 68,400 tokens. Agent running a script: 9,800 tokens. About 7 to 1.">
@@ -140,12 +140,12 @@
 
     <h2><span class="n">2</span>What the script does not solve</h2>
     <p>Fragility. A site changes more often than you think, and the real cost of a script is not writing it, it is maintaining it. Reduck covers 676 sites with 1,200 scripts and claims the agent repairs a broken script by rewriting it against the site as it is today. That is plausible, and I have not measured it on their side.</p>
-    <p>On my side, repair is a loop: the agent rewrites, a gate kept at arm's length checks, the score says whether the rewrite improved or degraded things. Without that gate, repair is a belief. With it, repair is a measurement. The rediscovery cost then comes back once per breakage, not once per visit.</p>
+    <p>On my side, repair is a loop: the agent rewrites, a gate kept at arm’s length checks, the score says whether the rewrite improved or degraded things. Without that gate, repair is a belief. With it, repair is a measurement. The rediscovery cost then comes back once per breakage, not once per visit.</p>
     <p>Exception: sites that change on every visit, with dynamic prices and personalised recommendations, script badly. For them, the agent that clicks stays the right tool, and the script is only a cache.</p>
 
     <h2><span class="n">3</span>What it changes when you measure</h2>
     <p>If every edition of the Barometer relearned the sites, two things would mix in the diff: what the site changed, and what the agent changed its mind about. The script separates the two. Same path, same order, same steps: the only variable left is the site. A script does not make the measurement faster; it makes it comparable.</p>
-    <p>That is why the fleet runs on per-site scripts and not on free agents. The 43% failure rate of Visa's <time datetime="2026-11">November 2026</time> test measures agents that are discovering. The Barometer has to measure sites that block. Two questions, two instruments.</p>
+    <p>That is why the fleet runs on per-site scripts and not on free agents. The 43% failure rate of Visa’s <time datetime="2026-11">November 2026</time> test measures agents that are discovering. The Barometer has to measure sites that block. Two questions, two instruments.</p>
     <p>And that is why a single run proves nothing: <a href="data/runs/fatou-2026-11-24/results.jsonl">six passes on a credit marketplace</a>, on <time datetime="2026-11-24">24 Nov 2026</time>, showed that a whole segment could not buy, eleven steps of wandering until it gave up, for one mechanical reason: no amount and term pair in the catalogue fit its budget. An agent that clicks could have found the same dead end; it could not have guaranteed the dead end was the same the following month. The script can.</p>
 
     <h2><span class="n">Cost</span>What I pay</h2>
@@ -154,7 +154,7 @@
 
   <aside class="verdict" aria-labelledby="h-verdict">
     <h2 class="kicker" id="h-verdict">Verdict</h2>
-    <p>Do it your way. But if you have to cross the same site more than three times, freeze the path in a script, and watch it: a dead script gives no warning.</p>
+    <p>Use whatever approach you like. But if you have to cross the same site more than three times, freeze the path in a script, and watch it: a dead script gives no warning.</p>
   </aside>
 
   <section class="run-link" id="protocol" aria-labelledby="h-proto">
@@ -245,7 +245,7 @@
           <text class="g" x="10" y="336" font-size="13">Both bars are on the same scale.</text>
         </svg>
         <dl class="title-block">
-          <div class="title-cell"><dt>Title</dt><dd>Cloudflare's bot wall</dd></div>
+          <div class="title-cell"><dt>Title</dt><dd>Cloudflare’s bot wall</dd></div>
           <div class="ratio-cell"><dt>Ratio</dt><dd><b>×38</b> = 38 times more readable content</dd></div>
           <div><dt>Source</dt><dd>woro README</dd></div>
           <div><dt>Date</dt><dd><time datetime="2026-11-26">2026-11-26</time></dd></div>
@@ -253,7 +253,7 @@
       </div>
       <div class="read">
         <p class="margin-note"><b>Tolerance not published</b>A single measurement, no known margin of error.</p>
-        <figcaption id="fig2-cap" class="howto"><b>How to read:</b> the browser, the IP address and the page stay the same; only one thing changes, whether the window is shown or not. <span class="r">With no window, it breaks</span>: Cloudflare's check takes the browser for a bot and only shows the wall page, 284 characters. With the window, it gets through and reads the whole page, 10,791 characters.</figcaption>
+        <figcaption id="fig2-cap" class="howto"><b>How to read:</b> the browser, the IP address and the page stay the same; only one thing changes, whether the window is shown or not. <span class="r">With no window, it breaks</span>: Cloudflare’s check takes the browser for a bot and only shows the wall page, 284 characters. With the window, it gets through and reads the whole page, 10,791 characters.</figcaption>
       </div>
     </figure>
     <table class="trace">
@@ -287,12 +287,12 @@
     <h2 class="h3" id="h-sub">Get the next run</h2>
     <p>The benchmark of the four shopping assistants comes out in <time datetime="2027-01">January 2027</time> and settles P12. One email per publication.</p>
     <form action="https://github.com/H0rowitz/H0rowitz.github.io/issues/new" method="get" target="_blank" data-subscribe>
-      <input type="hidden" name="title" value="Subscription">
+      <input type="hidden" name="title" value="Subscribe">
       <div class="field">
         <label for="email-essay">Email address</label>
         <input id="email-essay" name="body" type="email" required autocomplete="email" inputmode="email" placeholder="name@domain.com" aria-describedby="email-essay-hint">
         <button class="btn" type="submit">Subscribe</button>
-        <p class="hint" id="email-essay-hint">Subscribing opens a GitHub issue in a new tab, public, address included; emails start once I have an email setup.</p>
+        <p class="hint" id="email-essay-hint">Subscribing opens a public GitHub issue in a new tab, with your address in it. Emails start once the mailing list exists.</p>
         <p class="error" id="email-essay-err">Incomplete address: the @ or the domain is missing.</p>
       </div>
     </form>

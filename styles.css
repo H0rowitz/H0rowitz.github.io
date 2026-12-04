@@ -109,8 +109,10 @@ b, strong { font-weight: 600; }
 /* A mono space is a full cell, so a grouped numeral (10 791, 66 %) reads as two
    numbers. Shrink the gap visually; the copied text keeps its plain space. */
 .num, .grp { word-spacing: -.3em; white-space: nowrap; }
-/* A mono comma fills a whole cell and reads as "10, 791"; the serif comma is narrow. */
-.grp .sep { font-family: var(--serif); }
+/* A mono comma or dot fills a whole cell and reads as "10, 791" or "verifier. py";
+   the serif glyph is narrow. Copying keeps the plain character. */
+.sep { font-family: var(--serif); }
+.nw { white-space: nowrap; }
 /* ISO dates are data: never split 2027-01-31 at its hyphens. */
 time { white-space: nowrap; }
 .u { font-variant-caps: all-small-caps; letter-spacing: .05em; font-size: 1.05em; }
@@ -407,7 +409,6 @@ time { white-space: nowrap; }
 .inst__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-3); flex-wrap: wrap; }
 .inst__name { font: 700 1.375rem/1.2 var(--mono); letter-spacing: .01em; }
 .inst--minor .inst__name { font-size: 1.125rem; }
-.inst__marks { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-3); }
 .inst__role { font-size: 1.0625rem; line-height: 1.45; }
 .inst__ev { margin-bottom: var(--s-1); }
 .counters { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); border-top: var(--rule-head); border-bottom: var(--rule-head); }
@@ -478,10 +479,12 @@ time { white-space: nowrap; }
 .empty { border-left: var(--rule-entry); padding: var(--s-1) 0 var(--s-1) var(--s-3); display: grid; gap: var(--s-2); max-width: 44rem; }
 .empty__title { font-size: 1.25rem; font-weight: 600; }
 .empty__title .num { font-size: 2rem; font-weight: 700; margin-right: var(--s-1); }
-.legend { display: grid; gap: var(--s-2) var(--s-5); font-size: var(--fs-sm); color: var(--grey); }
+.legend { display: grid; align-items: start; gap: var(--s-2) var(--s-5); font-size: var(--fs-sm); color: var(--grey); }
 @media (min-width: 760px) { .legend { grid-template-columns: 1fr 1fr; } }
 .legend > span { display: flex; align-items: center; gap: var(--s-2); }
 .legend .stamp, .legend .chip { flex: none; }
+.legend .legend__multi { align-items: flex-start; }
+.legend__multi ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
 .legend .stamp { min-width: 7.5rem; text-align: center; }
 .legend .chip { min-width: 4.5rem; text-align: center; }
 .legend__h { grid-column: 1 / -1; font-variant-caps: all-small-caps; letter-spacing: .08em; color: var(--grey-2); font-size: .9375rem; border-bottom: var(--rule-note); padding-bottom: 2px; }
@@ -539,7 +542,7 @@ time { white-space: nowrap; }
 .essay-head .spec a { text-decoration: none; }
 .essay-head .spec a b { text-decoration: underline; text-underline-offset: .2em; }
 .essay-head .spec a:hover b { text-decoration-thickness: 2px; }
-.essay-head .spec a[href="#cite"] { color: var(--ink); text-decoration: underline; align-self: end; font-variant-caps: normal; letter-spacing: 0; font-size: var(--fs-sm); }
+.essay-head .spec .spec__cite { color: var(--ink); text-decoration: underline; align-self: end; font-variant-caps: normal; letter-spacing: 0; font-size: var(--fs-sm); }
 .epistemic { margin-top: var(--s-4); max-width: 40rem; font-family: var(--prose); font-size: 1.0625rem; line-height: 1.55; color: var(--grey); }
 .epistemic b { color: var(--ink); font-family: var(--serif); font-variant-caps: all-small-caps; letter-spacing: .06em; }
 @media (min-width: 700px) {

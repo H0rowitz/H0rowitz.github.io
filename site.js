@@ -50,6 +50,9 @@
   // 404: echo the requested path as text, never as HTML.
   const path = document.querySelector("[data-path]");
   if (path) path.textContent = location.pathname;
+  // The report link ends on "Broken URL: "; the issue body gets the address itself.
+  const report = document.querySelector("[data-report]");
+  if (report) report.href += encodeURIComponent(location.href);
 
   // Subscribe: the error element sits in aria-describedby from the start and
   // stays empty while the field is fine, so nothing is announced. It gets its
@@ -85,7 +88,7 @@
         body = Object.assign(document.createElement("input"), { type: "hidden", name: "body" });
         form.append(body);
       }
-      body.value = `Subscription to x-rain.\n\nAddress: ${input.value}\nPage: ${location.pathname}`;
+      body.value = `Please add this address to the x-rain list.\n\nAddress: ${input.value}\nPage: ${location.pathname}`;
       input.removeAttribute("name");
     });
   });

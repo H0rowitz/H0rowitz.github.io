@@ -126,8 +126,10 @@ b, strong { font-weight: 600; }
 /* A mono space is a full cell, so a grouped numeral (10 791, 66 %) reads as two
    numbers. Shrink the gap visually; the copied text keeps its plain space. */
 .num, .grp { word-spacing: -.3em; white-space: nowrap; }
-/* A mono comma fills a whole cell and reads as "10, 791"; the serif comma is narrow. */
-.grp .sep { font-family: var(--serif); }
+/* A mono comma or dot fills a whole cell and reads as "10, 791" or "verifier. py";
+   the serif glyph is narrow. Copying keeps the plain character. */
+.sep { font-family: var(--serif); }
+.nw { white-space: nowrap; }
 /* ISO dates are data: never split 2027-01-31 at its hyphens. */
 time { white-space: nowrap; }
 .u { font-variant-caps: all-small-caps; letter-spacing: .05em; font-size: 1.05em; }
@@ -424,7 +426,6 @@ time { white-space: nowrap; }
 .inst__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-3); flex-wrap: wrap; }
 .inst__name { font: 700 1.375rem/1.2 var(--mono); letter-spacing: .01em; }
 .inst--minor .inst__name { font-size: 1.125rem; }
-.inst__marks { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-3); }
 .inst__role { font-size: 1.0625rem; line-height: 1.45; }
 .inst__ev { margin-bottom: var(--s-1); }
 .counters { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); border-top: var(--rule-head); border-bottom: var(--rule-head); }
@@ -495,10 +496,12 @@ time { white-space: nowrap; }
 .empty { border-left: var(--rule-entry); padding: var(--s-1) 0 var(--s-1) var(--s-3); display: grid; gap: var(--s-2); max-width: 44rem; }
 .empty__title { font-size: 1.25rem; font-weight: 600; }
 .empty__title .num { font-size: 2rem; font-weight: 700; margin-right: var(--s-1); }
-.legend { display: grid; gap: var(--s-2) var(--s-5); font-size: var(--fs-sm); color: var(--grey); }
+.legend { display: grid; align-items: start; gap: var(--s-2) var(--s-5); font-size: var(--fs-sm); color: var(--grey); }
 @media (min-width: 760px) { .legend { grid-template-columns: 1fr 1fr; } }
 .legend > span { display: flex; align-items: center; gap: var(--s-2); }
 .legend .stamp, .legend .chip { flex: none; }
+.legend .legend__multi { align-items: flex-start; }
+.legend__multi ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
 .legend .stamp { min-width: 7.5rem; text-align: center; }
 .legend .chip { min-width: 4.5rem; text-align: center; }
 .legend__h { grid-column: 1 / -1; font-variant-caps: all-small-caps; letter-spacing: .08em; color: var(--grey-2); font-size: .9375rem; border-bottom: var(--rule-note); padding-bottom: 2px; }
@@ -556,7 +559,7 @@ time { white-space: nowrap; }
 .essay-head .spec a { text-decoration: none; }
 .essay-head .spec a b { text-decoration: underline; text-underline-offset: .2em; }
 .essay-head .spec a:hover b { text-decoration-thickness: 2px; }
-.essay-head .spec a[href="#cite"] { color: var(--ink); text-decoration: underline; align-self: end; font-variant-caps: normal; letter-spacing: 0; font-size: var(--fs-sm); }
+.essay-head .spec .spec__cite { color: var(--ink); text-decoration: underline; align-self: end; font-variant-caps: normal; letter-spacing: 0; font-size: var(--fs-sm); }
 .epistemic { margin-top: var(--s-4); max-width: 40rem; font-family: var(--prose); font-size: 1.0625rem; line-height: 1.55; color: var(--grey); }
 .epistemic b { color: var(--ink); font-family: var(--serif); font-variant-caps: all-small-caps; letter-spacing: .06em; }
 @media (min-width: 700px) {
@@ -795,7 +798,7 @@ time { white-space: nowrap; }
         </div>
         <div>
           <p class="claim-big" id="h-finding-claim"><span class="visually-hidden">Measured. Thirty-eight times more content. </span>Same browser profile, same IP, same page: with no window, the challenge returns <span class="num">284</span> characters. With a real window, <span class="num">10,791</span>.</p>
-          <p class="claim-src">The wall only opens for a browser that looks like a browser. The desk’s own measurement, logged in the woro README on <time datetime="2026-11-26">26 Nov 2026</time>; no run file is published for this figure.</p>
+          <p class="claim-src">The wall only opens for a browser that looks like a browser. My own measurement, logged in the woro README on <time datetime="2026-11-26">26 Nov 2026</time>; no run file is published for this figure.</p>
           <p class="links">
             <a href="../essay.html">Read the essay</a>
             <a href="../essay.html#protocol">The protocol</a><!-- PLACEHOLDER:woro-public -->
@@ -910,7 +913,7 @@ time { white-space: nowrap; }
           <li><span class="n"><a href="../instruments.html#woro">woro</a></span><span class="d">Tests checkout journeys with agents.</span><span class="status status--live"><span>private (opening planned), run <time datetime="2026-11-24">2026-11-24</time></span></span><!-- PLACEHOLDER:woro-public --></li>
           <li><span class="n"><a href="../instruments.html#barometer">barometer</a></span><span class="d">The monthly index: which sites let agents through.</span><span class="status status--wip"><span>ed. #0, <time datetime="2027-01">2027-01</time></span></span></li>
           <li><span class="n"><a href="../instruments.html#mnema">mnema</a></span><span class="d">The memory that keeps the provenance of every fact.</span><span class="status status--live"><span>in production, <span class="grp">4<span class="sep">,</span>934</span> nodes</span></span></li>
-          <li><span class="n"><a href="../instruments.html#skillproof">skillproof</a></span><span class="d">Skills tested by hand.</span><span class="status status--held">paused</span></li>
+          <li><span class="n"><a href="../instruments.html#skillproof">skillproof</a></span><span class="d">Skills tested by hand.</span><span class="status status--held">on hold</span></li>
         </ul>
       </div>
       <div>
@@ -924,7 +927,7 @@ time { white-space: nowrap; }
             <span class="chip chip--essay">essay</span>
             <div class="entry__body">
               <p class="entry__title"><a href="../design-slop.html">Your site looks like Claude</a></p>
-              <p class="entry__hook">A generated site is the most probable sample of a distribution.</p>
+              <p class="entry__hook">A generated site is the most likely sample of a distribution.</p>
             </div>
             <span class="entry__time">4 min</span>
           </li>
@@ -941,7 +944,7 @@ time { white-space: nowrap; }
             <time class="date" datetime="2027-01">2027-01</time>
             <span class="chip chip--run">run</span>
             <div class="entry__body">
-              <p class="entry__title">The benchmark of four shopping assistants</p>
+              <p class="entry__title">The benchmark of the four shopping assistants</p>
               <p class="entry__hook">ShopDuck’s “20% cheaper”, checked on 20 identical products. Settles P12.</p>
             </div>
             <span class="entry__time">forthcoming</span>
@@ -957,12 +960,12 @@ time { white-space: nowrap; }
       <h3 class="h3">Get every measurement and every verdict</h3>
       <p>One email per publication, nothing else. The P12 verdict goes out on its deadline, hit or miss.</p>
       <form action="https://github.com/H0rowitz/H0rowitz.github.io/issues/new" method="get" target="_blank" data-subscribe>
-        <input type="hidden" name="title" value="Subscription">
+        <input type="hidden" name="title" value="Subscribe">
         <div class="field">
           <label for="email-home">Email address</label>
           <input id="email-home" name="body" type="email" required autocomplete="email" inputmode="email" placeholder="name@domain.com" aria-describedby="email-home-hint">
           <button class="btn" type="submit">Subscribe</button>
-          <p class="hint" id="email-home-hint">Subscribing opens a GitHub issue in a new tab, public, address included; emails start once I have an email setup.</p>
+          <p class="hint" id="email-home-hint">Subscribing opens a public GitHub issue in a new tab, with your address in it. Emails start once the mailing list exists.</p>
           <p class="error" id="email-home-err">Incomplete address: the @ or the domain is missing.</p>
         </div>
       </form>
@@ -1030,6 +1033,9 @@ time { white-space: nowrap; }
   // 404: echo the requested path as text, never as HTML.
   const path = document.querySelector("[data-path]");
   if (path) path.textContent = location.pathname;
+  // The report link ends on "Broken URL: "; the issue body gets the address itself.
+  const report = document.querySelector("[data-report]");
+  if (report) report.href += encodeURIComponent(location.href);
 
   // Subscribe: the error element sits in aria-describedby from the start and
   // stays empty while the field is fine, so nothing is announced. It gets its
@@ -1065,7 +1071,7 @@ time { white-space: nowrap; }
         body = Object.assign(document.createElement("input"), { type: "hidden", name: "body" });
         form.append(body);
       }
-      body.value = `Subscription to x-rain.\n\nAddress: ${input.value}\nPage: ${location.pathname}`;
+      body.value = `Please add this address to the x-rain list.\n\nAddress: ${input.value}\nPage: ${location.pathname}`;
       input.removeAttribute("name");
     });
   });

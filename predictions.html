@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=B612+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
-<link rel="stylesheet" href="styles.css?v=85909038">
-<script src="site.js?v=25654822" defer></script>
+<link rel="stylesheet" href="styles.css?v=ee7be080">
+<script src="site.js?v=321e7d5d" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -70,7 +70,7 @@
     <h2 class="rail" id="h-scored"><b>01</b>Scored</h2>
     <div class="empty">
       <p class="empty__title"><span class="num">0</span> scored out of 12</p>
-      <p>No deadline has passed yet. The first verdict lands on <time datetime="2027-01-31">31 Jan 2027</time> with <a href="#P12">P12</a>, that same day, held or missed. It will show here first, before any analysis.</p>
+      <p>No deadline has passed yet. The first verdict, on <a href="#P12">P12</a>, lands on <time datetime="2027-01-31">31 Jan 2027</time>: held or missed. It will show here first, before any analysis.</p>
     </div>
   </section>
 
@@ -82,7 +82,7 @@
         <span><span class="stamp stamp--pending stamp--sm">Pending</span> not yet due</span>
         <span><span class="stamp stamp--sealed stamp--sm">Sealed</span> text hashed, revealed at the deadline</span>
         <span><span class="stamp stamp--held stamp--sm">Held</span> HIT: the condition is met at the deadline</span>
-        <span><span class="stamp stamp--missed stamp--sm">Missed</span> MISS; EARLY (right direction, missed deadline) counts as half a miss; INVALID, unfalsifiable</span>
+        <span class="legend__multi"><span class="stamp stamp--missed stamp--sm">Missed</span><ul role="list"><li>MISS: the condition is not met at the deadline</li><li>EARLY: right direction, deadline missed, counts as half a miss</li><li>INVALID: the prediction proved unfalsifiable</li></ul></span>
         <p class="legend__h">Reflexivity</p>
         <span><span class="chip chip--refl-strong">strong</span> publishing can move the outcome: scored twice, raw and adjusted</span>
         <span><span class="chip chip--refl-weak">weak</span> marginal readership: publishing weighs little on the outcome</span>
