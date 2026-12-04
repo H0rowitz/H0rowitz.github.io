@@ -146,20 +146,23 @@ time { white-space: nowrap; }
 .sigil .x { fill: var(--red); }
 .brand .sigil { width: 1.25rem; height: 1.25rem; }
 .site-nav { grid-area: nav; border-top: 1px solid var(--hair-soft); min-width: 0; }
-.site-nav ul { display: flex; flex-wrap: nowrap; gap: 0 var(--s-4); }
+.site-nav ul { display: flex; flex-wrap: nowrap; justify-content: center; gap: 0 var(--s-4); }
 .site-nav a { display: inline-block; padding: var(--s-3) 0 calc(var(--s-3) - 2px); text-decoration: none; font-size: .9375rem; border-bottom: 2px solid transparent; white-space: nowrap; }
 .site-nav a:hover { border-bottom-color: var(--grey-2); }
 .site-nav a[aria-current="page"] { border-bottom-color: var(--ink); font-weight: 600; }
 /* Theme toggle: a half-inked sheet in a 44px square, so no label can push the
    header onto two lines at 360px. The name is fixed, aria-pressed is the state
    (pressed = black sheet). */
-.theme-toggle { grid-area: theme; display: inline-grid; place-items: center; width: 44px; height: 44px; margin-right: -13px; padding: 0; color: var(--ink); background: transparent; border: 0; border-radius: 0; cursor: pointer; }
+.theme-toggle { grid-area: theme; justify-self: end; display: inline-grid; place-items: center; width: 44px; height: 44px; margin-right: -13px; padding: 0; color: var(--ink); background: transparent; border: 0; border-radius: 0; cursor: pointer; }
 .theme-toggle svg { width: 18px; height: 18px; }
 .theme-toggle:hover { background: var(--press); }
 .theme-toggle:active { color: var(--grey); }
 @media (min-width: 700px) {
-  .site-head .wrap { grid-template-columns: var(--desig) minmax(0, 1fr) auto; grid-template-areas: "brand nav theme"; column-gap: var(--s-6); }
-  .site-nav { border-top: 0; }
+  /* Equal side tracks keep the nav on the page axis, not the content axis.
+     Their auto minimum holds brand and toggle at full width, so a nav too
+     wide for the centre pushes off axis instead of overlapping them. */
+  .site-head .wrap { grid-template-columns: 1fr auto 1fr; grid-template-areas: "brand nav theme"; column-gap: var(--s-5); }
+  .site-nav { border-top: 0; justify-self: center; }
   .site-nav ul { gap: 0 var(--s-5); }
 }
 
@@ -231,10 +234,7 @@ time { white-space: nowrap; }
 }
 @media (min-width: 960px) {
   .planche { grid-template-columns: minmax(0, 1fr) 21rem; }
-  .planche__titre { padding: var(--s-6) var(--s-6) var(--s-7) var(--s-4); display: grid; grid-template-columns: calc(var(--desig) - var(--s-4) - 2px) minmax(0, 1fr); column-gap: var(--s-6); align-content: center; }
-  .planche__titre > * { grid-column: 2; }
-  .planche__titre > .kicker { grid-column: 1; grid-row: 1 / span 3; padding-top: .9rem; }
-  .planche__titre h1 { margin-top: 0; }
+  .planche__titre { padding: var(--s-6) var(--s-7) var(--s-7) var(--s-6); }
 }
 
 /* ---------- Characteristics table (register band, home) ---------- */

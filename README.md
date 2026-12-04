@@ -96,10 +96,11 @@ stays the first thing read; the right of the field carries fig. 0, the mark dime
 in grid units (overall 12, pitch 4, chain 5 · 2 · 5, the drop of 1 in red = the
 rupture). The title block (`.cartouche-titre`) docks in the lower right corner against
 the frame, as on a real plate: désignation x-rain, objet « Je mesure l'économie
-agentique », établi par, date, planche XR-01, échelle 1:1. At 1200px the kicker sits in
-the designation column so the title lands on the catalogue column. From 680px the
-sheet is two columns; under 680px it stacks title, drawing, then the title block under
-the drawing. The register band stays in the body, as section 01.
+agentique », établi par, date, planche XR-01, échelle 1:1. The title block (kicker,
+title, lead, links) starts at the inner edge of the frame and takes the whole left of
+the field, with no designation rail: an empty rail inside the frame reads as a dead
+band. From 680px the sheet is two columns; under 680px it stacks title, drawing, then
+the title block under the drawing. The register band stays in the body, as section 01.
 
 **Stamps.** `.tampon`, set before the figure it qualifies, never decorative.
 
@@ -148,8 +149,10 @@ red field border, so the state never rests on colour alone.
 
 **Checked on 2026-12-04.** 7 pages and `directions/hero-final.html` at 360, 728 and
 1200px in both themes: `scrollWidth` equal to the viewport, the nav on one line at
-every width (header on one row from 700px). Captures in
-`directions/captures/final/`.
+every width (header on one row from 700px, nav centred on the page between brand and
+toggle, at least 46px clear of the brand at 700px). Captures in
+`directions/captures/final/`, header and hero alone in `directions/captures/header-hero/`
+(also at 960 and 1440px).
 
 ## Sources of the figures
 
