@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=B612+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
-<link rel="stylesheet" href="styles.css?v=b04000e5">
+<link rel="stylesheet" href="styles.css?v=b91ec48a">
 <script src="site.js?v=321e7d5d" defer></script>
 <script type="application/ld+json">
 {
@@ -64,39 +64,19 @@
 
 <main id="main" class="wrap">
 
-  <section class="sheet" aria-labelledby="h-hero">
-    <div class="sheet__title">
-      <p class="kicker">Measuring the agentic economy</p>
-      <h1 id="h-hero">Most of the web was not built for AI agents.</h1>
-      <p class="lead">Agents now browse, shop and book for people. I test which sites let them through, where they break, and how fast that changes. <b>Every number comes with its measurement. Every prediction is dated in advance and scored in public, misses included.</b></p>
-      <p class="sheet__links"><a href="#h-finding">The latest measurement</a><a href="predictions.html">The predictions</a></p>
-    </div>
-    <dl class="sheet__title-block" aria-label="Title block of the sheet">
-      <div class="author-cell"><dt class="visually-hidden">Author</dt><dd>x-rain</dd></div>
-      <div><dt>Date</dt><dd><time datetime="2026-12-04">4 Dec 2026</time></dd></div>
-    </dl>
-  </section>
-
-  <section class="block" aria-labelledby="h-band">
-    <h2 class="rail" id="h-band"><b>01</b>Predictions</h2>
+  <section class="hero" aria-labelledby="h-hero">
     <div>
-      <table class="characteristics">
-        <caption>I write each prediction down before the outcome is known, and score it at its deadline.</caption>
-        <thead><tr><th scope="col">Characteristic</th><th scope="col">State</th><th scope="col" class="v">Value</th></tr></thead>
-        <tbody>
-          <tr><th scope="row"><a class="ref" href="predictions.html#P12">P12</a>, next deadline<small>ShopDuck, an AI shopping assistant, claims it finds prices 20% cheaper. Does that hold under independent measurement?</small></th><td class="ev"><span class="stamp stamp--pending stamp--sm">Pending</span></td><td class="v"><time datetime="2027-01-31">2027-01-31</time><small data-deadline="2027-01-31">deadline</small></td></tr>
-          <tr><th scope="row">Latest scored result<small>The first verdict lands with P12. Misses will be published like hits.</small></th><td class="ev"><span class="src-tag">none</span></td><td class="v" aria-label="no verdict">—</td></tr>
-          <tr><th scope="row">Predictions registered</th><td class="ev"><span class="src-tag">counted</span></td><td class="v">12</td></tr>
-          <tr><th scope="row">Scored</th><td class="ev"><span class="src-tag">counted</span></td><td class="v">0</td></tr>
-          <tr><th scope="row">Sealed<small>Fingerprinted now so they cannot be edited, revealed at their deadline.</small></th><td class="ev"><span class="stamp stamp--sealed stamp--sm">Sealed</span></td><td class="v">3</td></tr>
-        </tbody>
-      </table>
-      <p class="after"><a href="predictions.html">All predictions</a><a href="data/register.json">JSON</a></p>
+      <p class="kicker">Measuring the agentic economy</p>
+    </div>
+    <div>
+      <h1 id="h-hero">Most of the web was not built for AI agents.</h1>
+      <p class="lead">Agents now browse, shop and book for people. I test which sites let them through, where they break, and how fast that changes. Every number comes with its measurement. Every prediction is dated in advance and scored in public, <b>misses included</b>.</p>
+      <p class="hero__links"><a href="#h-finding">The latest measurement</a><a href="#h-band">The predictions</a></p>
     </div>
   </section>
 
   <section class="block" aria-labelledby="h-finding">
-    <h2 class="rail" id="h-finding"><b>02</b>Latest measurement</h2>
+    <h2 class="rail" id="h-finding"><b>01</b>Latest measurement</h2>
     <article aria-labelledby="h-finding-claim">
       <p class="kicker">Bot walls: Cloudflare Turnstile, measured with <b>woro</b>, my agent testing tool, <time datetime="2026-11-26">26 Nov 2026</time></p>
       <div class="measure-top mt-3">
@@ -106,7 +86,7 @@
           <span class="ratio-u" aria-hidden="true">more readable text</span>
         </div>
         <div>
-          <p class="claim-big" id="h-finding-claim"><span class="visually-hidden">Measured. Thirty-eight times more content. </span>Same browser profile, same IP, same page: a headless browser, with no window, gets <span class="num">284</span> characters. With a real window, <span class="num">10,791</span>.</p>
+          <p class="claim-big" id="h-finding-claim"><span class="visually-hidden">Measured. Thirty-eight times more content. </span>Same browser profile, same IP, same page: a headless browser, with no window, gets <span class="num">284</span> characters. With a real window, <span class="num">10<span class="sep">,</span>791</span>.</p>
           <p class="claim-src">The wall only opens for a browser that looks like a browser. My own measurement, logged in the woro README on <time datetime="2026-11-26">26 Nov 2026</time>; no run file is published for this figure.</p>
           <p class="links">
             <a href="essay.html">Read the essay</a>
@@ -208,6 +188,24 @@
         </div>
       </figure>
     </article>
+  </section>
+
+  <section class="block" aria-labelledby="h-band">
+    <h2 class="rail" id="h-band"><b>02</b>Predictions</h2>
+    <div>
+      <table class="characteristics">
+        <caption>I write each prediction down before the outcome is known, and score it at its deadline.</caption>
+        <thead><tr><th scope="col">Characteristic</th><th scope="col">State</th><th scope="col" class="v">Value</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a class="ref" href="predictions.html#P12">P12</a>, next deadline<small>ShopDuck, an AI shopping assistant, claims it finds prices 20% cheaper. Does that hold under independent measurement?</small></th><td class="ev"><span class="stamp stamp--pending stamp--sm">Pending</span></td><td class="v"><time datetime="2027-01-31">2027-01-31</time><small data-deadline="2027-01-31">deadline</small></td></tr>
+          <tr><th scope="row">Latest scored result<small>The first verdict lands with P12. Misses will be published like hits.</small></th><td class="ev"><span class="src-tag">none</span></td><td class="v" aria-label="no verdict">—</td></tr>
+          <tr><th scope="row">Predictions registered</th><td class="ev"><span class="src-tag">counted</span></td><td class="v">12</td></tr>
+          <tr><th scope="row">Scored</th><td class="ev"><span class="src-tag">counted</span></td><td class="v">0</td></tr>
+          <tr><th scope="row">Sealed<small>Fingerprinted now so they cannot be edited, revealed at their deadline.</small></th><td class="ev"><span class="stamp stamp--sealed stamp--sm">Sealed</span></td><td class="v">3</td></tr>
+        </tbody>
+      </table>
+      <p class="after"><a href="predictions.html">All predictions</a><a href="data/register.json">JSON</a></p>
+    </div>
   </section>
 
   <section class="block" aria-labelledby="h-index">
