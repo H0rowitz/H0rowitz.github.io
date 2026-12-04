@@ -391,6 +391,7 @@ time { white-space: nowrap; }
 .cite pre { margin-top: var(--s-1); font: 400 .9375rem/1.55 var(--serif); white-space: pre-wrap; overflow-wrap: anywhere; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); padding: var(--s-2) 0; }
 .sources { margin-top: var(--s-3); font-size: var(--fs-sm); color: var(--grey); }
 .sources li { padding: var(--s-1) 0; border-bottom: 1px solid var(--hair-soft); }
+.sources .lbl { font-variant-caps: all-small-caps; letter-spacing: .06em; color: var(--grey-2); margin-right: var(--s-1); }
 
 /* ---------- Buttons and form ---------- */
 .btn { font: 600 1rem/1 var(--serif); color: var(--bg); background: var(--ink); border: 1px solid var(--ink); border-radius: 0; padding: 0 var(--s-5); min-height: 44px; cursor: pointer; transition: background var(--dur), color var(--dur); }
