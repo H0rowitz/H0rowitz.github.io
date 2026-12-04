@@ -33,6 +33,7 @@ Tooling lives outside `site/` so it never ships:
 | `python3 site/donnees/verifier.py site/donnees/registre.json` | Recomputes the 9 public hashes and compares. |
 | `python3 outils/contraste.py` | WCAG ratio of every text pair, both themes, on paper, targeted row and pressed surfaces. Checks the static fallback equals the light half. Exits 1 under the floor. |
 | `python3 outils/previews.py` | Rewrites the `*.preview.html` files and `directions/hero-final.html`. |
+| `python3 outils/version.py` | Stamps the `styles.css` and `site.js` links of every page with `?v=` and the first 8 hex of the file's sha1, since GitHub Pages caches both for 10 minutes. **Run it before every commit that touches `styles.css` or `site.js`**, or visitors keep the old file. Idempotent. |
 
 ## Deployment
 
