@@ -13,12 +13,11 @@ One inline script per page sits in `<head>`: it applies the stored theme (or `?t
 | `index.html` | Home: the sheet (title, fig. 0, title block), register band with stamps, latest finding with the wall drawing, compact index, subscribe. |
 | `instruments.html` | Two major instruments (woro, barometer), two minor (mnema, skillproof). |
 | `writing.html` | Writing index with CSS only type filter, hook line and reading time per entry. |
-| `essay.html` | Essay template, filled with "A click costs 68,000 tokens". Was `essai.html` until 2026-12-04. |
+| `essay.html` | Essay template, filled with "A click costs 68,000 tokens". |
 | `design-slop.html` | First published essay, "Your site looks like Claude", rendered from `../essais/design-slop.md`. |
 | `predictions.html` | Public register: empty scored state, legend, 12 rows sorted by deadline, hash spec. The rows between `<!-- registre:start -->` and `<!-- registre:end -->` are generated. |
 | `method.html` | "Comment me contredire" first and dominant, then rules. |
 | `404.html` | The visit shown as a one row trace: the requested path returned 404. The page logs nothing; the host does. Uses root absolute paths, so it only renders styled when served from the site root. |
-| `essai.html`, `ecrits.html`, `methode.html` | Redirect stubs (meta refresh, canonical, noindex) to `essay.html`, `writing.html`, `method.html`, the English slugs since 2026-12-04, so links shared before the rename still land. |
 | `favicon.svg` | Brand sigil on its own dark tile, legible on light and dark browser chrome, stub in the lifted correction red of the black sheet. |
 | `llms.txt` | Machine entry point. |
 | `donnees/registre.json` | Register data generated from `../predictions-wave1.md`. Every entry carries its sha256. Sealed entries carry no text: only `id`, `registered`, `deadlines`, `reveal`, `status`, `verdict`, `held_out` and the hash. |
