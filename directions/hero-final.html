@@ -396,6 +396,7 @@ time { white-space: nowrap; }
 .filterable:has(#f-essay:checked) .entry:not([data-type="essay"]),
 .filterable:has(#f-run:checked) .entry:not([data-type="run"]),
 .filterable:has(#f-case:checked) .entry:not([data-type="case"]),
+.filterable:has(#f-note:checked) .entry:not([data-type="note"]),
 .filterable:has(#f-pub:checked) .entry:not([data-state="published"]) { display: none; }
 
 /* ---------- Instruments ---------- */
@@ -853,7 +854,7 @@ time { white-space: nowrap; }
           <a href="../writing.html">All writing</a>
         </div>
         <ol class="entries" role="list">
-          <li class="entry" data-type="run" data-state="published">
+          <li class="entry" data-type="note" data-state="published">
             <time datetime="2026-12-04">2026-12-04</time>
             <span class="chip chip--run">note</span>
             <div class="entry__body">
@@ -968,6 +969,16 @@ time { white-space: nowrap; }
     const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
     const left = Math.round((end - today) / day);
     el.textContent = left > 0 ? `D−${left}` : left === 0 ? "due today" : "past due, verdict pending";
+  });
+
+  // Filter counts: the HTML ships numbers for a blocked script, then each
+  // count is recounted from the list, so a new entry cannot leave one stale.
+  const list = document.querySelector(".filterable");
+  if (list) list.querySelectorAll(".filter input").forEach((input) => {
+    const key = input.id.slice(2);
+    const sel = key === "all" ? ".entry" : key === "pub" ? '.entry[data-state="published"]' : `.entry[data-type="${key}"]`;
+    const count = list.querySelector(`label[for="${input.id}"] .count`);
+    if (count) count.textContent = list.querySelectorAll(sel).length;
   });
 
   // 404: echo the requested path as text, never as HTML.

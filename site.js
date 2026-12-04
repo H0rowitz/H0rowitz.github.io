@@ -47,6 +47,16 @@
     el.textContent = left > 0 ? `D−${left}` : left === 0 ? "due today" : "past due, verdict pending";
   });
 
+  // Filter counts: the HTML ships numbers for a blocked script, then each
+  // count is recounted from the list, so a new entry cannot leave one stale.
+  const list = document.querySelector(".filterable");
+  if (list) list.querySelectorAll(".filter input").forEach((input) => {
+    const key = input.id.slice(2);
+    const sel = key === "all" ? ".entry" : key === "pub" ? '.entry[data-state="published"]' : `.entry[data-type="${key}"]`;
+    const count = list.querySelector(`label[for="${input.id}"] .count`);
+    if (count) count.textContent = list.querySelectorAll(sel).length;
+  });
+
   // 404: echo the requested path as text, never as HTML.
   const path = document.querySelector("[data-path]");
   if (path) path.textContent = location.pathname;

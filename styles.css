@@ -379,6 +379,7 @@ time { white-space: nowrap; }
 .filterable:has(#f-essay:checked) .entry:not([data-type="essay"]),
 .filterable:has(#f-run:checked) .entry:not([data-type="run"]),
 .filterable:has(#f-case:checked) .entry:not([data-type="case"]),
+.filterable:has(#f-note:checked) .entry:not([data-type="note"]),
 .filterable:has(#f-pub:checked) .entry:not([data-state="published"]) { display: none; }
 
 /* ---------- Instruments ---------- */
