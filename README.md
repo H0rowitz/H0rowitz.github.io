@@ -11,7 +11,7 @@ One inline script per page sits in `<head>`: it applies the stored theme (or `?t
 |---|---|
 | `styles.css` | Metrology skin: tokens (`light-dark()` pairs, paper first), type, catalogue grid, sheet and title block, stamps, dimensioned drawings, states, responsive rules. Paper by default, black sheet on request. |
 | `index.html` | Home: the sheet (title, fig. 0, title block), register band with stamps, latest finding with the wall drawing, compact index, subscribe. |
-| `instruments.html` | Two major instruments (woro, barometer), two minor (mnema, skillproof). |
+| `instruments.html` | Two major instruments (woro, barometer), two minor (mnema, skillier). |
 | `writing.html` | Writing index with CSS only type filter, hook line and reading time per entry. |
 | `essay.html` | Essay template, filled with "A click costs 68,000 tokens". |
 | `design-slop.html` | First published essay, "Your site looks like Claude", rendered from `../essays/design-slop.md`. |
@@ -127,7 +127,7 @@ the title block under the drawing. The register band stays in the body, as secti
 | Stamp | Means | Where |
 |---|---|---|
 | MEASURED (blue) | the desk measured it | ×38 on the home, essay fig. 1 B, woro card |
-| NOT MEASURED (red) | a figure exists but the desk did not measure it, or no figure yet | essay fig. 1 A (Reduck, self declared), barometer (ed. #0 not out), skillproof (counters do not reconcile) |
+| NOT MEASURED (red) | a figure exists but the desk did not measure it, or no figure yet | essay fig. 1 A (Reduck, self declared), barometer (ed. #0 not out), skillier (counters do not reconcile) |
 | PENDING (grey, single rule, upright) | prediction not yet due | every open register row, P12 on the home |
 | SEALED (grey, dashed) | text hashed, revealed at the deadline | P5, P10, P11, sealed count on the home |
 | HELD (blue) | HIT | none yet |
@@ -228,7 +228,7 @@ Then rerun `python3 tools/previews.py` and check no github link answers 404.
 
 ## Open items
 
-- **skillproof pause reason.** Worded from the desk's own audit (2,172 verified on the
+- **skillier pause reason.** Worded from the desk's own audit (2,172 verified on the
   site vs 106 bench tested on GitHub). Needs the author's sign off.
 - **Reflexivity flags.** Eight are still `proposed`; the author should confirm them in
   the markdown table, then rerun `tools/register.py`.
