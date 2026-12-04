@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>x-rain, independent analyst</title>
-<meta name="description" content="I measure the agentic economy: who lets agents through, where it breaks, how fast it changes. Published method, predictions scored in public.">
+<meta name="description" content="AI agents now browse, shop and book for people, and most of the web was not built for them. I measure which sites let agents through, where they break and how fast that changes, with predictions scored in public.">
 <link rel="canonical" href="https://h0rowitz.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=B612+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
-<link rel="stylesheet" href="styles.css?v=ee7be080">
+<link rel="stylesheet" href="styles.css?v=b04000e5">
 <script src="site.js?v=321e7d5d" defer></script>
 <script type="application/ld+json">
 {
@@ -66,94 +66,47 @@
 
   <section class="sheet" aria-labelledby="h-hero">
     <div class="sheet__title">
-      <h1 id="h-hero">I measure the agentic economy.</h1>
-      <p class="lead">Who lets agents through, where it breaks, how fast it changes. <b>No portrait: the register stands in for a bio.</b></p>
-      <p class="sheet__links"><a href="#h-finding">The latest measurement</a><a href="predictions.html">The register</a></p>
+      <p class="kicker">Measuring the agentic economy</p>
+      <h1 id="h-hero">Most of the web was not built for AI agents.</h1>
+      <p class="lead">Agents now browse, shop and book for people. I test which sites let them through, where they break, and how fast that changes. <b>Every number comes with its measurement. Every prediction is dated in advance and scored in public, misses included.</b></p>
+      <p class="sheet__links"><a href="#h-finding">The latest measurement</a><a href="predictions.html">The predictions</a></p>
     </div>
-    <figure class="sheet__field" aria-label="Figure 0: the x-rain mark, dimensioned">
-      <p class="fig-k" aria-hidden="true"><span>Fig. 0</span><span>dimensioned</span></p>
-      <svg class="dw" viewBox="0 14 240 287" role="img" aria-label="The x-rain mark drawn and dimensioned in units of a 16 grid. Two solid rows of 12, at a pitch of 4. The third breaks: 5, a gap of 2, then a heel of 5 dropped by one unit. That offset is the break.">
-            <!-- 1 unit = 12 px; x = 12u, y = 22 + 12u. -->
-            <rect class="solid" x="24" y="58" width="144" height="24"/>
-            <rect class="solid" x="24" y="106" width="144" height="24"/>
-            <rect class="solid" x="24" y="154" width="60" height="24"/>
-            <rect class="rf" x="108" y="166" width="60" height="24"/>
-            <!-- overall width -->
-            <line class="ext" x1="24" y1="53" x2="24" y2="26"/>
-            <line class="ext" x1="168" y1="53" x2="168" y2="26"/>
-            <line class="thin" x1="24" y1="34" x2="168" y2="34"/>
-            <path class="solid" d="M24 34 l7 -3 v6z M168 34 l-7 -3 v6z"/>
-            <rect class="ko" x="86" y="22" width="20" height="16"/>
-            <text class="mono" x="96" y="38" font-size="13" text-anchor="middle">12</text>
-            <!-- pitch, then the drop -->
-            <line class="ext" x1="172" y1="58" x2="206" y2="58"/>
-            <line class="ext" x1="172" y1="106" x2="206" y2="106"/>
-            <line class="ext-d" x1="88" y1="154" x2="206" y2="154"/>
-            <line class="ext" x1="172" y1="166" x2="206" y2="166"/>
-            <line class="thin" x1="200" y1="58" x2="200" y2="154"/>
-            <path class="solid" d="M200 58 l-3 7 h6z M200 106 l-3 -7 h6z M200 106 l-3 7 h6z M200 154 l-3 -7 h6z"/>
-            <text class="mono" x="210" y="87" font-size="13">4</text>
-            <text class="mono" x="210" y="135" font-size="13">4</text>
-            <line class="rthin" x1="200" y1="166" x2="200" y2="184"/>
-            <path class="rf" d="M200 166 l-3 7 h6z"/>
-            <text class="mono rt" x="210" y="170" font-size="13" font-weight="700">1</text>
-            <!-- chain under the broken row -->
-            <line class="ext" x1="24" y1="182" x2="24" y2="218"/>
-            <line class="ext" x1="84" y1="182" x2="84" y2="218"/>
-            <line class="ext" x1="108" y1="194" x2="108" y2="218"/>
-            <line class="ext" x1="168" y1="194" x2="168" y2="218"/>
-            <line class="thin" x1="24" y1="212" x2="84" y2="212"/>
-            <line class="rthin" x1="84" y1="212" x2="108" y2="212"/>
-            <line class="thin" x1="108" y1="212" x2="168" y2="212"/>
-            <path class="solid" d="M24 212 l7 -3 v6z M84 212 l-7 -3 v6z M108 212 l7 -3 v6z M168 212 l-7 -3 v6z"/>
-            <path class="rf" d="M84 212 l6 -2.5 v5z M108 212 l-6 -2.5 v5z"/>
-            <text class="mono" x="54" y="207" font-size="13" text-anchor="middle">5</text>
-            <text class="mono rt" x="96" y="207" font-size="13" font-weight="700" text-anchor="middle">2</text>
-            <text class="mono" x="138" y="207" font-size="13" text-anchor="middle">5</text>
-            <text class="rt" x="24" y="244" font-size="13">The third row breaks: its</text>
-            <text class="rt" x="24" y="261" font-size="13">heel (the short segment) drops</text>
-            <text class="rt" x="24" y="278" font-size="13">by one unit. That is the break.</text>
-            <text class="g" x="24" y="297" font-size="12">dimensions in units, grid of 16</text>
-          </svg>
-    </figure>
     <dl class="sheet__title-block" aria-label="Title block of the sheet">
-      <div class="drawing-cell"><dt class="visually-hidden">Drawing</dt><dd>The mark</dd></div>
       <div class="author-cell"><dt class="visually-hidden">Author</dt><dd>x-rain</dd></div>
       <div><dt>Date</dt><dd><time datetime="2026-12-04">4 Dec 2026</time></dd></div>
-      <div><dt>Unit</dt><dd>1 square = 1/16</dd></div>
     </dl>
   </section>
 
   <section class="block" aria-labelledby="h-band">
-    <h2 class="rail" id="h-band"><b>01</b>Register</h2>
+    <h2 class="rail" id="h-band"><b>01</b>Predictions</h2>
     <div>
       <table class="characteristics">
-        <caption class="visually-hidden">State of the prediction register: next deadline, latest verdict, counts</caption>
+        <caption>I write each prediction down before the outcome is known, and score it at its deadline.</caption>
         <thead><tr><th scope="col">Characteristic</th><th scope="col">State</th><th scope="col" class="v">Value</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><a class="ref" href="predictions.html#P12">P12</a>, next deadline<small>Does ShopDuck’s “20% cheaper” hold under independent measurement?</small></th><td class="ev"><span class="stamp stamp--pending stamp--sm">Pending</span></td><td class="v"><time datetime="2027-01-31">2027-01-31</time><small data-deadline="2027-01-31">deadline</small></td></tr>
+          <tr><th scope="row"><a class="ref" href="predictions.html#P12">P12</a>, next deadline<small>ShopDuck, an AI shopping assistant, claims it finds prices 20% cheaper. Does that hold under independent measurement?</small></th><td class="ev"><span class="stamp stamp--pending stamp--sm">Pending</span></td><td class="v"><time datetime="2027-01-31">2027-01-31</time><small data-deadline="2027-01-31">deadline</small></td></tr>
           <tr><th scope="row">Latest scored result<small>The first verdict lands with P12. Misses will be published like hits.</small></th><td class="ev"><span class="src-tag">none</span></td><td class="v" aria-label="no verdict">—</td></tr>
           <tr><th scope="row">Predictions registered</th><td class="ev"><span class="src-tag">counted</span></td><td class="v">12</td></tr>
           <tr><th scope="row">Scored</th><td class="ev"><span class="src-tag">counted</span></td><td class="v">0</td></tr>
-          <tr><th scope="row">Sealed</th><td class="ev"><span class="stamp stamp--sealed stamp--sm">Sealed</span></td><td class="v">3</td></tr>
+          <tr><th scope="row">Sealed<small>Fingerprinted now so they cannot be edited, revealed at their deadline.</small></th><td class="ev"><span class="stamp stamp--sealed stamp--sm">Sealed</span></td><td class="v">3</td></tr>
         </tbody>
       </table>
-      <p class="after"><a href="predictions.html">The register</a><a href="data/register.json">JSON</a></p>
+      <p class="after"><a href="predictions.html">All predictions</a><a href="data/register.json">JSON</a></p>
     </div>
   </section>
 
   <section class="block" aria-labelledby="h-finding">
     <h2 class="rail" id="h-finding"><b>02</b>Latest measurement</h2>
     <article aria-labelledby="h-finding-claim">
-      <p class="kicker"><b>woro</b>, my measuring tool, README of <time datetime="2026-11-26">26 Nov 2026</time>, Cloudflare Turnstile wall</p>
+      <p class="kicker">Bot walls: Cloudflare Turnstile, measured with <b>woro</b>, my agent testing tool, <time datetime="2026-11-26">26 Nov 2026</time></p>
       <div class="measure-top mt-3">
         <div class="ratio-block">
           <p class="stamp stamp--measured">Measured<small>woro, 2026-11-26</small></p>
           <p class="ratio" aria-hidden="true">×38</p>
-          <span class="ratio-u" aria-hidden="true">times more readable text</span>
+          <span class="ratio-u" aria-hidden="true">more readable text</span>
         </div>
         <div>
-          <p class="claim-big" id="h-finding-claim"><span class="visually-hidden">Measured. Thirty-eight times more content. </span>Same browser profile, same IP, same page: with no window, the challenge returns <span class="num">284</span> characters. With a real window, <span class="num">10,791</span>.</p>
+          <p class="claim-big" id="h-finding-claim"><span class="visually-hidden">Measured. Thirty-eight times more content. </span>Same browser profile, same IP, same page: a headless browser, with no window, gets <span class="num">284</span> characters. With a real window, <span class="num">10,791</span>.</p>
           <p class="claim-src">The wall only opens for a browser that looks like a browser. My own measurement, logged in the woro README on <time datetime="2026-11-26">26 Nov 2026</time>; no run file is published for this figure.</p>
           <p class="links">
             <a href="essay.html">Read the essay</a>

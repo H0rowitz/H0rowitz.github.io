@@ -225,39 +225,30 @@ time { white-space: nowrap; }
    and the dimensioned mark on the right; the title block docks in
    the lower right corner against the frame, as on a real plate. Under 680px
    the field stacks: title, drawing, then the title block below the drawing. */
-.sheet { margin-top: var(--s-5); border: var(--rule-frame); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "field" "title-block"; }
-.sheet > * { min-width: 0; }
-.sheet__title { grid-area: title; padding: var(--s-4) var(--s-4) var(--s-5); }
+.sheet { margin-top: var(--s-5); border: var(--rule-frame); }
+.sheet__title { padding: var(--s-4) var(--s-4) var(--s-5); }
 .sheet__title h1 { margin-top: var(--s-3); font-size: var(--fs-h1); font-weight: 600; line-height: 1.02; letter-spacing: -.025em; font-variation-settings: "opsz" 60; max-width: 13ch; }
 .sheet__title .lead { margin-top: var(--s-4); }
 .sheet__links { margin-top: var(--s-4); display: flex; flex-wrap: wrap; gap: 0 var(--s-5); font-size: .9375rem; }
 .sheet__links a { display: inline-block; padding: var(--s-2) 0; }
-.sheet__field { grid-area: field; border-top: var(--rule-head); padding: var(--s-3) var(--s-4) var(--s-4); }
-.sheet__field .fig-k { border-top: 0; padding-top: 0; margin-bottom: 0; display: flex; justify-content: space-between; gap: var(--s-3); font-variant-caps: all-small-caps; letter-spacing: .08em; color: var(--grey-2); font-size: .875rem; }
-.sheet__field svg { width: 100%; max-width: 18rem; height: auto; margin: var(--s-3) auto 0; }
-.sheet__field figcaption { margin-top: var(--s-2); font-size: var(--fs-sm); line-height: 1.45; color: var(--grey); max-width: 22rem; }
-.sheet__title-block { grid-area: title-block; border-top: var(--rule-frame); display: grid; grid-template-columns: 1fr 1fr; }
+.sheet__title-block { border-top: var(--rule-frame); display: grid; grid-template-columns: 1fr 1fr; }
 .sheet__title-block > div { padding: var(--s-1) var(--s-3) var(--s-2); border-bottom: var(--rule-line); min-width: 0; }
 .sheet__title-block > div:nth-child(odd) { border-right: var(--rule-line); }
 .sheet__title-block > div:nth-last-child(-n+2) { border-bottom: 0; }
 .sheet__title-block dt { font-variant-caps: all-small-caps; letter-spacing: .08em; color: var(--grey-2); font-size: .8125rem; line-height: 1.3; }
 .sheet__title-block dd { font-family: var(--mono); font-size: var(--fs-data); overflow-wrap: anywhere; }
-.sheet__title-block .drawing-cell, .sheet__title-block .author-cell { display: flex; align-items: center; padding-block: var(--s-2); }
-.sheet__title-block .drawing-cell dd { font-family: var(--serif); font-size: 1.0625rem; font-weight: 600; }
+.sheet__title-block .author-cell { display: flex; align-items: center; padding-block: var(--s-2); }
 .sheet__title-block .author-cell dd { font-weight: 700; letter-spacing: .02em; }
 @media (min-width: 680px) {
-  .sheet { grid-template-columns: minmax(0, 1fr) 17rem; grid-template-rows: auto 1fr auto; grid-template-areas: "title field" "title field" "title title-block"; }
-  .sheet__title { padding: var(--s-5) var(--s-5) var(--s-6); align-self: center; }
-  .sheet__field { border-top: 0; border-left: var(--rule-head); }
-  .sheet__title-block { border-left: var(--rule-frame); }
+  .sheet__title { padding: var(--s-5) var(--s-5) var(--s-6); }
 }
 @media (min-width: 960px) {
-  .sheet { grid-template-columns: minmax(0, 1fr) 21rem; }
   .sheet__title { padding: var(--s-6) var(--s-7) var(--s-7) var(--s-6); }
 }
 
 /* ---------- Characteristics table (register band, home) ---------- */
 .characteristics { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+.characteristics caption { text-align: left; padding-bottom: var(--s-3); color: var(--grey); }
 .characteristics th, .characteristics td { text-align: left; padding: var(--s-2) var(--s-3) var(--s-2) 0; border-bottom: var(--rule-line); vertical-align: middle; }
 .characteristics thead th { font-weight: 400; font-variant-caps: all-small-caps; letter-spacing: .08em; color: var(--grey-2); border-bottom: var(--rule-head); font-size: .9375rem; vertical-align: baseline; }
 .characteristics tbody th { font-weight: 400; }
