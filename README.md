@@ -96,8 +96,9 @@ rule. The serif title and the position line hold the left of the field, so the t
 stays the first thing read; the right of the field carries fig. 0, the mark dimensioned
 in grid units (overall 12, pitch 4, chain 5, 2, 5, the drop of 1 in red = the
 rupture). The title block (`.cartouche-titre`) docks in the lower right corner against
-the frame, as on a real plate: désignation x-rain, objet « Je mesure l'économie
-agentique », établi par, date, planche XR-01, échelle 1:1. The title block (kicker,
+the frame, as on a real plate, with four fields and no repeated fact: the drawing
+(« La marque »), the author, the date, and the unit that reads the dimensions
+(1 case = 1/16, the grid of fig. 0). Only date and unit carry a visible label. The title block (kicker,
 title, lead, links) starts at the inner edge of the frame and takes the whole left of
 the field, with no designation rail: an empty rail inside the frame reads as a dead
 band. From 680px the sheet is two columns; under 680px it stacks title, drawing, then

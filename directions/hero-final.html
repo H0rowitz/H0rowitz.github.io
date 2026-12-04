@@ -134,7 +134,7 @@ time { white-space: nowrap; }
 .mt-6 { margin-top: var(--s-6); }
 
 /* Small capitals: the drafting label. Every kicker, dt and table head. */
-.kicker { font-variant-caps: all-small-caps; letter-spacing: .08em; font-size: .9375rem; color: var(--grey-2); font-weight: 400; }
+.kicker { font-variant-caps: all-small-caps; letter-spacing: .08em; font-size: .9375rem; color: var(--grey-2); font-weight: 400; text-wrap: balance; }
 .kicker time { white-space: nowrap; }
 .kicker b { color: var(--ink); font-weight: 600; }
 .kicker a { color: inherit; }
@@ -251,13 +251,13 @@ time { white-space: nowrap; }
 .planche__champ figcaption { margin-top: var(--s-2); font-size: var(--fs-sm); line-height: 1.45; color: var(--grey); max-width: 22rem; }
 .cartouche-titre { grid-area: cartouche; border-top: var(--rule-cadre); display: grid; grid-template-columns: 1fr 1fr; }
 .cartouche-titre > div { padding: var(--s-1) var(--s-3) var(--s-2); border-bottom: var(--rule-ligne); min-width: 0; }
-.cartouche-titre > div:nth-child(odd):not(.span) { border-right: var(--rule-ligne); }
-.cartouche-titre .span { grid-column: 1 / -1; }
-.cartouche-titre > div:nth-last-child(-n+2):not(.span) { border-bottom: 0; }
+.cartouche-titre > div:nth-child(odd) { border-right: var(--rule-ligne); }
+.cartouche-titre > div:nth-last-child(-n+2) { border-bottom: 0; }
 .cartouche-titre dt { font-variant-caps: all-small-caps; letter-spacing: .08em; color: var(--grey-2); font-size: .8125rem; line-height: 1.3; }
 .cartouche-titre dd { font-family: var(--mono); font-size: var(--fs-data); overflow-wrap: anywhere; }
-.cartouche-titre .desig-x dd { font-weight: 700; font-size: 1.125rem; letter-spacing: .02em; }
-.cartouche-titre .objet dd { font-family: var(--serif); font-size: .9375rem; }
+.cartouche-titre .dessin, .cartouche-titre .auteur { display: flex; align-items: center; padding-block: var(--s-2); }
+.cartouche-titre .dessin dd { font-family: var(--serif); font-size: 1.0625rem; font-weight: 600; }
+.cartouche-titre .auteur dd { font-weight: 700; letter-spacing: .02em; }
 @media (min-width: 680px) {
   .planche { grid-template-columns: minmax(0, 1fr) 17rem; grid-template-rows: auto 1fr auto; grid-template-areas: "titre champ" "titre champ" "titre cartouche"; }
   .planche__titre { padding: var(--s-5) var(--s-5) var(--s-6); align-self: center; }
@@ -709,7 +709,7 @@ time { white-space: nowrap; }
       <p class="planche__liens"><a href="#h-finding">La dernière mesure</a><a href="../predictions.html">Le registre</a></p>
     </div>
     <figure class="planche__champ" aria-label="Figure 0 : la marque x-rain, cotée">
-      <p class="fig-k" aria-hidden="true"><span>Fig. 0 : la marque</span><span>cotée</span></p>
+      <p class="fig-k" aria-hidden="true"><span>Fig. 0</span><span>cotée</span></p>
       <svg class="dw" viewBox="0 14 240 287" role="img" aria-label="La marque x-rain dessinée et cotée en unités d'une grille de 16. Deux lignes pleines de 12, au pas de 4. La troisième casse : 5, un vide de 2, puis un talon de 5 tombé d'une unité. Ce décalage est la rupture.">
             <!-- 1 unit = 12 px; x = 12u, y = 22 + 12u. -->
             <rect class="solid" x="24" y="58" width="144" height="24"/>
@@ -755,12 +755,10 @@ time { white-space: nowrap; }
           </svg>
     </figure>
     <dl class="cartouche-titre" aria-label="Cartouche de la planche">
-      <div class="span desig-x"><dt>Désignation</dt><dd>x-rain</dd></div>
-      <div class="span objet"><dt>Objet</dt><dd>« Je mesure l'économie agentique »</dd></div>
-      <div><dt>Établi par</dt><dd>x-rain</dd></div>
-      <div><dt>Date</dt><dd><time datetime="2026-12-04">2026-12-04</time></dd></div>
-      <div><dt>Planche</dt><dd>XR-01</dd></div>
-      <div><dt>Échelle</dt><dd>1:1</dd></div>
+      <div class="dessin"><dt class="visually-hidden">Dessin</dt><dd>La marque</dd></div>
+      <div class="auteur"><dt class="visually-hidden">Auteur</dt><dd>x-rain</dd></div>
+      <div><dt>Date</dt><dd><time datetime="2026-12-04">4 déc. 2026</time></dd></div>
+      <div><dt>Unité</dt><dd>1 case = 1/16</dd></div>
     </dl>
   </section>
 
