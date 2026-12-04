@@ -190,7 +190,7 @@ Only one placeholder remains. Counts are occurrences per file, previews excluded
 
 | Placeholder | Occurrences | Status |
 |---|---|---|
-| `PLACEHOLDER:woro-public` | `instruments.html` 2, `index.html` 2, `essay.html` 3, `method.html` 1, plus 2 JSON-LD spots without a marker (see below) | woro is **private** with no licence file. The copy says so today; flip it the day the repo is public. |
+| `PLACEHOLDER:woro-public` | `instruments.html` 2, `index.html` 2, `bot-walls.html` 2, `method.html` 1, plus 2 JSON-LD spots without a marker (see below) | woro is **private** with no licence file. The copy says so today; flip it the day the repo is public. |
 
 Resolved on 2026-12-04:
 
@@ -215,12 +215,11 @@ lists every marker; delete each marker with its edit. `README` link below means
 | `instruments.html` status chip | `private repository, opening planned` | `OSS, <licence>` |
 | `instruments.html` links | `Repository and README: on request` | `<a href="https://github.com/H0rowitz/woro">Repository</a>` and `<a href="README link">README: Turnstile measurements</a>` |
 | `instruments.html` JSON-LD (no marker) | `"license": "proprietary"` | `"codeRepository": "https://github.com/H0rowitz/woro", "license": "<licence URL>"` |
-| `index.html` finding action | `<a href="essay.html#protocol">The protocol</a>` | `<a href="README link">The protocol (woro README)</a>` |
+| `index.html` finding action | `<a href="bot-walls.html#protocol">The protocol</a>` | `<a href="README link">The protocol (woro README)</a>` |
 | `index.html` woro row | `private (opening planned), run …` | `OSS, run …` |
-| `essay.html` figure source | `woro, README (private repository, on request)` | `<a href="README link">woro, README</a>` |
-| `essay.html` protocol head | `<span>woro README, …; private repository, on request</span>` | `<a href="README link">woro README, <time …>2026-11-26</time></a>` |
-| `essay.html` sources list | `woro, README (private repository, on request)` | `<a href="README link">woro, README</a>` |
-| `essay.html` JSON-LD citation (no marker) | no `url` | add `"url": "README link"` |
+| `bot-walls.html` protocol head | `<span>woro README, …; private repository, on request</span>` | `<a href="README link">woro README, <time …>2026-11-26</time></a>` |
+| `bot-walls.html` sources list | `woro, README (private repository, on request)` | `<a href="README link">woro, README</a>` |
+| `bot-walls.html` JSON-LD citation (no marker) | no `url` | add `"url": "README link"` |
 | `method.html` reproducibility | `seeds and scripts in the repository, to be opened` | `Seeds and scripts published, run hashed, traces kept.` |
 
 Optional at the same time: `method.html` "with the same protocol" can go back to "with

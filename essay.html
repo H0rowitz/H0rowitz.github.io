@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=B612+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
-<link rel="stylesheet" href="styles.css?v=b91ec48a">
-<script src="site.js?v=321e7d5d" defer></script>
+<link rel="stylesheet" href="styles.css?v=2f0d8b04">
+<script src="site.js?v=dd509f44" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -30,7 +30,6 @@
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "isPartOf": { "@id": "https://h0rowitz.github.io/#site" },
   "isBasedOn": [
-    { "@type": "CreativeWork", "name": "woro, README: opening a page behind Cloudflare (Turnstile measurement)", "dateModified": "2026-11-26" },
     { "@type": "Dataset", "name": "woro run fatou, 2026-11-24: 6 passes, anonymised marketplace", "url": "https://h0rowitz.github.io/data/runs/fatou-2026-11-24/results.jsonl", "encodingFormat": "application/jsonl", "temporalCoverage": "2026-11-24" },
     { "@type": "WebPage", "name": "Reduck, LinkedIn benchmark (self-declared)", "url": "https://reduck.ai" }
   ],
@@ -66,7 +65,6 @@
     <p class="kicker"><a href="writing.html">Writing</a>, essay, doctrine, <time datetime="2026-12-04">4 Dec 2026</time></p>
     <h1 class="title" id="h-essay">A click costs 68,000 tokens</h1>
     <p class="spec">
-      <a href="#protocol">protocol <b>Turnstile</b></a>
       <a href="data/runs/fatou-2026-11-24/results.jsonl">run <b>fatou</b> → JSONL</a>
       <span>licence <b>CC BY 4.0</b></span>
       <span>reading <b>5 min</b></span>
@@ -78,16 +76,15 @@
   <div class="essay-body">
     <p class="lede">I call <b>rediscovery cost</b> what an agent pays on every visit to understand a site it has already understood. It is measured in tokens burned before the first useful click: read the page, guess the selectors, try, fail, try again. A script pays that cost once, when it is written, then zero on every run.</p>
 
-    <h2><span class="n">Case</span>Two measurements, two sources</h2>
+    <h2><span class="n">Case</span>One figure, not mine</h2>
     <p>Reduck publishes on its home page a comparison measured in house: a profile search on LinkedIn costs a browsing agent 68,400 tokens, against 9,800 for an agent running a script. Seven to one. It is their figure, on their product, and I take it as a clue.</p>
-    <p>My own measurement, made with woro (my measuring tool), is about something else: getting through bot walls. Same browser profile, same IP address, same Cloudflare page. In headless mode, with no window, the Turnstile challenge returns 284 characters of text. With a real window, 10,791. Thirty-eight times more content for the same click, because the wall only opens for a browser that looks like a browser.</p>
 
     <figure class="fig" aria-labelledby="fig1-cap">
-      <p class="fig-k"><span>Fig. 1: two gaps, two standards of proof</span><span>separate scales</span></p>
+      <p class="fig-k"><span>Fig. 1: the gap Reduck announces</span><span>self-declared</span></p>
       <div class="fig-panels">
         <div>
           <div class="panel-h">
-            <h3>A: tokens for one LinkedIn search<span>Reduck’s figures, in tokens</span></h3>
+            <h3>Tokens for one LinkedIn search<span>Reduck’s figures, in tokens</span></h3>
             <span class="stamp stamp--unmeasured stamp--sm">Not measured<small>self-declared</small></span>
           </div>
           <svg class="dw" viewBox="0 0 320 124" role="img" aria-label="Not measured, figures announced by Reduck. Browsing agent: 68,400 tokens. Agent running a script: 9,800 tokens. About 7 to 1.">
@@ -101,27 +98,10 @@
               <text class="g" x="62" y="90" font-size="13">≈ 7 to 1, not verified here</text>
             </svg>
         </div>
-        <div>
-          <div class="panel-h">
-            <h3>B: text returned by the Turnstile challenge<span>my own measurement, in characters</span></h3>
-            <span class="stamp stamp--measured stamp--sm">Measured<small>woro</small></span>
-          </div>
-          <svg class="dw" viewBox="0 0 320 124" role="img" aria-label="Measured. No window, the wall: 284 characters, break. With window, the content: 10,791 characters. 38 times more.">
-              <line class="ext" x1="10" y1="6" x2="10" y2="114"/>
-              <text class="rt" x="16" y="18" font-size="14">no window → wall</text>
-              <rect class="rf" x="10" y="26" width="8" height="14"/>
-              <text class="rt" x="24" y="38" font-size="13" font-weight="700" letter-spacing="1">BREAK</text>
-              <text class="mono rt" x="310" y="18" font-size="14" text-anchor="end">284</text>
-              <text x="16" y="70" font-size="14">with window → content</text>
-              <rect class="solid" x="10" y="78" width="300" height="14"/>
-              <text class="mono" x="310" y="70" font-size="14" text-anchor="end"><tspan class="grp">10<tspan class="sep">,</tspan>791</tspan></text>
-              <text x="310" y="114" font-size="14" text-anchor="end"><tspan class="mono" font-weight="700">×38</tspan> = 38 times more text</text>
-            </svg>
-        </div>
       </div>
       <div class="read">
-        <figcaption id="fig1-cap" class="howto"><b>How to read:</b> A in tokens, B in characters. Each panel has its own scale: do not set a bar from A against a bar from B. Solid bar: measured here. Dashed outline: third party figure announced by Reduck, which I have not replayed. In B, <span class="r">the red bar is the one that breaks</span>: with no window, the browser hits the wall.
-          <span class="src-line">Sources: reduck.ai, home page, accessed <time datetime="2026-12-04">2026-12-04</time>; woro, README (private repository, on request)<!-- PLACEHOLDER:woro-public --> of <time datetime="2026-11-26">2026-11-26</time>, same profile and IP.</span>
+        <figcaption id="fig1-cap" class="howto"><b>How to read:</b> dashed outline: a third party figure announced by Reduck, which I have not replayed. Until I do, it is a clue, not a measurement.
+          <span class="src-line">Sources: reduck.ai, home page, accessed <time datetime="2026-12-04">2026-12-04</time>.</span>
         </figcaption>
       </div>
     </figure>
@@ -141,6 +121,7 @@
     <h2><span class="n">2</span>What the script does not solve</h2>
     <p>Fragility. A site changes more often than you think, and the real cost of a script is not writing it, it is maintaining it. Reduck covers 676 sites with 1,200 scripts and claims the agent repairs a broken script by rewriting it against the site as it is today. That is plausible, and I have not measured it on their side.</p>
     <p>On my side, repair is a loop: the agent rewrites, a gate kept at arm’s length checks, the score says whether the rewrite improved or degraded things. Without that gate, repair is a belief. With it, repair is a measurement. The rediscovery cost then comes back once per breakage, not once per visit.</p>
+    <p>Walls. A frozen path does not freeze the way in. A script that runs headless meets bot walls like any bot: on one Cloudflare page, my headless browser got 284 characters where a windowed one got 10,791 (<a href="bot-walls.html">the measurement</a>). The script needs a browser that looks like a browser, and that costs more than a headless one.</p>
     <p>Exception: sites that change on every visit, with dynamic prices and personalised recommendations, script badly. For them, the agent that clicks stays the right tool, and the script is only a cache.</p>
 
     <h2><span class="n">3</span>What it changes when you measure</h2>
@@ -157,122 +138,11 @@
     <p>Use whatever approach you like. But if you have to cross the same site more than three times, freeze the path in a script, and watch it: a dead script gives no warning.</p>
   </aside>
 
-  <section class="run-link" id="protocol" aria-labelledby="h-proto">
-    <div class="run-link__head">
-      <h2 class="kicker" id="h-proto">Protocol of the Turnstile measurement</h2>
-      <span>woro README, <time datetime="2026-11-26">2026-11-26</time>; private repository, on request</span><!-- PLACEHOLDER:woro-public -->
-    </div>
-    <figure class="drawing" aria-labelledby="fig2-cap">
-      <p class="fig-k"><span>Fig. 2: the wall drawing</span><span>to scale</span></p>
-      <div class="frame">
-        <!-- Read left to right as a sentence: what is held constant, the
-             one thing that changes (the window), the control, what got
-             through. Both bars share one origin and one scale. -->
-        <svg class="dw wide" viewBox="0 0 760 304" aria-hidden="true">
-          <text class="head" x="20" y="26" font-size="15">what stays the same</text>
-          <text class="head" x="740" y="26" font-size="15" text-anchor="end">what the browser gets to read</text>
-
-          <rect class="box" x="20" y="88" width="150" height="164"/>
-          <text x="95" y="132" font-size="17" font-weight="600" text-anchor="middle">same</text>
-          <text x="95" y="153" font-size="17" font-weight="600" text-anchor="middle">browser</text>
-          <text x="95" y="186" font-size="14" text-anchor="middle">same profile</text>
-          <text x="95" y="204" font-size="14" text-anchor="middle">same IP address</text>
-          <text x="95" y="222" font-size="14" text-anchor="middle">same page</text>
-
-          <!-- the control: stops above the second path, which goes through -->
-          <text x="380" y="58" font-size="15" text-anchor="middle">bot check</text>
-          <text x="380" y="75" font-size="14" text-anchor="middle">by Cloudflare</text>
-          <line class="wall" x1="380" y1="86" x2="380" y2="204"/>
-
-          <!-- path 1: no window, stopped -->
-          <text x="182" y="114" font-size="16">no window → wall</text>
-          <line class="ink" x1="170" y1="124" x2="364" y2="124"/>
-          <line class="rwall" x1="380" y1="106" x2="380" y2="142"/>
-          <path class="rs" d="M368 110 L374 117 L362 124 L374 131 L368 138"/>
-          <text class="rt" x="366" y="154" font-size="16" font-weight="700" letter-spacing="1.5" text-anchor="end">BREAK</text>
-          <text class="rt" x="366" y="172" font-size="15" text-anchor="end">taken for a bot</text>
-
-          <!-- path 2: real window, through -->
-          <text x="182" y="222" font-size="16">with window → content</text>
-          <line class="ink" x1="170" y1="232" x2="410" y2="232"/>
-          <path class="solid" d="M419 232 l-10 -4.5 v9z"/>
-          <text x="366" y="252" font-size="14" text-anchor="end">let through</text>
-
-          <!-- what was read: same origin, same scale (320 units = 10,791 chars) -->
-          <line class="ext-d" x1="420" y1="100" x2="420" y2="272"/>
-          <rect class="rf" x="420" y="117" width="8" height="14"/>
-          <text class="rt" x="440" y="129" font-size="16"><tspan class="mono" font-weight="700">284</tspan> characters: the wall page</text>
-          <text class="g" x="440" y="148" font-size="14">nothing else to read</text>
-          <text x="420" y="216" font-size="14">the whole page</text>
-          <rect class="solid" x="420" y="225" width="320" height="14"/>
-          <line class="ext" x1="740" y1="244" x2="740" y2="272"/>
-          <line class="thin" x1="420" y1="262" x2="740" y2="262"/>
-          <path class="solid" d="M420 262 l8 -3.5 v7z M740 262 l-8 -3.5 v7z"/>
-          <rect class="ko" x="502" y="251" width="156" height="22"/>
-          <text x="580" y="267" font-size="16" text-anchor="middle"><tspan class="mono grp" font-weight="700">10<tspan class="sep">,</tspan>791</tspan> characters</text>
-          <text class="g" x="740" y="294" font-size="14" text-anchor="end">Both bars start from the same line, on the same scale.</text>
-        </svg>
-        <svg class="dw narrow" viewBox="0 0 340 344" aria-hidden="true">
-          <text class="head" x="10" y="16" font-size="14">what stays the same</text>
-          <rect class="box" x="10" y="24" width="320" height="60"/>
-          <text x="170" y="50" font-size="17" font-weight="600" text-anchor="middle">same browser</text>
-          <text x="170" y="72" font-size="13.5" text-anchor="middle">same profile, same IP address, same page</text>
-
-          <text x="206" y="112" font-size="14" text-anchor="middle">Cloudflare bot check</text>
-          <line class="wall" x1="206" y1="120" x2="206" y2="226"/>
-
-          <line class="ink" x1="30" y1="84" x2="30" y2="252"/>
-          <text x="44" y="142" font-size="14.5">no window → wall</text>
-          <line class="ink" x1="30" y1="152" x2="193" y2="152"/>
-          <line class="rwall" x1="206" y1="136" x2="206" y2="168"/>
-          <path class="rs" d="M197 140 L202 146 L192 152 L202 158 L197 164"/>
-          <text class="rt" x="194" y="182" font-size="15" font-weight="700" letter-spacing="1.2" text-anchor="end">BREAK</text>
-          <text class="rt" x="194" y="199" font-size="14" text-anchor="end">taken for a bot</text>
-          <rect class="rf" x="222" y="145" width="3" height="14"/>
-          <text class="rt" x="232" y="157" font-size="14"><tspan class="mono" font-weight="700">284</tspan> characters</text>
-          <text x="232" y="175" font-size="13">the wall page</text>
-
-          <text x="44" y="242" font-size="14.5">with window → content</text>
-          <line class="ink" x1="30" y1="252" x2="213" y2="252"/>
-          <path class="solid" d="M221 252 l-9 -4 v8z"/>
-          <text x="194" y="270" font-size="13" text-anchor="end">let through</text>
-          <line class="ext-d" x1="222" y1="134" x2="222" y2="292"/>
-          <rect class="solid" x="222" y="245" width="108" height="14"/>
-          <line class="ext" x1="330" y1="262" x2="330" y2="292"/>
-          <line class="thin" x1="222" y1="286" x2="330" y2="286"/>
-          <path class="solid" d="M222 286 l7 -3 v6z M330 286 l-7 -3 v6z"/>
-          <text x="271" y="306" font-size="13.5" text-anchor="middle"><tspan class="mono grp" font-weight="700">10<tspan class="sep">,</tspan>791</tspan> characters</text>
-          <text class="g" x="10" y="336" font-size="13">Both bars are on the same scale.</text>
-        </svg>
-        <dl class="title-block">
-          <div class="title-cell"><dt>Title</dt><dd>Cloudflare’s bot wall</dd></div>
-          <div class="ratio-cell"><dt>Ratio</dt><dd><b>×38</b> = 38 times more readable content</dd></div>
-          <div><dt>Source</dt><dd>woro README</dd></div>
-          <div><dt>Date</dt><dd><time datetime="2026-11-26">2026-11-26</time></dd></div>
-        </dl>
-      </div>
-      <div class="read">
-        <p class="margin-note"><b>Tolerance not published</b>A single measurement, no known margin of error.</p>
-        <figcaption id="fig2-cap" class="howto"><b>How to read:</b> the browser, the IP address and the page stay the same; only one thing changes, whether the window is shown or not. <span class="r">With no window, it breaks</span>: Cloudflare’s check takes the browser for a bot and only shows the wall page, 284 characters. With the window, it gets through and reads the whole page, 10,791 characters.</figcaption>
-      </div>
-    </figure>
-    <table class="trace">
-      <caption class="visually-hidden">Protocol of the Turnstile measurement, recorded in the woro README; this is not the trace of a run</caption>
-      <thead><tr><th scope="col">#</th><th scope="col">Step</th><th scope="col" class="v">Result</th></tr></thead>
-      <tbody>
-        <tr><td class="i">1</td><td class="step">browser profile and IP fixed</td><td class="v ok">identical</td></tr>
-        <tr class="rupture"><td class="i">2</td><td class="step">no window → Turnstile challenge</td><td class="v ko">284 chars, WALL</td></tr>
-        <tr><td class="i">3</td><td class="step">real window → same challenge</td><td class="v ok"><span class="grp">10<span class="sep">,</span>791</span> chars, OK</td></tr>
-      </tbody>
-    </table>
-  </section>
-
   <section class="cite" id="cite" aria-labelledby="h-cite">
     <div class="cite__row"><h2 class="kicker" id="h-cite">Citation</h2><button class="btn btn--ghost" type="button" data-copy="cite-essay" hidden>copy</button></div>
     <pre id="cite-essay">H0rowitz, “A click costs 68,000 tokens”, 4 Dec 2026, https://h0rowitz.github.io/essay.html, CC BY 4.0.</pre>
     <ul class="sources">
       <li>reduck.ai: LinkedIn benchmark, self-declared, accessed <time datetime="2026-12-04">2026-12-04</time></li>
-      <li>woro, README (private repository, on request)<!-- PLACEHOLDER:woro-public -->: Turnstile measurements, same profile and IP, <time datetime="2026-11-26">2026-11-26</time></li>
       <li>Visa study, <time datetime="2026-11">2026-11</time>: 43% failures</li>
       <li><a href="data/runs/fatou-2026-11-24/results.jsonl">fatou run</a>, <time datetime="2026-11-24">2026-11-24</time>: 6 passes, raw results in JSONL, anonymised marketplace</li>
     </ul>

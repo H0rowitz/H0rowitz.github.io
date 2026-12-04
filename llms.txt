@@ -11,6 +11,7 @@ All content is in English. Figures are dated; data dates are in ISO 8601. Cite w
 - [Writing](https://h0rowitz.github.io/writing.html): essays, runs and cases, published and forthcoming
 - [Your site looks like Claude](https://h0rowitz.github.io/design-slop.html): essay of 2026-12-04 on the generated median in design, and the reference class chosen for this site
 - [A click costs 68,000 tokens](https://h0rowitz.github.io/essay.html): essay of 2026-12-04 on the cost of rediscovery
+- [A headless browser sees 284 characters](https://h0rowitz.github.io/bot-walls.html): measurement note of 2026-12-04, Cloudflare Turnstile with and without a browser window
 - [Predictions](https://h0rowitz.github.io/predictions.html): public register, 12 entries, 0 scored as of 2026-12-04
 - [Method](https://h0rowitz.github.io/method.html): what is measured, what is not, how to contradict me
 

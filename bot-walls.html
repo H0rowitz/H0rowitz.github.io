@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A headless browser sees 284 characters / H0rowitz</title>
+<meta name="description" content="Same profile, same IP, same Cloudflare page: with no window, the Turnstile wall returns 284 characters; with a real window, 10,791. What that means for agents and scripts.">
+<link rel="canonical" href="https://h0rowitz.github.io/bot-walls.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=B612+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
+<link rel="stylesheet" href="styles.css?v=2f0d8b04">
+<script src="site.js?v=dd509f44" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "A headless browser sees 284 characters",
+  "url": "https://h0rowitz.github.io/bot-walls.html",
+  "inLanguage": "en",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "timeRequired": "PT2M",
+  "genre": "measurement note",
+  "author": { "@id": "https://h0rowitz.github.io/#desk", "@type": "Person", "name": "H0rowitz" },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isPartOf": { "@id": "https://h0rowitz.github.io/#site" },
+  "isBasedOn": [
+    { "@type": "CreativeWork", "name": "woro, README: opening a page behind Cloudflare (Turnstile measurement)", "dateModified": "2026-11-26" }
+  ],
+  "abstract": "Same browser profile, IP address and Cloudflare page: with no window the Turnstile challenge returns 284 characters, with a real window 10,791. The wall reads how the browser runs, not who sends it."
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="sigil" viewBox="0 0 16 16" aria-hidden="true"><rect class="r" x="2" y="3" width="12" height="2"/><rect class="r" x="2" y="7" width="12" height="2"/><rect class="r" x="2" y="11" width="5" height="2"/><rect class="x" x="9" y="12" width="5" height="2"/></svg>
+      H0rowitz
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="instruments.html">Instruments</a></li>
+        <li><a href="writing.html" aria-current="true">Writing</a></li>
+        <li><a href="predictions.html">Predictions</a></li>
+        <li><a href="method.html">Method</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Black sheet" title="Black sheet / paper" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1.75" y="1.75" width="14.5" height="14.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="1.75" y="1.75" width="7.25" height="14.5" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<article class="essay" aria-labelledby="h-note">
+
+  <header class="essay-head">
+    <p class="kicker"><a href="writing.html">Writing</a>, measurement note, <time datetime="2026-12-04">4 Dec 2026</time></p>
+    <h1 class="title" id="h-note">A headless browser sees 284 characters</h1>
+    <p class="spec">
+      <a href="#protocol">protocol <b>Turnstile</b></a>
+      <span>licence <b>CC BY 4.0</b></span>
+      <span>reading <b>2 min</b></span>
+      <a class="spec__cite" href="#cite">cite</a>
+    </p>
+    <p class="epistemic"><b>Epistemic status:</b> one measurement, one page, no margin of error. Enough to show the effect exists, not to say how common it is.</p>
+  </header>
+
+  <div class="essay-body">
+    <p class="lede">Many sites put a <b>bot wall</b> in front of their pages: a check that decides, before serving anything, whether the visitor is a person. Cloudflare’s is called Turnstile. Agents and scripts both have to get through it.</p>
+
+    <h2><span class="n">Result</span>Same everything, one switch</h2>
+    <p>Same browser profile, same IP address, same Cloudflare page. The only change: whether the browser runs <b>headless</b>, with no window, the default in Playwright and Puppeteer, or with a real window. Headless, the page returns <span class="num">284</span> characters: the wall. With a window, it returns <span class="num">10<span class="sep">,</span>791</span>: the whole page. Thirty-eight times more text.</p>
+
+    <h2><span class="n">Why it matters</span>The wall reads how you run</h2>
+    <p>Here, the wall did not judge who sent the browser or what it wanted. It judged how the browser ran. So an agent, or a script, that runs headless to save resources can be blocked from a page a person reads without trouble, and the failure is silent: it gets a page, just not the one it asked for. Anyone measuring sites with agents has to tell this kind of break apart from a broken site.</p>
+
+    <h2><span class="n">Limits</span>What this does not show</h2>
+    <p>One page, one day, one browser. It does not say how many sites run such a wall, how often a headless browser fails it, or whether a windowed browser always passes. Those are questions for the <a href="instruments.html#barometer">barometer</a>, which runs across many sites every month.</p>
+  </div>
+
+  <section class="run-link" id="protocol" aria-labelledby="h-proto">
+    <div class="run-link__head">
+      <h2 class="kicker" id="h-proto">Protocol of the Turnstile measurement</h2>
+      <span>woro README, <time datetime="2026-11-26">2026-11-26</time>; private repository, on request</span><!-- PLACEHOLDER:woro-public -->
+    </div>
+    <figure class="drawing" aria-labelledby="fig1-cap">
+      <p class="fig-k"><span>Fig. 1: the wall drawing</span><span>to scale</span></p>
+      <div class="frame">
+        <!-- Read left to right as a sentence: what is held constant, the
+             one thing that changes (the window), the control, what got
+             through. Both bars share one origin and one scale. -->
+        <svg class="dw wide" viewBox="0 0 760 304" aria-hidden="true">
+          <text class="head" x="20" y="26" font-size="15">what stays the same</text>
+          <text class="head" x="740" y="26" font-size="15" text-anchor="end">what the browser gets to read</text>
+
+          <rect class="box" x="20" y="88" width="150" height="164"/>
+          <text x="95" y="132" font-size="17" font-weight="600" text-anchor="middle">same</text>
+          <text x="95" y="153" font-size="17" font-weight="600" text-anchor="middle">browser</text>
+          <text x="95" y="186" font-size="14" text-anchor="middle">same profile</text>
+          <text x="95" y="204" font-size="14" text-anchor="middle">same IP address</text>
+          <text x="95" y="222" font-size="14" text-anchor="middle">same page</text>
+
+          <!-- the control: stops above the second path, which goes through -->
+          <text x="380" y="58" font-size="15" text-anchor="middle">bot check</text>
+          <text x="380" y="75" font-size="14" text-anchor="middle">by Cloudflare</text>
+          <line class="wall" x1="380" y1="86" x2="380" y2="204"/>
+
+          <!-- path 1: no window, stopped -->
+          <text x="182" y="114" font-size="16">no window → wall</text>
+          <line class="ink" x1="170" y1="124" x2="364" y2="124"/>
+          <line class="rwall" x1="380" y1="106" x2="380" y2="142"/>
+          <path class="rs" d="M368 110 L374 117 L362 124 L374 131 L368 138"/>
+          <text class="rt" x="366" y="154" font-size="16" font-weight="700" letter-spacing="1.5" text-anchor="end">BREAK</text>
+          <text class="rt" x="366" y="172" font-size="15" text-anchor="end">taken for a bot</text>
+
+          <!-- path 2: real window, through -->
+          <text x="182" y="222" font-size="16">with window → content</text>
+          <line class="ink" x1="170" y1="232" x2="410" y2="232"/>
+          <path class="solid" d="M419 232 l-10 -4.5 v9z"/>
+          <text x="366" y="252" font-size="14" text-anchor="end">let through</text>
+
+          <!-- what was read: same origin, same scale (320 units = 10,791 chars) -->
+          <line class="ext-d" x1="420" y1="100" x2="420" y2="272"/>
+          <rect class="rf" x="420" y="117" width="8" height="14"/>
+          <text class="rt" x="440" y="129" font-size="16"><tspan class="mono" font-weight="700">284</tspan> characters: the wall page</text>
+          <text class="g" x="440" y="148" font-size="14">nothing else to read</text>
+          <text x="420" y="216" font-size="14">the whole page</text>
+          <rect class="solid" x="420" y="225" width="320" height="14"/>
+          <line class="ext" x1="740" y1="244" x2="740" y2="272"/>
+          <line class="thin" x1="420" y1="262" x2="740" y2="262"/>
+          <path class="solid" d="M420 262 l8 -3.5 v7z M740 262 l-8 -3.5 v7z"/>
+          <rect class="ko" x="502" y="251" width="156" height="22"/>
+          <text x="580" y="267" font-size="16" text-anchor="middle"><tspan class="mono grp" font-weight="700">10<tspan class="sep">,</tspan>791</tspan> characters</text>
+          <text class="g" x="740" y="294" font-size="14" text-anchor="end">Both bars start from the same line, on the same scale.</text>
+        </svg>
+        <svg class="dw narrow" viewBox="0 0 340 344" aria-hidden="true">
+          <text class="head" x="10" y="16" font-size="14">what stays the same</text>
+          <rect class="box" x="10" y="24" width="320" height="60"/>
+          <text x="170" y="50" font-size="17" font-weight="600" text-anchor="middle">same browser</text>
+          <text x="170" y="72" font-size="13.5" text-anchor="middle">same profile, same IP address, same page</text>
+
+          <text x="206" y="112" font-size="14" text-anchor="middle">Cloudflare bot check</text>
+          <line class="wall" x1="206" y1="120" x2="206" y2="226"/>
+
+          <line class="ink" x1="30" y1="84" x2="30" y2="252"/>
+          <text x="44" y="142" font-size="14.5">no window → wall</text>
+          <line class="ink" x1="30" y1="152" x2="193" y2="152"/>
+          <line class="rwall" x1="206" y1="136" x2="206" y2="168"/>
+          <path class="rs" d="M197 140 L202 146 L192 152 L202 158 L197 164"/>
+          <text class="rt" x="194" y="182" font-size="15" font-weight="700" letter-spacing="1.2" text-anchor="end">BREAK</text>
+          <text class="rt" x="194" y="199" font-size="14" text-anchor="end">taken for a bot</text>
+          <rect class="rf" x="222" y="145" width="3" height="14"/>
+          <text class="rt" x="232" y="157" font-size="14"><tspan class="mono" font-weight="700">284</tspan> characters</text>
+          <text x="232" y="175" font-size="13">the wall page</text>
+
+          <text x="44" y="242" font-size="14.5">with window → content</text>
+          <line class="ink" x1="30" y1="252" x2="213" y2="252"/>
+          <path class="solid" d="M221 252 l-9 -4 v8z"/>
+          <text x="194" y="270" font-size="13" text-anchor="end">let through</text>
+          <line class="ext-d" x1="222" y1="134" x2="222" y2="292"/>
+          <rect class="solid" x="222" y="245" width="108" height="14"/>
+          <line class="ext" x1="330" y1="262" x2="330" y2="292"/>
+          <line class="thin" x1="222" y1="286" x2="330" y2="286"/>
+          <path class="solid" d="M222 286 l7 -3 v6z M330 286 l-7 -3 v6z"/>
+          <text x="271" y="306" font-size="13.5" text-anchor="middle"><tspan class="mono grp" font-weight="700">10<tspan class="sep">,</tspan>791</tspan> characters</text>
+          <text class="g" x="10" y="336" font-size="13">Both bars are on the same scale.</text>
+        </svg>
+        <dl class="title-block">
+          <div class="title-cell"><dt>Title</dt><dd>Cloudflare’s bot wall</dd></div>
+          <div class="ratio-cell"><dt>Ratio</dt><dd><b>×38</b> = 38 times more readable content</dd></div>
+          <div><dt>Source</dt><dd>woro README</dd></div>
+          <div><dt>Date</dt><dd><time datetime="2026-11-26">2026-11-26</time></dd></div>
+        </dl>
+      </div>
+      <div class="read">
+        <p class="margin-note"><b>Tolerance not published</b>A single measurement, no known margin of error.</p>
+        <figcaption id="fig1-cap" class="howto"><b>How to read:</b> the browser, the IP address and the page stay the same; only one thing changes, whether the window is shown or not. <span class="r">With no window, it breaks</span>: Cloudflare’s check takes the browser for a bot and only shows the wall page, 284 characters. With the window, it gets through and reads the whole page, 10,791 characters.</figcaption>
+      </div>
+    </figure>
+    <table class="trace">
+      <caption class="visually-hidden">Protocol of the Turnstile measurement, recorded in the woro README; this is not the trace of a run</caption>
+      <thead><tr><th scope="col">#</th><th scope="col">Step</th><th scope="col" class="v">Result</th></tr></thead>
+      <tbody>
+        <tr><td class="i">1</td><td class="step">browser profile and IP fixed</td><td class="v ok">identical</td></tr>
+        <tr class="rupture"><td class="i">2</td><td class="step">no window → Turnstile challenge</td><td class="v ko">284 chars, WALL</td></tr>
+        <tr><td class="i">3</td><td class="step">real window → same challenge</td><td class="v ok"><span class="grp">10<span class="sep">,</span>791</span> chars, OK</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="cite" id="cite" aria-labelledby="h-cite">
+    <div class="cite__row"><h2 class="kicker" id="h-cite">Citation</h2><button class="btn btn--ghost" type="button" data-copy="cite-note" hidden>copy</button></div>
+    <pre id="cite-note">H0rowitz, “A headless browser sees 284 characters”, 4 Dec 2026, https://h0rowitz.github.io/bot-walls.html, CC BY 4.0.</pre>
+    <ul class="sources">
+      <li>woro, README (private repository, on request)<!-- PLACEHOLDER:woro-public -->: Turnstile measurements, same profile and IP, <time datetime="2026-11-26">2026-11-26</time></li>
+    </ul>
+  </section>
+
+  <p class="meta mt-6">Every figure on this page comes from a measurement or a named source. Nothing is simulated.</p>
+
+</article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>H0rowitz, independent analyst. Content CC BY 4.0. Published <time datetime="2026-12-04">4 Dec 2026</time>. <a href="method.html#cite">Cite this page</a>.</p>
+    <nav aria-label="Data"><p class="data-links">Data: <a href="data/register.json">the prediction register (JSON)</a>, <a href="llms.txt">the map for agents (llms.txt)</a></p></nav>
+  </div>
+</footer>
+</body>
+</html>
