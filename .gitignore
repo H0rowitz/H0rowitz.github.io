@@ -1,0 +1,4 @@
+*.preview.html
+directions/captures/
+__pycache__/
+.DS_Store

@@ -1,0 +1,25 @@
+# x-rain
+
+> Desk de mesure de l'économie agentique : qui laisse passer les agents, où ça casse, à quelle vitesse ça change. Méthode publiée, prédictions scorées en public, licence CC BY 4.0.
+
+Tout le contenu est en français. Les chiffres sont datés ; les dates des données sont en ISO 8601. Citer avec le lien de la page et la date de consultation.
+
+## Pages
+
+- [Accueil](https://h0rowitz.github.io/): dernière mesure, prochaine échéance du registre, index
+- [Instruments](https://h0rowitz.github.io/instruments.html): woro, baromètre, mnema, skillproof, avec statut et compteurs
+- [Écrits](https://h0rowitz.github.io/ecrits.html): essais, runs et cas, publiés et à paraître
+- [Votre site ressemble à du Claude](https://h0rowitz.github.io/design-slop.html): essai du 2026-12-04 sur la médiane générée en design, et la classe de référence retenue pour ce site
+- [Le clic coûte 68 000 tokens](https://h0rowitz.github.io/essai.html): essai du 2026-12-04 sur le coût de redécouverte
+- [Prédictions](https://h0rowitz.github.io/predictions.html): registre public, 12 entrées, 0 scorée au 2026-12-04
+- [Méthode](https://h0rowitz.github.io/methode.html): ce qui est mesuré, ce qui ne l'est pas, comment contredire le desk
+
+## Données brutes
+
+- [registre.json](https://h0rowitz.github.io/donnees/registre.json): le registre des prédictions, texte verbatim du registre source ; chaque entrée porte son sha256 ; les scellées ne portent que lui, leurs dates et leur statut, sans texte
+- [verifier.py](https://h0rowitz.github.io/donnees/verifier.py): recalcule les hashes du registre (Python 3, bibliothèque standard) ; la spec du hash est dans sa docstring
+- [run fatou, 2026-11-24](https://h0rowitz.github.io/donnees/runs/fatou-2026-11-24/results.jsonl): 6 passages d'un run woro sur une marketplace de crédit anonymisée, une ligne JSON par passage
+
+## Optional
+
+- [Contrat d'édition du baromètre](https://h0rowitz.github.io/methode.html#reproductibilite)

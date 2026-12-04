@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Votre site ressemble à du Claude · x-rain</title>
+<meta name="description" content="La médiane générée : pourquoi un site construit par un modèle se reconnaît, et pourquoi choisir une classe de référence avant de toucher un pixel.">
+<link rel="canonical" href="https://h0rowitz.github.io/design-slop.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=B612+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Votre site ressemble à du Claude",
+  "url": "https://h0rowitz.github.io/design-slop.html",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "timeRequired": "PT4M",
+  "genre": "essai",
+  "author": { "@id": "https://h0rowitz.github.io/#desk", "@type": "Person", "name": "x-rain" },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isPartOf": { "@id": "https://h0rowitz.github.io/#site" },
+  "isBasedOn": [
+    { "@type": "WebSite", "name": "Thinking Machines", "url": "https://thinkingmachines.ai" },
+    { "@type": "WebSite", "name": "OpenAI", "url": "https://openai.com" },
+    { "@type": "WebSite", "name": "SpaceX SI", "url": "https://spacexsi.com" },
+    { "@type": "SoftwareSourceCode", "name": "Dépôt du site x-rain", "codeRepository": "https://github.com/H0rowitz/H0rowitz.github.io" }
+  ],
+  "abstract": "Un site généré ressemble à un site généré parce qu'il est l'échantillon le plus probable d'une distribution. La sortie est une classe de référence que le modèle n'a pas sur-apprise."
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="sigil" viewBox="0 0 16 16" aria-hidden="true"><rect class="r" x="2" y="3" width="12" height="2"/><rect class="r" x="2" y="7" width="12" height="2"/><rect class="r" x="2" y="11" width="5" height="2"/><rect class="x" x="9" y="12" width="5" height="2"/></svg>
+      x-rain
+    </a>
+    <nav class="site-nav" aria-label="Principale">
+      <ul>
+        <li><a href="instruments.html">Instruments</a></li>
+        <li><a href="ecrits.html" aria-current="true">Écrits</a></li>
+        <li><a href="predictions.html">Prédictions</a></li>
+        <li><a href="methode.html">Méthode</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Fond noir" title="Fond noir / fond clair" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1.75" y="1.75" width="14.5" height="14.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="1.75" y="1.75" width="7.25" height="14.5" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<article class="essay" aria-labelledby="h-essay">
+
+  <header class="essay-head">
+    <p class="kicker"><a href="ecrits.html">Écrits</a> · essai · design · <time datetime="2026-12-04">4 déc. 2026</time></p>
+    <h1 class="title" id="h-essay">Votre site ressemble à du Claude</h1>
+    <p class="spec">
+      <a href="#classes">classes <b>A · B · C</b></a>
+      <a href="https://github.com/H0rowitz/H0rowitz.github.io/blob/main/styles.css">dépôt → <b>styles.css</b></a>
+      <span>licence <b>CC BY 4.0</b></span>
+      <span>lecture <b>4 min</b></span>
+      <a href="#citer">citer</a>
+    </p>
+    <p class="epistemic"><b>Statut épistémique :</b> confiance élevée sur les tells, observables sur notre propre site ; moyenne sur la généralité. Je n'ai pas mesuré la fréquence du phénomène à l'échelle du web.</p>
+  </header>
+
+  <div class="essay-body">
+    <p class="lede">Je nomme <b>médiane générée</b> l'output le plus probable d'un modèle pour une tâche de design donnée. Elle se reconnaît à des marqueurs précis : fond quasi noir, accent ambre, IBM Plex, rails numérotés en mono majuscules, cartes à bordure d'un pixel, radius de quatre, hachures en texture. Un site qui coche cinq de ces marqueurs n'a pas été mal designé. Il a été designé par la moyenne.</p>
+
+    <h2><span class="n">Cas</span>Notre propre site</h2>
+    <p>Construit cette semaine. Premier jet : sept tells sur sept. Le fond <code>#0f1012</code> et l'ambre <code>#eab05a</code> sont la palette de Claude Code. IBM Plex est la police de tout projet généré. Les rails <code>01 / 02 / 03</code> sont le tic éditorial de la saison. Les cartes bordées sont le défaut shadcn. Les hachures sont la texture data viz à la mode. Le toggle en pilule est le chip de réglages. Rien de tout cela n'a été choisi : tout a été échantillonné.</p>
+
+    <h2><span class="n">Thèse</span>La règle, et le plan</h2>
+    <p>Un site généré ressemble à un site généré parce qu'il est l'échantillon le plus probable d'une distribution. La sortie n'est pas plus de design, c'est une classe de référence que le modèle n'a pas sur-apprise.</p>
+    <ol>
+      <li>Pourquoi la médiane est reconnaissable.</li>
+      <li>Pourquoi les labs y échappent et pas les desks.</li>
+      <li>Ce que trois classes de référence imposent.</li>
+    </ol>
+
+    <h2><span class="n">1</span>Pourquoi la médiane est reconnaissable</h2>
+    <p>Le mécanisme est celui du texte. Un modèle apprend la distribution des sites d'outils : les dashboards sombres de Vercel et Linear, les landings Stripe, les composants Tailwind par défaut, la tendance « éditorial sombre » des deux dernières années. La médiane de cette distribution est un site propre, dense, sombre, à accents chauds. Lisible, familier, et identique partout.</p>
+    <p>Le tell n'est pas un défaut isolé, c'est leur conjonction. Un fond sombre seul ne dit rien. Fond sombre, ambre, Plex, rails numérotés et cartes bordées ensemble, c'est une signature. Comme le cadratin : la présence ne prouve rien, la densité si.</p>
+
+    <h2><span class="n">2</span>Pourquoi les labs y échappent et pas les desks</h2>
+    <p><a href="https://thinkingmachines.ai">Thinking Machines</a>, <a href="https://openai.com">OpenAI</a>, <a href="https://spacexsi.com">SpaceX SI</a> : trois sites bons, trois institutions. Leur design sert le recrutement, le capital, la vente enterprise, trois fonctions qui justifient un budget de forme. Un desk vend de l'information ; son design est un coût, et le coût par défaut est le template Substack. La catégorie n'est pas pauvre en goût par accident, elle l'est par économie.</p>
+    <p>La comparaison fixe pourtant le niveau. Le desk qui veut exister face aux labs doit tenir leur craft avec son propre contenu. Personne ne l'a fait.</p>
+
+    <h2 id="classes"><span class="n">3</span>Ce que les trois classes imposent</h2>
+    <p>Un <a href="directions/a-almanach.html"><b>almanach</b></a> : papier, encre, filets, chiffres tabulaires, une seule couleur de signal. Un <a href="directions/b-carnet.html"><b>carnet de laboratoire</b></a> : quadrillage, marges, annotations, tampons « mesuré » et « non mesuré ». Un <a href="directions/c-metrologie.html"><b>catalogue d'instrument</b></a> : blanc cassé, dessins techniques, mesures avec tolérances, zéro décoration.</p>
+    <p>Chacune force des décisions que la médiane ne prend jamais : un serif pour la prose, le clair par défaut, des filets au lieu de cartes, zéro radius, zéro ombre, zéro dégradé. Et chacune est une classe que le modèle connaît mal, l'imprimerie scientifique, la métrologie, donc qu'il ne peut pas moyenner.</p>
+    <p>L'écart avec le réel : la classe doit correspondre à la fonction. Un almanach marche pour un desk parce que les deux sont périodiques, tabulaires, datés. Un catalogue de métrologie marcherait moins pour un blog. Choisir la classe, c'est choisir ce que le site promet.</p>
+
+    <h2><span class="n">Coût</span>Ce que je paie</h2>
+    <p>Trouver la classe prend du temps, et la tenir coûte plus cher que le défaut : une typographie hors des sentiers battus, des espacements réglés à la main, des figures dessinées. Le design médian, lui, est gratuit et fonctionne : il est lisible, familier, sans risque. La déviation a un prix, et un risque inverse : le sur-design qui lit comme une agence et disqualifie la source.</p>
+  </div>
+
+  <aside class="verdict" aria-labelledby="h-verdict">
+    <h2 class="kicker" id="h-verdict">Verdict</h2>
+    <p>Fais-le à ta façon. Mais avant de toucher un pixel, choisis la classe de référence, et vérifie qu'elle vient du sujet, pas d'un autre site d'outil.</p>
+    <p>La refonte est en ligne : direction métrologie retenue, hybride C+B+A, hero en planche <a href="directions/hero-1.html">H1</a>+<a href="directions/hero-3.html">H3</a>.</p>
+  </aside>
+
+  <section class="cite" id="citer" aria-labelledby="h-cite">
+    <div class="cite__row"><h2 class="kicker" id="h-cite">Citation</h2><button class="btn btn--ghost" type="button" data-copy="cite-essai" hidden>copier</button></div>
+    <pre id="cite-essai">x-rain, « Votre site ressemble à du Claude », 4 déc. 2026, https://h0rowitz.github.io/design-slop.html, CC BY 4.0.</pre>
+    <ul class="sources">
+      <li><a href="https://thinkingmachines.ai">thinkingmachines.ai</a>, <a href="https://openai.com">openai.com</a>, <a href="https://spacexsi.com">spacexsi.com</a> : consultés le <time datetime="2026-12-04">2026-12-04</time></li>
+      <li>le site refondu : <a href="https://h0rowitz.github.io/">h0rowitz.github.io</a>, et ses jetons dans <a href="https://github.com/H0rowitz/H0rowitz.github.io/blob/main/styles.css">styles.css</a> du <a href="https://github.com/H0rowitz/H0rowitz.github.io">dépôt public</a></li>
+      <li>les trois études de classe : <a href="directions/a-almanach.html">A almanach</a>, <a href="directions/b-carnet.html">B carnet</a>, <a href="directions/c-metrologie.html">C métrologie</a></li>
+      <li>le premier jet aux sept tells n'est pas publié ; ses deux couleurs sont citées ci-dessus</li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Essais">
+    <span class="off" aria-disabled="true"><span class="dir">← Précédent</span><span class="t">Premier essai du desk</span></span>
+    <a class="next" href="essai.html"><span class="dir">Suivant →</span><span class="t">Le clic coûte 68 000 tokens</span></a>
+  </nav>
+
+  <p class="meta mt-6">Chaque marqueur cité ici se vérifie dans le code du site ou sur les sites nommés. Rien n'est simulé.</p>
+
+</article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p>x-rain · desk de mesure de l'économie agentique · contenu CC BY 4.0</p>
+      <p>Publié le <time datetime="2026-12-04">4 déc. 2026</time>.</p>
+    </div>
+    <nav aria-label="Couche machine"><ul class="machine">
+      <li><a href="llms.txt">llms.txt</a></li>
+      <li><a href="donnees/runs/fatou-2026-11-24/results.jsonl">run fatou (JSONL)</a></li>
+      <li><a href="donnees/registre.json">registre.json</a></li>
+    </ul></nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x-rain · direction A · almanach</title>
+<meta name="description" content="Direction A : la peau d'un almanach imprimé, tables de marées et annuaires, appliquée à l'accueil et à un extrait d'essai du desk.">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Fragment+Mono&display=swap">
+<style>
+/* Almanac skin. One ground (paper), one ink, one signal colour.
+   Red is the printer's correction red: it marks the rupture in a trace and a
+   form error, nothing else. Rules are ink hairlines; no box ever closes on
+   four sides, so nothing reads as a card. */
+:root {
+  color-scheme: light;
+  --paper: #f7f4ee;
+  --ink: #1b1a17;          /* 15.9:1 on paper */
+  --ink-2: #3a372f;        /* secondary prose, 10.8:1 */
+  --ink-3: #5a564b;        /* meta, 6.6:1 */
+  --rule: #1b1a17;
+  --rule-soft: #b9b2a2;    /* non-text strokes only */
+  --red: #a8261b;          /* 6.5:1 on paper */
+  --focus: #1b1a17;
+
+  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: "Fragment Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --fs-meta: .8125rem;
+  --fs-data: .875rem;
+  --fs-body: 1.0625rem;
+  --fs-lead: 1.3125rem;
+  --fs-h2: 1.0625rem;
+  --fs-h1: clamp(2.25rem, 1.4rem + 4.2vw, 3.75rem);
+  --fs-fig: clamp(4rem, 2rem + 10vw, 7.5rem);
+
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem;
+  --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem;
+  --page: 50rem;
+  --gutter: 1rem;
+  --dur: 140ms;
+}
+@media (min-width: 600px) { :root { --gutter: 2rem; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 var(--fs-body)/1.55 var(--serif);
+  font-optical-sizing: auto;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, p, ol, ul, dl, dd, figure, pre, table { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .18em; text-decoration-color: var(--rule-soft); transition: text-decoration-color var(--dur); }
+a:hover { text-decoration-color: var(--ink); }
+a:active { color: var(--ink-2); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.mono, time.mono, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: .92em; letter-spacing: -.01em; }
+.sc { font-variant-caps: all-small-caps; letter-spacing: .06em; font-variant-numeric: lining-nums; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: var(--gutter); top: -4rem; background: var(--ink); color: var(--paper); padding: var(--s-2) var(--s-3); z-index: 2; }
+.skip:focus { top: var(--s-2); }
+.wrap { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* Rules: the whole ornament system. */
+.rule-double { border: 0; border-top: 3px solid var(--rule); height: 4px; border-bottom: 1px solid var(--rule); margin: 0; }
+.rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
+
+/* Direction banner: a printer's slip pinned above the page. */
+.slip { border-bottom: 1px solid var(--rule); font-size: var(--fs-meta); line-height: 1.45; }
+.slip .wrap { padding-block: var(--s-3); }
+.slip dl { display: grid; gap: var(--s-2) var(--s-5); }
+@media (min-width: 760px) { .slip dl { grid-template-columns: 9rem 1fr 1fr 1fr; } }
+.slip dt { font-variant-caps: all-small-caps; letter-spacing: .08em; color: var(--ink-3); }
+.slip dd { color: var(--ink-2); }
+.slip dd b { color: var(--ink); font-weight: 600; }
+.slip .dir { font-family: var(--mono); font-size: var(--fs-data); color: var(--ink); }
+
+/* Masthead */
+.mast { padding-top: var(--s-5); }
+.mast__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-4); font-size: var(--fs-meta); color: var(--ink-3); padding-bottom: var(--s-2); }
+.mast__title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-2) var(--s-5); padding: var(--s-3) 0 var(--s-2); }
+.brand { font-size: clamp(2.5rem, 1.6rem + 4vw, 3.5rem); font-weight: 500; letter-spacing: -.02em; line-height: 1; text-decoration: none; font-variation-settings: "opsz" 72; }
+.nav ul { display: flex; flex-wrap: wrap; gap: 0 var(--s-1); font-size: var(--fs-body); }
+.nav li + li::before { content: "·"; padding-right: var(--s-1); color: var(--ink-3); }
+.nav a { display: inline-block; padding: var(--s-2) var(--s-1); text-decoration: none; font-style: italic; }
+.nav a:hover { text-decoration: underline; text-decoration-color: var(--ink); }
+
+/* Sections: a centred small-caps head between hairlines, like an almanac
+   chapter. No numbers. */
+.sec { padding-top: var(--s-7); }
+.sec__h { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s-3); font-size: var(--fs-h2); font-weight: 500; margin-bottom: var(--s-4); }
+.sec__h::before, .sec__h::after { content: ""; border-top: 1px solid var(--rule); }
+.sec__h span { font-variant-caps: all-small-caps; letter-spacing: .12em; }
+
+/* Hero */
+.hero { padding-top: var(--s-7); max-width: 40rem; }
+.hero h1 { font-size: var(--fs-h1); font-weight: 500; line-height: 1.05; letter-spacing: -.015em; font-variation-settings: "opsz" 72; }
+.hero p { margin-top: var(--s-4); font-size: var(--fs-lead); line-height: 1.45; font-style: italic; color: var(--ink-2); }
+.hero p b { font-style: normal; font-weight: 500; color: var(--ink); }
+
+/* Register: éphémérides in three ruled columns. */
+.eph { display: grid; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+@media (min-width: 680px) { .eph { grid-template-columns: 1.4fr 1.2fr 1fr; } }
+.eph > div { padding: var(--s-3) 0; }
+.eph > div + div { border-top: 1px solid var(--rule-soft); }
+@media (min-width: 680px) {
+  .eph > div { padding: var(--s-3) var(--s-4); }
+  .eph > div:first-child { padding-left: 0; }
+  .eph > div:last-child { padding-right: 0; }
+  .eph > div + div { border-top: 0; border-left: 1px solid var(--rule); }
+}
+.eph h3 { font-size: var(--fs-meta); font-weight: 500; font-variant-caps: all-small-caps; letter-spacing: .1em; color: var(--ink-3); }
+.eph .big { margin-top: var(--s-1); font-size: 1.375rem; line-height: 1.25; }
+.eph .big a { text-decoration-color: var(--ink); }
+.eph p + p { margin-top: var(--s-2); font-size: .9375rem; color: var(--ink-2); line-height: 1.45; }
+.totals { width: 100%; margin-top: var(--s-2); border-collapse: collapse; font-size: .9375rem; }
+.totals td { padding: 2px 0; border-bottom: 1px dotted var(--rule-soft); }
+.totals td.n { text-align: right; font-family: var(--mono); font-size: var(--fs-data); font-variant-numeric: tabular-nums; width: 3ch; }
+
+/* Latest measure: the figure set like an almanac's coefficient of the day,
+   beside its tide table. */
+.measure { display: grid; gap: var(--s-5); }
+@media (min-width: 720px) { .measure { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--s-6); } }
+.kick { font-size: var(--fs-meta); color: var(--ink-3); }
+.kick b { color: var(--ink); font-weight: 500; }
+.fig-num { font-family: var(--mono); font-size: var(--fs-fig); line-height: .9; letter-spacing: -.05em; margin: var(--s-3) 0 var(--s-3) -.04em; }
+.claim { font-size: 1.1875rem; line-height: 1.45; }
+.src { margin-top: var(--s-3); font-size: .9375rem; color: var(--ink-2); font-style: italic; }
+.links { margin-top: var(--s-3); display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); font-size: var(--fs-body); }
+.links a { display: inline-block; padding: var(--s-1) 0; text-decoration-color: var(--ink); }
+
+/* Tide table. Columns: station, step, tide state, text rendered. */
+.tide { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+.tide caption { text-align: left; font-size: var(--fs-meta); color: var(--ink-3); padding-bottom: var(--s-2); }
+.tide caption b { font-variant-caps: all-small-caps; letter-spacing: .1em; color: var(--ink); font-weight: 600; font-size: 1.15em; }
+.tide thead th { font-weight: 500; font-size: var(--fs-meta); font-variant-caps: all-small-caps; letter-spacing: .08em; color: var(--ink-3); text-align: left; padding: var(--s-2) var(--s-2) var(--s-2) 0; border-top: 3px solid var(--rule); border-bottom: 1px solid var(--rule); vertical-align: bottom; }
+.tide td { padding: var(--s-2) var(--s-2) var(--s-2) 0; border-bottom: 1px solid var(--rule-soft); vertical-align: baseline; }
+.tide td.i, .tide td.m, .tide td.v, .tide th.v { font-family: var(--mono); font-size: var(--fs-data); font-variant-numeric: tabular-nums; }
+.tide td.i { width: 2ch; color: var(--ink-3); }
+.tide td.m { width: 3ch; }
+.tide .v { text-align: right; padding-right: 0; white-space: nowrap; }
+.tide tr.rupture td { color: var(--red); }
+.tide tr.rupture td.s { font-style: italic; }
+.tide tfoot td { border-top: 1px solid var(--rule); border-bottom: 3px solid var(--rule); padding-top: var(--s-2); font-size: var(--fs-meta); }
+.tide tfoot td.v { font-size: var(--fs-data); }
+.tide abbr { text-decoration: none; cursor: help; }
+.tide-note { margin-top: var(--s-2); font-size: var(--fs-meta); color: var(--ink-3); font-style: italic; }
+.tide-curve { display: block; width: 100%; height: auto; margin-top: var(--s-3); }
+
+/* Index: two directories with dot leaders. */
+.index { display: grid; gap: var(--s-6); }
+@media (min-width: 720px) { .index { grid-template-columns: 1fr 1fr; gap: var(--s-6); } }
+.dir-h { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); border-bottom: 1px solid var(--rule); padding-bottom: var(--s-1); }
+.dir-h h3 { font-size: 1.25rem; font-weight: 500; font-style: italic; }
+.dir-h a { font-size: var(--fs-meta); }
+.leader { display: flex; align-items: baseline; gap: var(--s-2); }
+.leader::after { content: none; }
+.leader .dots { flex: 1; border-bottom: 1px dotted var(--ink-3); transform: translateY(-.3em); min-width: 1rem; }
+.leader .r { font-family: var(--mono); font-size: var(--fs-meta); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink-2); }
+.dir li { padding: var(--s-3) 0; border-bottom: 1px solid var(--rule-soft); }
+.dir .name { font-weight: 600; }
+.dir .name a { text-decoration-color: var(--ink-3); }
+.dir .d { font-size: .9375rem; color: var(--ink-2); font-style: italic; margin-top: 2px; }
+.dir .date { font-family: var(--mono); font-size: var(--fs-meta); color: var(--ink-3); margin-right: var(--s-2); }
+.dir .t { margin-top: 2px; font-size: 1.125rem; line-height: 1.3; }
+.dir li.planned .name { font-weight: 500; color: var(--ink-2); }
+
+/* Subscription: a fill-in slip, ruled lines instead of boxes. */
+.sub { max-width: 36rem; }
+.sub h3 { font-size: 1.375rem; font-weight: 500; line-height: 1.25; }
+.sub > p { margin-top: var(--s-2); color: var(--ink-2); }
+.field { margin-top: var(--s-4); display: grid; grid-template-columns: 1fr; gap: var(--s-2); }
+@media (min-width: 520px) { .field { grid-template-columns: 1fr auto; align-items: end; column-gap: var(--s-4); } .field label, .field .hint, .field .err, .field .ok { grid-column: 1 / -1; } }
+.field label { font-size: var(--fs-meta); font-variant-caps: all-small-caps; letter-spacing: .1em; color: var(--ink-3); }
+.field input { font: 400 1.0625rem/1.4 var(--mono); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; padding: var(--s-2) 0; min-height: 44px; width: 100%; }
+.field input::placeholder { color: var(--ink-3); opacity: 1; }
+.field input:focus-visible { outline: 0; border-bottom-width: 2px; padding-bottom: calc(var(--s-2) - 1px); }
+.field input[aria-invalid="true"] { border-bottom-color: var(--red); }
+.btn { font: 500 1rem/1 var(--serif); font-style: italic; color: var(--paper); background: var(--ink); border: 1px solid var(--ink); border-radius: 0; padding: 0 var(--s-5); min-height: 44px; cursor: pointer; transition: background var(--dur), color var(--dur); }
+.btn:hover { background: var(--paper); color: var(--ink); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { background: var(--paper); color: var(--ink-3); border-color: var(--rule-soft); cursor: progress; }
+.btn--text { background: transparent; color: var(--ink); border: 0; padding: var(--s-2) 0; min-height: 44px; text-decoration: underline; text-underline-offset: .18em; }
+.btn--text:hover { background: transparent; text-decoration-thickness: 2px; }
+.hint { font-size: var(--fs-meta); color: var(--ink-3); font-style: italic; }
+.err { font-size: .9375rem; color: var(--red); }
+.ok { font-size: .9375rem; }
+
+/* The break between home and essay: a full double rule with a printer's
+   running head. */
+.break { margin-top: var(--s-8); }
+.break p { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s-2); padding-top: var(--s-2); font-size: var(--fs-meta); color: var(--ink-3); }
+
+/* Essay */
+.essay { padding-top: var(--s-6); }
+.essay__head { max-width: 40rem; }
+.essay h1 { font-size: var(--fs-h1); font-weight: 500; line-height: 1.05; letter-spacing: -.015em; margin-top: var(--s-3); font-variation-settings: "opsz" 72; }
+.spec { margin-top: var(--s-4); display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); font-size: var(--fs-meta); color: var(--ink-3); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: var(--s-2) 0; }
+.spec b { font-family: var(--mono); font-weight: 400; color: var(--ink); }
+.epi { margin-top: var(--s-4); font-size: 1rem; color: var(--ink-2); }
+.epi b { font-variant-caps: all-small-caps; letter-spacing: .08em; color: var(--ink); font-weight: 600; }
+.body { max-width: 38rem; margin-top: var(--s-5); }
+.body p + p { margin-top: var(--s-4); }
+.lede::first-letter { float: left; font-size: 3.4em; line-height: .82; padding: .06em .08em 0 0; font-weight: 500; font-variation-settings: "opsz" 72; }
+.body h2 { margin-top: var(--s-6); font-size: 1.25rem; font-weight: 500; font-style: italic; }
+.body h2 + p { margin-top: var(--s-2); }
+
+/* Figure: two panels as a printed comparison table with ink rules.
+   Own measure: solid ink bar. Third-party figure: hollow bar, ink outline. */
+.figure { margin-top: var(--s-6); border-top: 3px solid var(--rule); border-bottom: 1px solid var(--rule); padding: var(--s-4) 0; }
+.panels { display: grid; gap: var(--s-5); }
+@media (min-width: 720px) { .panels { grid-template-columns: 1fr 1fr; gap: var(--s-6); } }
+.panel h3 { font-size: 1rem; font-weight: 600; line-height: 1.3; }
+.panel h3 .tag { display: block; font-weight: 400; font-style: italic; font-size: var(--fs-meta); color: var(--ink-3); margin-top: 2px; }
+.bars { margin-top: var(--s-3); display: grid; gap: var(--s-2); }
+.bar { display: grid; grid-template-columns: 1fr auto; gap: 2px var(--s-3); font-size: .9375rem; }
+.bar .lb { color: var(--ink-2); }
+.bar .v { font-family: var(--mono); font-size: var(--fs-data); font-variant-numeric: tabular-nums; text-align: right; }
+.bar .tr { grid-column: 1 / -1; height: 9px; }
+.bar .bf { display: block; height: 100%; width: var(--w); min-width: 3px; background: var(--ink); }
+.bar .bf--third { background: transparent; border: 1px solid var(--ink); }
+.panel .note { margin-top: var(--s-2); font-family: var(--mono); font-size: var(--fs-meta); }
+.figure figcaption { margin-top: var(--s-4); font-size: .9375rem; color: var(--ink-2); max-width: 42rem; }
+.figure figcaption b { color: var(--ink); font-weight: 600; }
+.figure figcaption .s { display: block; margin-top: var(--s-2); font-size: var(--fs-meta); color: var(--ink-3); font-style: italic; }
+
+.verdict { margin-top: var(--s-7); max-width: 40rem; }
+.verdict h2 { font-size: var(--fs-meta); font-weight: 600; font-variant-caps: all-small-caps; letter-spacing: .14em; border-top: 1px solid var(--rule); padding-top: var(--s-2); }
+.verdict p { margin-top: var(--s-3); font-size: clamp(1.375rem, 1.1rem + 1.2vw, 1.75rem); line-height: 1.3; font-style: italic; font-variation-settings: "opsz" 48; }
+
+.cite { margin-top: var(--s-7); }
+.cite__row { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--rule); }
+.cite__row h2 { font-size: var(--fs-meta); font-weight: 600; font-variant-caps: all-small-caps; letter-spacing: .14em; padding-top: var(--s-2); }
+.cite pre { margin-top: var(--s-2); font: 400 var(--fs-data)/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.sources { margin-top: var(--s-4); font-size: var(--fs-meta); color: var(--ink-2); }
+.sources li { padding: var(--s-1) 0 var(--s-1) 1.2em; text-indent: -1.2em; }
+.sources li::before { content: "†\00a0"; color: var(--ink-3); }
+
+.foot { margin-top: var(--s-8); padding-bottom: var(--s-7); }
+.foot .cols { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3) var(--s-6); padding-top: var(--s-3); font-size: var(--fs-meta); color: var(--ink-3); }
+.foot ul { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); font-family: var(--mono); }
+.foot ul a { display: inline-block; padding: var(--s-2) 0; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<aside class="slip" aria-label="Fiche de direction">
+  <div class="wrap">
+    <dl>
+      <div><dt>Direction</dt><dd class="dir">A · Almanach</dd></div>
+      <div><dt>Classe de référence</dt><dd>Tables de marées, éphémérides, annuaires imprimés. <b>Le registre est déjà un calendrier daté :</b> on l'imprime comme tel.</dd></div>
+      <div><dt>Tells tués</dt><dd>Fond #0f1012, ambre, IBM Plex, rails 01/02/03, cartes bordées, radius, hachures, pilule. Le sombre par défaut.</dd></div>
+      <div><dt>Ce qui est gardé</dt><dd>Nav en quatre entrées, bande registre, dernière mesure, index, abonnement. Tous les chiffres, au caractère près.</dd></div>
+    </dl>
+  </div>
+</aside>
+
+<header class="mast wrap">
+  <div class="mast__top">
+    <span>Desk de mesure de l'économie agentique</span>
+    <span>Vendredi <time datetime="2026-12-04">4 décembre 2026</time></span>
+  </div>
+  <hr class="rule-double">
+  <div class="mast__title">
+    <a class="brand" href="#main" aria-current="page">x-rain</a>
+    <nav class="nav" aria-label="Principale">
+      <ul>
+        <li><a href="../instruments.html">Instruments</a></li>
+        <li><a href="../ecrits.html">Écrits</a></li>
+        <li><a href="../predictions.html">Prédictions</a></li>
+        <li><a href="../methode.html">Méthode</a></li>
+      </ul>
+    </nav>
+  </div>
+  <hr class="rule">
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="hero" aria-labelledby="h-hero">
+    <h1 id="h-hero">Je mesure l'économie agentique.</h1>
+    <p>Qui laisse passer les agents, où ça casse, à quelle vitesse ça change. <b>Pas de portrait : le registre tient lieu de bio.</b></p>
+  </section>
+
+  <section class="sec" aria-labelledby="h-band">
+    <h2 class="sec__h" id="h-band"><span>Éphémérides du registre</span></h2>
+    <div class="eph">
+      <div>
+        <h3>Prochaine échéance</h3>
+        <p class="big"><a href="../predictions.html#P12"><time class="num" datetime="2027-01-31">2027-01-31</time> · P12</a></p>
+        <p>Le « 20 % moins cher » de ShopDuck tient-il à la mesure indépendante ?</p>
+      </div>
+      <div>
+        <h3>Dernier résultat scoré</h3>
+        <p class="big">Aucun, encore.</p>
+        <p>Le premier verdict tombe avec P12. Les ratées seront publiées comme les tenues.</p>
+      </div>
+      <div>
+        <h3>Totaux</h3>
+        <table class="totals">
+          <caption class="vh">Totaux du registre des prédictions</caption>
+          <tbody>
+            <tr><td>enregistrées</td><td class="n">12</td></tr>
+            <tr><td>scorée</td><td class="n">0</td></tr>
+            <tr><td>scellées</td><td class="n">3</td></tr>
+          </tbody>
+        </table>
+        <p><a href="../predictions.html">Le registre</a> · <a href="../donnees/registre.json">JSON</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-finding">
+    <h2 class="sec__h" id="h-finding"><span>Dernière mesure</span></h2>
+    <div class="measure">
+      <article aria-labelledby="h-claim">
+        <p class="kick"><b>woro</b> · README du <time class="num" datetime="2026-11-26">2026-11-26</time> · mur Turnstile de Cloudflare</p>
+        <p class="fig-num" aria-hidden="true">×38</p>
+        <p class="claim" id="h-claim"><span class="vh">Trente-huit fois plus de contenu. </span>Même profil de navigateur, même IP, même page : sans fenêtre, le défi rend <span class="num">284</span> caractères. Avec une vraie fenêtre, <span class="num">10 791</span>.</p>
+        <p class="src">Le mur ne s'ouvre qu'à un navigateur qui ressemble à un navigateur. Mesure propre, consignée dans le README de woro le 26 nov. 2026 ; aucun fichier de run n'est publié pour ce chiffre.</p>
+        <p class="links"><a href="#essai">Lire l'essai</a><a href="#essai">Le protocole</a></p>
+      </article>
+      <div>
+        <table class="tide">
+          <caption><b>Table de marée du mur</b> · protocole, README woro, <time class="num" datetime="2026-11-26">2026-11-26</time></caption>
+          <thead><tr><th scope="col">N°</th><th scope="col">Étape</th><th scope="col">Mer</th><th scope="col" class="v">Texte rendu</th></tr></thead>
+          <tbody>
+            <tr><td class="i">1</td><td class="s">profil navigateur et IP fixés</td><td class="m"></td><td class="v">identiques</td></tr>
+            <tr class="rupture"><td class="i">2</td><td class="s">sans fenêtre, défi Turnstile</td><td class="m"><abbr title="basse mer">BM</abbr></td><td class="v">284 car. · MUR</td></tr>
+            <tr><td class="i">3</td><td class="s">fenêtre réelle, même défi</td><td class="m"><abbr title="pleine mer">PM</abbr></td><td class="v">10 791 car. · OK</td></tr>
+          </tbody>
+          <tfoot><tr><td></td><td colspan="2">Marnage, même clic</td><td class="v">×38</td></tr></tfoot>
+        </table>
+        <svg class="tide-curve" viewBox="0 0 400 74" role="img" aria-labelledby="curve-t">
+          <title id="curve-t">Courbe : 284 caractères à l'étape 2, 10 791 à l'étape 3, échelle linéaire</title>
+          <line x1="0" y1="62" x2="400" y2="62" stroke="#1b1a17" stroke-width="1"/>
+          <line x1="0" y1="6" x2="400" y2="6" stroke="#b9b2a2" stroke-width="1" stroke-dasharray="2 3"/>
+          <path d="M60 61 C 170 61, 230 6, 340 6" fill="none" stroke="#1b1a17" stroke-width="1.25"/>
+          <line x1="60" y1="56" x2="60" y2="68" stroke="#a8261b" stroke-width="2"/>
+          <line x1="340" y1="56" x2="340" y2="68" stroke="#1b1a17" stroke-width="1"/>
+          <text x="66" y="54" font-family="Fragment Mono, monospace" font-size="11" fill="#a8261b">BM 284</text>
+          <text x="334" y="20" font-family="Fragment Mono, monospace" font-size="11" fill="#1b1a17" text-anchor="end">PM 10 791</text>
+        </svg>
+        <p class="tide-note">Basse mer en rouge : la seule rupture de la trace. Échelle linéaire, 284 tient dans l'épaisseur du trait.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-index">
+    <h2 class="sec__h" id="h-index"><span>Annuaire</span></h2>
+    <div class="index">
+      <div>
+        <div class="dir-h"><h3>Instruments</h3><a href="../instruments.html">Tous les instruments</a></div>
+        <ul class="dir">
+          <li><div class="leader"><span class="name"><a href="../instruments.html#woro">woro</a></span><span class="dots"></span><span class="r">privé · run <time datetime="2026-11-24">2026-11-24</time></span></div><p class="d">La flotte qui traverse les funnels. Ouverture prévue.</p></li>
+          <li><div class="leader"><span class="name"><a href="../instruments.html#barometre">baromètre</a></span><span class="dots"></span><span class="r">éd. #0 · <time datetime="2027-01">2027-01</time></span></div><p class="d">L'index mensuel de parité machine.</p></li>
+          <li><div class="leader"><span class="name"><a href="../instruments.html#mnema">mnema</a></span><span class="dots"></span><span class="r">en prod · 4 934 nœuds</span></div><p class="d">La mémoire à warrants.</p></li>
+          <li><div class="leader"><span class="name"><a href="../instruments.html#skillproof">skillproof</a></span><span class="dots"></span><span class="r">en pause</span></div><p class="d">Les skills testés à la main.</p></li>
+        </ul>
+      </div>
+      <div>
+        <div class="dir-h"><h3>Écrits</h3><a href="../ecrits.html">Tous les écrits</a></div>
+        <ol class="dir">
+          <li><div class="leader"><time class="date" datetime="2026-12-04">2026-12-04</time><span class="dots"></span><span class="r">essai · 5 min</span></div><p class="name t"><a href="#essai">Le clic coûte 68 000 tokens</a></p><p class="d">Un agent qui clique repaie à chaque visite ce qu'un script paie une fois.</p></li>
+          <li class="planned"><div class="leader"><time class="date" datetime="2027-01">2027-01</time><span class="dots"></span><span class="r">run · à paraître</span></div><p class="name t">Le benchmark des quatre assistants d'achat</p><p class="d">Le « 20 % moins cher » de ShopDuck, vérifié sur 20 produits identiques. Tranche P12.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-sub-h">
+    <h2 class="sec__h" id="h-sub-h"><span>Abonnement</span></h2>
+    <div class="sub">
+      <h3 id="h-sub">Recevoir chaque mesure et chaque verdict</h3>
+      <p>Un courriel par publication, rien d'autre. Le verdict de P12 part le jour de l'échéance, tenu ou raté.</p>
+      <form action="/abonnement" method="post" data-subscribe>
+        <div class="field">
+          <label for="email-a">Adresse électronique</label>
+          <input id="email-a" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="nom@domaine.fr" aria-describedby="email-a-hint email-a-err">
+          <button class="btn" type="submit">S'abonner</button>
+          <p class="hint" id="email-a-hint">Désinscription en un clic dans chaque envoi.</p>
+          <p class="err" id="email-a-err" hidden></p>
+          <p class="ok" role="status" hidden>Noté. Maquette : rien n'est envoyé depuis cette page.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div class="break" role="separator" aria-label="Fin de l'accueil, début de l'extrait d'essai">
+    <hr class="rule-double">
+    <p><span>Extrait d'essai</span><span>x-rain · Écrits</span></p>
+  </div>
+
+  <article class="essay" id="essai" aria-labelledby="h-essay">
+    <header class="essay__head">
+      <p class="kick"><a href="../ecrits.html">Écrits</a> · essai · doctrine · <time class="num" datetime="2026-12-04">2026-12-04</time></p>
+      <h1 id="h-essay">Le clic coûte 68 000 tokens</h1>
+      <p class="spec">
+        <span>protocole <b>Turnstile</b></span>
+        <a href="../donnees/runs/fatou-2026-11-24/results.jsonl">run <b>fatou</b>, JSONL</a>
+        <span>licence <b>CC BY 4.0</b></span>
+        <span>lecture <b>5 min</b></span>
+        <a href="#citer">citer</a>
+      </p>
+      <p class="epi"><b>Statut épistémique :</b> confiance élevée sur mes propres mesures, moyenne sur la généralisation. Les chiffres de Reduck cités ici sont les leurs, auto-déclarés, et je les prends pour tels.</p>
+    </header>
+
+    <div class="body">
+      <p class="lede">Je nomme <b>coût de redécouverte</b> ce qu'un agent paie à chaque visite pour comprendre un site qu'il a déjà compris. Il se mesure en tokens brûlés avant le premier clic utile : lire la page, deviner les sélecteurs, essayer, se tromper, réessayer. Un script paie ce coût une fois, à l'écriture, puis zéro à chaque exécution.</p>
+      <h2>Deux mesures, deux sources</h2>
+      <p>Ma mesure à moi porte sur le passage des murs anti-robot. Même profil de navigateur, même adresse IP, même page Cloudflare. En mode sans fenêtre, le défi Turnstile rend 284 caractères de texte. Avec une vraie fenêtre, 10 791. Trente-huit fois plus de contenu pour le même clic.</p>
+    </div>
+
+    <figure class="figure" aria-labelledby="fig1-cap">
+      <div class="panels">
+        <div class="panel">
+          <h3>A · Tokens pour une recherche LinkedIn<span class="tag">auto-déclaré par Reduck, non rejoué</span></h3>
+          <div class="bars">
+            <div class="bar"><span class="lb">agent qui navigue</span><span class="v">68 400</span><span class="tr"><span class="bf bf--third" style="--w:100%"></span></span></div>
+            <div class="bar"><span class="lb">agent qui exécute un script</span><span class="v">9 800</span><span class="tr"><span class="bf bf--third" style="--w:14.3%"></span></span></div>
+          </div>
+          <p class="note">≈ 7 pour 1, non vérifié par le desk</p>
+        </div>
+        <div class="panel">
+          <h3>B · Texte rendu par le défi Turnstile<span class="tag">mesure propre, woro</span></h3>
+          <div class="bars">
+            <div class="bar"><span class="lb">sans fenêtre</span><span class="v">284</span><span class="tr"><span class="bf" style="--w:2.6%"></span></span></div>
+            <div class="bar"><span class="lb">fenêtre réelle</span><span class="v">10 791</span><span class="tr"><span class="bf" style="--w:100%"></span></span></div>
+          </div>
+          <p class="note">×38 pour le même clic</p>
+        </div>
+      </div>
+      <figcaption id="fig1-cap"><b>Deux écarts, deux statuts de preuve.</b> A en tokens, B en caractères : chaque panneau a sa propre échelle. Barre pleine, mesure du desk ; barre creuse, chiffre tiers que je n'ai pas rejoué.
+        <span class="s">Sources : reduck.ai, page d'accueil, consultée le 2026-12-04 · woro, README (dépôt privé, sur demande) du 2026-11-26, profil et IP identiques.</span>
+      </figcaption>
+    </figure>
+
+    <aside class="verdict" aria-labelledby="h-verdict">
+      <h2 id="h-verdict">Verdict</h2>
+      <p>Fais-le à ta façon. Mais si tu dois traverser le même site plus de trois fois, gèle le chemin dans un script, et surveille-le : un script mort ne prévient pas.</p>
+    </aside>
+
+    <section class="cite" id="citer" aria-labelledby="h-cite">
+      <div class="cite__row"><h2 id="h-cite">Citation</h2><button class="btn btn--text" type="button" data-copy="cite-a" hidden>copier</button></div>
+      <pre id="cite-a">x-rain, « Le clic coûte 68 000 tokens », 4 déc. 2026, https://h0rowitz.github.io/essai.html, CC BY 4.0.</pre>
+      <ul class="sources">
+        <li>reduck.ai : benchmark LinkedIn, auto-déclaré, consulté le 2026-12-04</li>
+        <li>woro, README (dépôt privé, sur demande) : mesures Turnstile, profil et IP identiques, 2026-11-26</li>
+        <li>étude Visa, 2026-11 : 43 % d'échecs</li>
+        <li><a href="../donnees/runs/fatou-2026-11-24/results.jsonl">run fatou</a>, 2026-11-24 : 6 passages, résultats bruts en JSONL</li>
+      </ul>
+    </section>
+  </article>
+</main>
+
+<footer class="foot wrap">
+  <hr class="rule-double">
+  <div class="cols">
+    <div>
+      <p>x-rain · desk de mesure de l'économie agentique · contenu CC BY 4.0</p>
+      <p>Mis à jour le 4 déc. 2026. Méthode publiée, prédictions scorées en public.</p>
+    </div>
+    <nav aria-label="Couche machine"><ul>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../donnees/registre.json">registre.json</a></li>
+      <li><a href="#citer">citer</a></li>
+    </ul></nav>
+  </div>
+</footer>
+
+<script>
+/* Subscription: client-side check with an on-brand message instead of the
+   browser bubble. The demo never posts. */
+document.querySelectorAll("form[data-subscribe]").forEach(function (f) {
+  f.noValidate = true;
+  var i = f.querySelector("input"), e = f.querySelector(".err"), ok = f.querySelector(".ok"), b = f.querySelector("button");
+  function clear() { i.removeAttribute("aria-invalid"); e.hidden = true; }
+  i.addEventListener("input", function () { if (i.validity.valid) clear(); });
+  f.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!i.validity.valid) {
+      e.textContent = i.validity.valueMissing ? "Adresse vide : saisissez-en une pour recevoir les verdicts." : "Adresse incomplète : il manque le @ ou le domaine.";
+      i.setAttribute("aria-invalid", "true"); e.hidden = false; i.focus(); return;
+    }
+    clear(); b.disabled = true; b.textContent = "Envoi…";
+    setTimeout(function () { b.textContent = "Inscrit"; ok.hidden = false; }, 600);
+  });
+});
+document.querySelectorAll("[data-copy]").forEach(function (b) {
+  b.hidden = false;
+  b.addEventListener("click", function () {
+    var t = document.getElementById(b.dataset.copy).textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(
+      function () { b.textContent = "copié"; },
+      function () { b.textContent = "copie refusée : sélectionnez le texte"; });
+    setTimeout(function () { b.textContent = "copier"; }, 2200);
+  });
+});
+</script>
+</body>
+</html>

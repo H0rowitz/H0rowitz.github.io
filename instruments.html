@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instruments · x-rain</title>
+<meta name="description" content="Ce que le desk construit pour mesurer : woro, le baromètre, mnema, skillproof. Statut, compteurs et liens primaires.">
+<link rel="canonical" href="https://h0rowitz.github.io/instruments.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=B612+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Instruments",
+  "url": "https://h0rowitz.github.io/instruments.html",
+  "inLanguage": "fr",
+  "isPartOf": { "@id": "https://h0rowitz.github.io/#site" },
+  "dateModified": "2026-12-04",
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "item": { "@type": "SoftwareSourceCode", "name": "woro", "description": "Flotte de scripts qui traverse les funnels marchands et conserve les traces.", "license": "proprietary" } },
+      { "@type": "ListItem", "position": 2, "item": { "@type": "Dataset", "name": "Baromètre des agents", "description": "Index mensuel de parité machine sur les grands sites marchands. Édition #0 en préparation pour janvier 2027.", "license": "https://creativecommons.org/licenses/by/4.0/" } },
+      { "@type": "ListItem", "position": 3, "item": { "@type": "SoftwareApplication", "name": "mnema", "description": "Mémoire à warrants : 4 934 nœuds au 2026-12-04, selon scripts/metrics.py." } },
+      { "@type": "ListItem", "position": 4, "item": { "@type": "WebSite", "name": "skillproof", "url": "https://skillier.ai", "description": "Skills testés à la main. En pause." } }
+    ]
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="sigil" viewBox="0 0 16 16" aria-hidden="true"><rect class="r" x="2" y="3" width="12" height="2"/><rect class="r" x="2" y="7" width="12" height="2"/><rect class="r" x="2" y="11" width="5" height="2"/><rect class="x" x="9" y="12" width="5" height="2"/></svg>
+      x-rain
+    </a>
+    <nav class="site-nav" aria-label="Principale">
+      <ul>
+        <li><a href="instruments.html" aria-current="page">Instruments</a></li>
+        <li><a href="ecrits.html">Écrits</a></li>
+        <li><a href="predictions.html">Prédictions</a></li>
+        <li><a href="methode.html">Méthode</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Fond noir" title="Fond noir / fond clair" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1.75" y="1.75" width="14.5" height="14.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="1.75" y="1.75" width="7.25" height="14.5" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <header class="page-head">
+    <p class="kicker">Instruments · état au <time datetime="2026-12-04">4 déc. 2026</time></p>
+    <h1 class="title">Ce que je construis pour mesurer.</h1>
+    <p class="lead">Chaque instrument a un run, une date et un statut. Quand il s'arrête, la raison est écrite à côté.</p>
+  </header>
+
+  <section class="block block--tight" aria-labelledby="h-major">
+    <h2 class="rail" id="h-major"><b>01</b>Mesure</h2>
+    <div class="inst-grid">
+
+      <article class="inst inst--major" id="woro" aria-labelledby="h-woro">
+        <div class="inst__head">
+          <h3 class="inst__name" id="h-woro">woro</h3>
+          <span class="status status--live">dépôt privé, ouverture prévue</span><!-- PLACEHOLDER:woro-public -->
+        </div>
+        <p class="inst__role">La flotte qui traverse les funnels : un script par site, une trace par passage, une réparation gradée quand le site casse le script.</p>
+        <p class="inst__ev"><span class="tampon tampon--mesure tampon--sm">Mesuré<small>run fatou · README</small></span></p>
+        <dl class="counters">
+          <div class="counter"><dt>dernier run</dt><dd><time datetime="2026-11-24">2026-11-24</time></dd></div>
+          <div class="counter"><dt>passages, run fatou</dt><dd>6</dd></div>
+          <div class="counter"><dt>contenu Turnstile, fenêtre réelle</dt><dd>×38</dd></div>
+        </dl>
+        <p class="inst__links">
+          <a href="donnees/runs/fatou-2026-11-24/results.jsonl">Run fatou (JSONL)</a>
+          <span class="hash" title="sha256 ad2490a185eff109aefcf1c5dc24811e1b9ae9e3c453adc616fa67d18b900200">sha256 ad2490a185ef…0200</span>
+          <span>Dépôt et README : sur demande</span><!-- PLACEHOLDER:woro-public -->
+        </p>
+      </article>
+
+      <article class="inst inst--major" id="barometre" aria-labelledby="h-baro">
+        <div class="inst__head">
+          <h3 class="inst__name" id="h-baro">baromètre</h3>
+          <span class="status status--wip"><span>éd. #0 · <time datetime="2027-01">2027-01</time></span></span>
+        </div>
+        <p class="inst__role">L'index mensuel de parité machine : qui laisse passer les agents, à quelle étape ça casse, et le diff avec le mois précédent.</p>
+        <p class="inst__ev"><span class="tampon tampon--non tampon--sm">Non mesuré<small>éd. #0 à paraître</small></span></p>
+        <dl class="counters">
+          <div class="counter"><dt>périmètre visé</dt><dd>50 <small>sites</small></dd></div>
+          <div class="counter"><dt>cadence</dt><dd>mensuelle</dd></div>
+          <div class="counter"><dt>éditions publiées</dt><dd>0</dd></div>
+        </dl>
+        <p class="inst__note">Pas encore de chiffre : la première édition sort en <b><time datetime="2027-01">janvier 2027</time></b>. Chaque édition sera un objet JSON scellé par hash, avec errata datées plutôt que corrections silencieuses.</p>
+        <p class="inst__links">
+          <a href="methode.html#reproductibilite">Contrat d'édition</a>
+          <a href="predictions.html#P1">Prédiction liée : P1</a>
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="block block--tight" aria-labelledby="h-minor">
+    <h2 class="rail" id="h-minor"><b>02</b>Outillage</h2>
+    <div class="inst-grid">
+
+      <article class="inst inst--minor" id="mnema" aria-labelledby="h-mnema">
+        <div class="inst__head">
+          <h3 class="inst__name" id="h-mnema">mnema</h3>
+          <span class="status status--live">en prod</span>
+        </div>
+        <p class="inst__role">La mémoire à warrants : chaque fait porte sa provenance, sa version et sa lignée.</p>
+        <p class="inst__ev"><span class="src-tag">compté · scripts/metrics.py</span></p>
+        <dl class="counters">
+          <div class="counter"><dt>nœuds</dt><dd><span class="grp">4 934</span></dd></div>
+          <div class="counter"><dt>brouillons acceptés</dt><dd><span class="grp">66 %</span> <small>55 sur 83</small></dd></div>
+        </dl>
+        <p class="inst__note">Compteurs sortis de <code>scripts/metrics.py</code> le <time datetime="2026-12-04">4 déc. 2026</time> : nœuds de la base principale, acceptation des brouillons relus. Instrument interne, sans accès public. Ce qu'il garantit est décrit dans <a href="methode.html">la méthode</a>.</p>
+      </article>
+
+      <article class="inst inst--minor" id="skillproof" aria-labelledby="h-skillproof">
+        <div class="inst__head">
+          <h3 class="inst__name" id="h-skillproof">skillproof</h3>
+          <span class="status status--held">en pause</span>
+        </div>
+        <p class="inst__role">Les skills d'agents testés à la main : verdict, notes, installation.</p>
+        <p class="inst__ev"><span class="tampon tampon--non tampon--sm">Non mesuré<small>compteurs non réconciliés</small></span></p>
+        <dl class="counters">
+          <div class="counter"><dt>vérifiés (site)</dt><dd><span class="grp">2 172</span></dd></div>
+          <div class="counter"><dt>testés au banc (GitHub)</dt><dd>106</dd></div>
+        </dl>
+        <p class="inst__note"><b>Pourquoi la pause :</b> deux compteurs publics ne se réconcilient pas. Le chiffre qui survivra sera republié avec sa méthode avant toute reprise.</p>
+        <p class="inst__links"><a href="https://skillier.ai">skillier.ai</a></p>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="block block--tight" aria-labelledby="h-next">
+    <h2 class="rail" id="h-next"><b>03</b>En préparation</h2>
+    <div class="stack">
+      <p class="prose">Le recensement des médianes de modèles, vague 1 en <time datetime="2027-01">janvier 2027</time> : ce que les modèles produisent par défaut, secteur par secteur, pour mesurer ensuite combien de la vie réelle converge vers cette médiane. Il nourrit <a href="predictions.html#P6">P6</a> et <a href="predictions.html#P7">P7</a>.</p>
+      <div class="cite">
+        <div class="cite__row"><b>Citer cet index</b><button class="btn btn--ghost" type="button" data-copy="cite-inst" hidden>copier</button></div>
+        <pre id="cite-inst">x-rain, « Instruments », état au 4 déc. 2026, https://h0rowitz.github.io/instruments.html, CC BY 4.0.</pre>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p>x-rain · desk de mesure de l'économie agentique · contenu CC BY 4.0</p>
+      <p>Mis à jour le <time datetime="2026-12-04">4 déc. 2026</time>.</p>
+    </div>
+    <nav aria-label="Couche machine"><ul class="machine">
+      <li><a href="llms.txt">llms.txt</a></li>
+      <li><a href="donnees/registre.json">registre.json</a></li>
+      <li><a href="methode.html#citer">citer</a></li>
+    </ul></nav>
+  </div>
+</footer>
+</body>
+</html>

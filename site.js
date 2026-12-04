@@ -1,0 +1,92 @@
+// Micro-interactions only. Every page reads fine with this file blocked.
+(() => {
+  // Theme toggle. Paper is the default whatever the system says; the black
+  // sheet is opt-in. The inline script in <head> applies a stored choice (or
+  // ?theme=dark) before paint. Without light-dark() the CSS can only show
+  // paper, so the button stays hidden. aria-pressed="true" means black sheet.
+  const root = document.documentElement;
+  const toggle = document.querySelector("[data-theme-toggle]");
+  if (toggle && CSS.supports("color", "light-dark(#000, #fff)")) {
+    const dark = () => root.dataset.theme === "dark";
+    const sync = () => toggle.setAttribute("aria-pressed", String(dark()));
+    toggle.hidden = false;
+    sync();
+    toggle.addEventListener("click", () => {
+      const next = dark() ? "light" : "dark";
+      if (next === "dark") root.dataset.theme = "dark"; else delete root.dataset.theme;
+      try { localStorage.setItem("theme", next); } catch { /* private mode: choice lasts for this page only */ }
+      sync();
+    });
+  }
+
+  // Copy a citation block. The button ships hidden and only appears when JS can run it.
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    const src = document.getElementById(btn.dataset.copy);
+    if (!src || !navigator.clipboard) return;
+    btn.hidden = false;
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(src.innerText.trim());
+        btn.textContent = "copié";
+        btn.dataset.state = "done";
+      } catch {
+        btn.textContent = "copie refusée : sélectionner le texte";
+      }
+      setTimeout(() => { btn.textContent = "copier"; delete btn.dataset.state; }, 2400);
+    });
+  });
+
+  // Day counter to a deadline. The HTML already says "échéance AAAA-MM-JJ".
+  const day = 864e5;
+  document.querySelectorAll("[data-deadline]").forEach((el) => {
+    const end = Date.parse(el.dataset.deadline);
+    if (Number.isNaN(end)) return;
+    const now = new Date();
+    const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const left = Math.round((end - today) / day);
+    el.textContent = left > 0 ? `J−${left}` : left === 0 ? "échéance aujourd'hui" : "échue, verdict en cours";
+  });
+
+  // 404: echo the requested path as text, never as HTML.
+  const path = document.querySelector("[data-path]");
+  if (path) path.textContent = location.pathname;
+
+  // Subscribe: the error element sits in aria-describedby from the start and
+  // stays empty while the field is fine, so nothing is announced. It gets its
+  // text (and becomes visible) once the user commits a bad value or submits.
+  // Without JS, CSS shows the static text on :user-invalid and the browser's
+  // own validation message covers screen readers.
+  document.querySelectorAll("form[data-subscribe]").forEach((form) => {
+    const input = form.querySelector("input[type=email]");
+    const err = form.querySelector(".error");
+    if (input && err) {
+      const msg = err.textContent;
+      let touched = false;
+      err.textContent = "";
+      err.dataset.live = "";
+      input.setAttribute("aria-describedby", `${err.id} ${input.getAttribute("aria-describedby") || ""}`.trim());
+      const sync = () => {
+        const bad = touched && !input.validity.valid;
+        input.setAttribute("aria-invalid", String(bad));
+        err.textContent = bad ? msg : "";
+      };
+      const touch = () => { touched = true; sync(); };
+      input.addEventListener("change", touch);
+      input.addEventListener("invalid", touch);
+      input.addEventListener("input", sync);
+    }
+    // No backend: the form GETs GitHub's new-issue page in a new tab. Without
+    // JS the email field itself is named "body"; with JS it is renamed away so
+    // the issue body can carry a sentence around the address.
+    form.addEventListener("submit", () => {
+      if (!input) return;
+      let body = form.querySelector("input[type=hidden][name=body]");
+      if (!body) {
+        body = Object.assign(document.createElement("input"), { type: "hidden", name: "body" });
+        form.append(body);
+      }
+      body.value = `Abonnement au desk x-rain.\n\nAdresse : ${input.value}\nPage : ${location.pathname}`;
+      input.removeAttribute("name");
+    });
+  });
+})();

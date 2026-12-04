@@ -1,0 +1,231 @@
+{
+  "name": "Registre des prédictions x-rain, vague 1",
+  "license": "CC BY 4.0",
+  "updated": "2026-12-04",
+  "source": "predictions-wave1.md, colonnes recopiées verbatim",
+  "counts": {
+    "registered": 12,
+    "public": 9,
+    "held_out": 3,
+    "scored": 0
+  },
+  "next_deadline": {
+    "id": "P12",
+    "date": "2027-01-31"
+  },
+  "grading": [
+    "HIT",
+    "MISS",
+    "EARLY",
+    "INVALID"
+  ],
+  "reflexivity_levels": {
+    "none": "le monde ne lit pas le registre",
+    "weak": "lecture marginale",
+    "strong": "la publication peut déplacer l'issue ; scorée deux fois, brute et ajustée"
+  },
+  "hash": {
+    "algorithm": "sha256",
+    "input": "ID|REGISTERED|PREDICTION|CONDITION|DEADLINE",
+    "fields": "cellules Prédiction, Condition falsifiable et Échéance de predictions-wave1.md, verbatim, sans les espaces de bordure ; REGISTERED en ISO 8601",
+    "normalization": "Unicode NFC uniquement ; dates des cellules telles qu'écrites en français, tirets et guillemets inchangés ; UTF-8, sans saut de ligne final",
+    "verifier": "https://h0rowitz.github.io/donnees/verifier.py"
+  },
+  "rules_url": "https://h0rowitz.github.io/methode.html#registre",
+  "entries": [
+    {
+      "id": "P12",
+      "registered": "2026-12-03",
+      "deadlines": [
+        "2027-01-31"
+      ],
+      "status": "pending",
+      "verdict": null,
+      "held_out": false,
+      "sha256": "ce989991a0a28d76cd0d359679156c4126413dec4695b92420fca99e8122476a",
+      "prediction": "Le « 20 % moins cher que Muse » de ShopDuck (annonce du 3 déc 2026) est un benchmark auto-déclaré : à la mesure indépendante sur 20 produits identiques, l'écart moyen réel sera inférieur à 20 %, ou non reproductible sur la moitié des cas",
+      "condition": "Test simultané ShopDuck vs Muse, mêmes produits, mêmes contraintes, prix constatés",
+      "deadline_text": "31 janv 2027",
+      "basis": "Le pattern maison de Reduck (« 3× plus rapide » d'octobre, jamais répliqué) ; aucun benchmark tiers publié",
+      "reflexivity": "strong",
+      "reflexivity_source": "decided"
+    },
+    {
+      "id": "P1",
+      "registered": "2026-12-02",
+      "deadlines": [
+        "2027-03-31"
+      ],
+      "status": "pending",
+      "verdict": null,
+      "held_out": false,
+      "sha256": "170270b10d52c0682b45e2b7b629d2929e3a9b436172d960db05a335d83ef681",
+      "prediction": "Un 2ᵉ puis un 3ᵉ retailer majeur ouvrent une gateway agent (accès checkout structuré, pas juste navigation)",
+      "condition": "Annonce publique, chacun ; les comptes par trimestre sont dans le Baromètre",
+      "deadline_text": "31 mars 2027",
+      "basis": "Walmart Gateway + Muse en prod (24 nov 26) ; la séquence mimétique ; « Agent Gateway » nommé par Walmart lui-même",
+      "reflexivity": "strong",
+      "reflexivity_source": "documented"
+    },
+    {
+      "id": "P4",
+      "registered": "2026-12-02",
+      "deadlines": [
+        "2027-06-30"
+      ],
+      "status": "pending",
+      "verdict": null,
+      "held_out": false,
+      "sha256": "0e56410fa286265d1e7fb6413fa19aa5dfadce8b52ad921971014fca5549f51d",
+      "prediction": "La FIDO Alliance publie un draft de standard sur les mandats d'agents",
+      "condition": "Draft public dans les registres FIDO",
+      "deadline_text": "30 juin 2027",
+      "basis": "AP2 v0.2 donné à FIDO en avril 26, spec « mid-flight into FIDO » documentée",
+      "reflexivity": "none",
+      "reflexivity_source": "proposed"
+    },
+    {
+      "id": "P6",
+      "registered": "2026-12-02",
+      "deadlines": [
+        "2027-06-30",
+        "2027-11-30"
+      ],
+      "status": "pending",
+      "verdict": null,
+      "held_out": false,
+      "sha256": "b13a311c5eb8c4ee6c126347c3cda339c17556ef1e14bf255e119aa87a722cd0",
+      "prediction": "Le plancher comportemental converge : les programmes de salle suivis en population réelle deviennent identifiables comme médiane de modèle",
+      "condition": "Survey du planeur mesurée à 6 et 12 mois : % des programmes in situ correspondant à la médiane de la vague 0",
+      "deadline_text": "30 juin 2027 (6 mois) / 30 nov 2027 (12 mois)",
+      "basis": "Calibration gratuite de la méthode : la vague 0 se mesure aujourd'hui, la salle se vérifie dans un an",
+      "reflexivity": "none",
+      "reflexivity_source": "documented"
+    },
+    {
+      "id": "P7",
+      "registered": "2026-12-02",
+      "deadlines": [
+        "2027-06-30"
+      ],
+      "status": "pending",
+      "verdict": null,
+      "held_out": false,
+      "sha256": "907d9479d09f6525a7d4c2a4253f2dc5541f8b40d499cc87f3fdc244aa7eedb6",
+      "prediction": "L'anti-médian converge aussi : la position « no-AI » du sommet devient un uniforme lisible et compressé",
+      "condition": "Observation : apparition d'un uniforme anti-IA identifiable (produits, signaux, marques) sur ≥ 2 marchés",
+      "deadline_text": "30 juin 2027",
+      "basis": "Précédent fast-fashion → quiet luxury → uniformisation en ~18 mois ; la loi du miroir",
+      "reflexivity": "weak",
+      "reflexivity_source": "proposed"
+    },
+    {
+      "id": "P9",
+      "registered": "2026-12-02",
+      "deadlines": [
+        "2027-06-30",
+        "2027-12-31"
+      ],
+      "status": "pending",
+      "verdict": null,
+      "held_out": false,
+      "sha256": "10e5c54b873991a9fcee28202fe2cfbc5e67d84769bcb317e87eec4629bbd029",
+      "prediction": "Un réseau passe en GA (pas pilot) sur les paiements d'agents, et un rulebook de responsabilité suit dans les 2 trimestres",
+      "condition": "Annonce GA identifiable, puis publication de règles de responsabilité attribuant les pertes",
+      "deadline_text": "GA d'ici 30 juin 2027 ; rulebook d'ici 31 déc 2027",
+      "basis": "Visa « Intelligent Commerce Connect » en pilot depuis avril 26 sans GA confirmée ; l'Empire n'est jamais premier, il suit le précédent",
+      "reflexivity": "weak",
+      "reflexivity_source": "proposed"
+    },
+    {
+      "id": "P2",
+      "registered": "2026-12-02",
+      "deadlines": [
+        "2027-12-31"
+      ],
+      "status": "pending",
+      "verdict": null,
+      "held_out": false,
+      "sha256": "f926ad045e9f9eacd0d5da728a9a9c11acfa98ad6907aabb196bd7dc5c5f3bca",
+      "prediction": "Amazon ouvre « quiet » : un partenariat d'échange de valeur avec des agents tiers, sans jamais employer le mot « capitulation »",
+      "condition": "Annonce, earnings call ou intégration documentée ; Jassy a déjà posé le cadre (« value exchange »)",
+      "deadline_text": "31 déc 2027",
+      "basis": "Mur documentée + contentieux Perplexity + position de négociation explicite du CEO",
+      "reflexivity": "weak",
+      "reflexivity_source": "proposed"
+    },
+    {
+      "id": "P3",
+      "registered": "2026-12-02",
+      "deadlines": [
+        "2027-12-31"
+      ],
+      "status": "pending",
+      "verdict": null,
+      "held_out": false,
+      "sha256": "cffa0c828959b34737e4eb5ae4eb3115dc489710bb1d3f6c581a79fb1829be46",
+      "signals": [
+        "2027-03-31"
+      ],
+      "prediction": "Un produit d'assurance « erreur d'agent » souscriptible par un tiers (pas une promesse réseau propriétaire type Amex) existe",
+      "condition": "Produit tarifé identifiable chez un carrier/MGA",
+      "deadline_text": "31 déc 2027 ; signal leading : offres d'emploi assurance mentionnant « agent » d'ici 31 mars 2027",
+      "basis": "Amex couvre (avril 26), Stripe « refund guarantee », JPMorgan bloque : trois réponses différentes au même gap de responsabilité",
+      "reflexivity": "weak",
+      "reflexivity_source": "proposed"
+    },
+    {
+      "id": "P8",
+      "registered": "2026-12-02",
+      "deadlines": [
+        "2027-12-31"
+      ],
+      "status": "pending",
+      "verdict": null,
+      "held_out": false,
+      "sha256": "aa47bfb53d58e15f76a82ccc692208b8c7f2dc7e38e9c51c89c366cbe0c5ec0a",
+      "prediction": "La zone UEMOA reste sans rail agent : aucun jeton/passerelle agent n'existe sur Wave/Orange Money/MoMo",
+      "condition": "Baromètre annexe zone : 12 mois de mesures d'absence conséquentes",
+      "deadline_text": "31 déc 2027",
+      "basis": "Tous les rails agents documentés sont card-first ; AP2 met le push payment en roadmap ; personne ne construit",
+      "reflexivity": "none",
+      "reflexivity_source": "proposed"
+    },
+    {
+      "id": "P5",
+      "registered": "2026-12-02",
+      "deadlines": [
+        "2027-12-31"
+      ],
+      "status": "pending",
+      "verdict": null,
+      "held_out": true,
+      "sha256": "494ccd36370f36abc1bca0f4f32f89ce7e087b47365527a5775b813c5632206a",
+      "reveal": "2027-12-31"
+    },
+    {
+      "id": "P10",
+      "registered": "2026-12-02",
+      "deadlines": [
+        "2027-12-31"
+      ],
+      "status": "pending",
+      "verdict": null,
+      "held_out": true,
+      "sha256": "180077f35e316f67e0a7eeba0cddc44b595de0d163720c6319e06da494bd06d0",
+      "reveal": "2027-12-31"
+    },
+    {
+      "id": "P11",
+      "registered": "2026-12-02",
+      "deadlines": [
+        "2028-06-30"
+      ],
+      "status": "pending",
+      "verdict": null,
+      "held_out": true,
+      "sha256": "79bbd49a6f58f79b63416abc8d8a9b1c0235cc458f0a39c5248a5efa22c26de7",
+      "reveal": "2028-06-30"
+    }
+  ]
+}

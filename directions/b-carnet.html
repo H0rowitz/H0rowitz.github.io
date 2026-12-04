@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x-rain · direction B · carnet</title>
+<meta name="description" content="Direction B : la peau d'un carnet de laboratoire, quadrillage, marge annotée et tampons de preuve, appliquée à l'accueil et à un extrait d'essai du desk.">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400;1,7..72,500&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+/* Lab notebook skin. The page is squared paper with a ruled margin; the
+   margin column carries the author's later notes in graphite italic.
+   Two inks with fixed roles:
+   blue stamp = MESURÉ (the desk ran it), red stamp = NON MESURÉ or rupture.
+   The grid is an SVG tile, not a CSS gradient, and stays under 1.2:1 against
+   the paper so it never competes with text. */
+:root {
+  color-scheme: light;
+  --paper: #f6f3ea;
+  --grid: #dfe1db;           /* non-text */
+  --ink: #1c1c1a;            /* 15.4:1 on paper */
+  --ink-2: #393832;          /* 10.6:1 */
+  --graphite: #4d4b44;       /* margin notes, 7.9:1 */
+  --rule: #1c1c1a;
+  --rule-soft: #c5c2b6;      /* non-text */
+  --margin-line: #c2554a;    /* non-text: the notebook margin rule */
+  --blue: #23408e;           /* MESURÉ stamp, 8.6:1 */
+  --red: #a3241a;            /* NON MESURÉ, rupture, errors; 6.7:1 */
+  --focus: #23408e;
+
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --mono: "Courier Prime", "Courier New", Courier, monospace;
+
+  --fs-meta: .8125rem;
+  --fs-data: .9375rem;
+  --fs-body: 1.0625rem;
+  --fs-h1: clamp(2.125rem, 1.4rem + 3.6vw, 3.25rem);
+
+  --cell: 20px;
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem;
+  --s-6: 2rem; --s-7: 3rem; --s-8: 4rem;
+  --note-col: clamp(8.5rem, 20vw, 11.5rem);
+  --page: 58rem;
+  --gutter: 1rem;
+  --dur: 140ms;
+}
+@media (min-width: 600px) { :root { --gutter: 2rem; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--ink);
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M20 0V20H0' fill='none' stroke='%23dfe1db' stroke-width='1'/%3E%3C/svg%3E");
+  font: 400 var(--fs-body)/1.6 var(--serif);
+  font-optical-sizing: auto;
+}
+h1, h2, h3, p, ol, ul, dl, dd, figure, pre, table { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: var(--ink-2); transition: color var(--dur); }
+a:hover { color: var(--blue); text-decoration-color: var(--blue); }
+a:active { color: var(--ink); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.num { font-family: var(--mono); font-size: .95em; font-variant-numeric: tabular-nums; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: var(--gutter); top: -4rem; background: var(--ink); color: var(--paper); padding: var(--s-2) var(--s-3); z-index: 2; }
+.skip:focus { top: var(--s-2); }
+
+/* The page: note column, red margin rule, body. Below 760px the notes drop
+   inline under what they annotate, flagged by a graphite bar. */
+.page { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
+.row { display: grid; grid-template-columns: 1fr; }
+.row > .note { order: 2; margin: var(--s-2) 0 0; padding-left: var(--s-3); border-left: 2px solid var(--graphite); }
+@media (min-width: 700px) {
+  .page { position: relative; }
+  .page::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--gutter) + var(--note-col) + var(--s-5)); border-left: 1px solid var(--margin-line); pointer-events: none; }
+  .row { grid-template-columns: var(--note-col) minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 3rem); }
+  .page::before { left: calc(var(--gutter) + var(--note-col) + clamp(1rem, 2vw, 1.5rem)); }
+  .row > .note { order: 0; margin: 0; padding: .3rem 0 0; border: 0; text-align: right; }
+  .row > :not(.note) { grid-column: 2; }
+}
+.note { font-style: italic; font-size: .9375rem; line-height: 1.45; color: var(--graphite); }
+.note b { font-style: normal; font-family: var(--mono); font-weight: 400; font-size: .875rem; }
+
+/* Direction banner: the label glued on the notebook cover. */
+.label { padding: var(--s-4) 0; border-bottom: 1px solid var(--rule); background: var(--paper); }
+.label dl { display: grid; gap: var(--s-2) var(--s-5); font-size: var(--fs-meta); line-height: 1.45; }
+@media (min-width: 700px) { .label dl { grid-template-columns: var(--note-col) 1fr 1fr 1fr; column-gap: var(--s-5); } }
+.label dt { font-family: var(--mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--graphite); }
+.label dd { color: var(--ink-2); }
+.label .dir { font-family: var(--mono); font-size: 1rem; color: var(--ink); font-weight: 700; }
+
+/* Header */
+.head { padding-top: var(--s-5); }
+.head .row { align-items: baseline; }
+.head .note { font-style: normal; font-family: var(--mono); font-size: .8125rem; }
+.brandline { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s-2) var(--s-5); padding-bottom: var(--s-3); border-bottom: 2px solid var(--rule); }
+.brand { font-family: var(--mono); font-weight: 700; font-size: 1.75rem; letter-spacing: -.02em; text-decoration: none; }
+.brand small { display: block; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: .875rem; letter-spacing: 0; color: var(--graphite); }
+.nav ul { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); }
+.nav a { display: inline-block; padding: var(--s-2) 0; font-size: 1rem; text-decoration: none; border-bottom: 1px solid transparent; }
+.nav a:hover { border-bottom-color: var(--blue); }
+
+/* Entry heads: date in typewriter, title in serif, like a dated notebook
+   entry. Rules span the body column only. */
+.entry { padding-top: var(--s-7); }
+.entry__h { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); align-items: baseline; border-bottom: 1px solid var(--rule); padding-bottom: var(--s-1); margin-bottom: var(--s-4); }
+.entry__h h2 { font-size: 1.25rem; font-weight: 600; }
+.entry__h .d { font-family: var(--mono); font-size: .875rem; color: var(--graphite); }
+
+.hero { padding-top: var(--s-7); }
+.hero h1 { font-size: var(--fs-h1); font-weight: 500; line-height: 1.08; letter-spacing: -.01em; font-variation-settings: "opsz" 72; }
+.hero p { margin-top: var(--s-4); font-size: 1.25rem; line-height: 1.5; color: var(--ink-2); max-width: 34rem; }
+
+/* Ledger: a bound register. Double rule under the head, column rules,
+   accountant's double underline on totals. */
+.ledger { width: 100%; border-collapse: collapse; font-size: var(--fs-data); }
+.ledger caption { text-align: left; font-size: var(--fs-meta); color: var(--graphite); padding-bottom: var(--s-2); font-style: italic; }
+.ledger th, .ledger td { padding: var(--s-2) var(--s-3); text-align: left; vertical-align: baseline; }
+.ledger thead th { font-family: var(--mono); font-weight: 400; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--graphite); border-bottom: 3px double var(--rule); border-top: 1px solid var(--rule); }
+.ledger td, .ledger tbody th { border-bottom: 1px solid var(--rule-soft); background: var(--paper); }
+.ledger th + th, .ledger td + td, .ledger th + td { border-left: 1px solid var(--rule); }
+.ledger tr > :first-child { padding-left: 0; width: 4.5rem; }
+.ledger tr > :last-child { padding-right: 0; }
+.ledger .f { font-family: var(--mono); font-weight: 700; }
+.ledger .v { font-family: var(--mono); text-align: right; white-space: nowrap; }
+.ledger tbody th { font-weight: 400; }
+.ledger tbody th small, .ledger td small { display: block; font-size: .875rem; color: var(--ink-2); font-style: italic; }
+.ledger tfoot td { font-family: var(--mono); border-bottom: 3px double var(--rule); border-top: 1px solid var(--rule); background: var(--paper); }
+.ledger tfoot td.v { font-weight: 700; }
+.ledger-links { margin-top: var(--s-2); font-size: .9375rem; display: flex; gap: var(--s-4); }
+.ledger-links a { display: inline-block; padding: var(--s-1) 0; }
+@media (max-width: 520px) {
+  .ledger tr > :first-child { width: 3rem; }
+  .ledger th, .ledger td { padding-inline: var(--s-2); }
+}
+
+/* Stamps: the signature. Functional, they carry evidential status. */
+.stamp {
+  display: inline-block; font-family: var(--mono); font-weight: 700; font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase;
+  padding: .2rem .5rem .15rem; border: 2px solid currentColor; outline: 1px solid currentColor; outline-offset: 2px;
+  transform: rotate(-3deg); background: var(--paper); line-height: 1.3; white-space: nowrap;
+}
+.stamp small { display: block; font-size: .6875rem; letter-spacing: .06em; font-weight: 400; text-align: center; }
+.stamp--ok { color: var(--blue); }
+.stamp--no { color: var(--red); transform: rotate(2.5deg); }
+
+/* Measure entry */
+.measure { position: relative; }
+.measure .top { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); align-items: center; }
+.big { font-family: var(--mono); font-weight: 700; font-size: clamp(4rem, 2.4rem + 8vw, 6.5rem); line-height: 1; letter-spacing: -.06em; }
+.claim { margin-top: var(--s-3); font-size: 1.1875rem; line-height: 1.5; max-width: 36rem; }
+.src { margin-top: var(--s-3); color: var(--ink-2); max-width: 36rem; }
+.links { margin-top: var(--s-3); display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-5); }
+.links a { display: inline-block; padding: var(--s-1) 0; }
+
+/* Procedure: numbered steps as written in the notebook. */
+.proc { margin-top: var(--s-5); width: 100%; border-collapse: collapse; font-size: var(--fs-data); background: var(--paper); }
+.proc caption { text-align: left; font-family: var(--mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--graphite); padding-bottom: var(--s-2); }
+.proc th { font-family: var(--mono); font-weight: 400; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--graphite); text-align: left; border-bottom: 1px solid var(--rule); padding: var(--s-1) var(--s-2) var(--s-1) 0; }
+.proc td { padding: var(--s-2) var(--s-2) var(--s-2) 0; border-bottom: 1px solid var(--rule-soft); vertical-align: baseline; }
+.proc .i { font-family: var(--mono); width: 2.5ch; color: var(--graphite); }
+.proc .v { font-family: var(--mono); text-align: right; padding-right: 0; white-space: nowrap; }
+.proc tr.rupture td { color: var(--red); }
+.proc tr.rupture .s { text-decoration: underline wavy var(--red); text-decoration-thickness: 1px; text-underline-offset: .25em; }
+
+/* Index */
+.list li { padding: var(--s-3) 0; border-bottom: 1px solid var(--rule-soft); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s-4); align-items: baseline; }
+.list .n { font-family: var(--mono); font-weight: 700; }
+.list .s { font-family: var(--mono); font-size: .875rem; color: var(--ink-2); text-align: right; }
+.list .d { grid-column: 1 / -1; color: var(--ink-2); font-size: 1rem; }
+.list .t { grid-column: 1 / -1; font-size: 1.125rem; font-weight: 500; line-height: 1.35; }
+.list .date { font-family: var(--mono); font-size: .875rem; color: var(--graphite); }
+.list li.planned .t { color: var(--ink-2); font-weight: 400; }
+.sub-h { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); margin-top: var(--s-5); }
+.sub-h:first-child { margin-top: 0; }
+.sub-h h3 { font-size: 1.0625rem; font-weight: 600; font-style: italic; }
+.sub-h a { font-size: .9375rem; display: inline-block; padding: var(--s-1) 0; }
+
+/* Subscription */
+.form-lead { color: var(--ink-2); max-width: 36rem; }
+.field { margin-top: var(--s-4); display: grid; gap: var(--s-2); max-width: 34rem; }
+@media (min-width: 520px) { .field { grid-template-columns: 1fr auto; align-items: end; column-gap: var(--s-4); } .field label, .field .hint, .field .err, .field .ok { grid-column: 1 / -1; } }
+.field label { font-family: var(--mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--graphite); }
+.field input { font: 400 1.0625rem/1.4 var(--mono); color: var(--ink); background: var(--paper); border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; padding: var(--s-2) var(--s-1); min-height: 44px; width: 100%; }
+.field input::placeholder { color: #6b685f; opacity: 1; }
+.field input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.field input[aria-invalid="true"] { border-bottom: 2px solid var(--red); }
+.btn { font: 700 .9375rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--blue); background: var(--paper); border: 2px solid currentColor; border-radius: 0; padding: 0 var(--s-4); min-height: 44px; cursor: pointer; transition: background var(--dur), color var(--dur); }
+.btn:hover { background: var(--blue); color: var(--paper); }
+.btn:active { transform: rotate(-1.5deg); }
+.btn:disabled { color: var(--graphite); background: var(--paper); cursor: progress; transform: none; }
+.btn--text { border: 0; padding: var(--s-2) 0; letter-spacing: .06em; font-size: .8125rem; }
+.btn--text:hover { background: transparent; color: var(--ink); text-decoration: underline; }
+.hint { font-size: .9375rem; color: var(--graphite); font-style: italic; }
+.err { color: var(--red); font-size: .9375rem; }
+.ok { font-size: .9375rem; color: var(--blue); }
+
+/* Page break between home and essay: torn into a new folio. */
+.folio { margin-top: var(--s-8); border-top: 2px solid var(--rule); border-bottom: 1px solid var(--rule); padding: var(--s-2) 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s-2); font-family: var(--mono); font-size: .8125rem; color: var(--graphite); background: var(--paper); }
+
+/* Essay */
+.essay h1 { font-size: var(--fs-h1); font-weight: 500; line-height: 1.08; letter-spacing: -.01em; font-variation-settings: "opsz" 72; margin-top: var(--s-2); }
+.kick { font-family: var(--mono); font-size: .875rem; color: var(--graphite); }
+.spec { margin-top: var(--s-4); display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); font-size: .9375rem; color: var(--ink-2); }
+.spec b { font-family: var(--mono); font-weight: 700; color: var(--ink); }
+.spec a { display: inline-block; }
+.epi { margin-top: var(--s-4); padding: var(--s-3) 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); max-width: 38rem; }
+.epi b { font-family: var(--mono); font-size: .8125rem; text-transform: uppercase; letter-spacing: .08em; }
+.prose { max-width: 38rem; }
+.prose p + p { margin-top: var(--s-4); }
+.prose h2 { font-size: 1.1875rem; font-weight: 600; margin-top: var(--s-6); }
+.prose h2 + p { margin-top: var(--s-2); }
+.mt { margin-top: var(--s-5); }
+
+/* Figure: plotted straight on the squared paper. Bar heights snap to the
+   20px grid; the third-party figure is drawn hollow and stamped. */
+.plot { display: grid; gap: var(--s-6); }
+@media (min-width: 640px) { .plot { grid-template-columns: 1fr 1fr; } }
+.panel h3 { font-size: 1rem; font-weight: 600; line-height: 1.35; min-height: 2.7em; }
+.panel .stamp { margin: var(--s-2) 0 var(--s-3); }
+.bars { display: grid; gap: var(--cell); }
+.bar .lb { display: flex; justify-content: space-between; gap: var(--s-3); font-size: .9375rem; color: var(--ink-2); }
+.bar .lb .v { font-family: var(--mono); color: var(--ink); font-weight: 700; }
+.bar .tr { display: block; height: var(--cell); margin-top: 2px; }
+.bar .bf { display: block; height: 100%; width: var(--w); min-width: 4px; background: var(--ink); }
+.bar .bf--third { background: transparent; border: 1.5px solid var(--red); }
+.panel .n { margin-top: var(--s-3); font-family: var(--mono); font-size: .875rem; }
+figcaption { margin-top: var(--s-5); max-width: 40rem; color: var(--ink-2); font-size: 1rem; }
+figcaption b { color: var(--ink); }
+figcaption .s { display: block; margin-top: var(--s-2); font-size: .875rem; font-style: italic; color: var(--graphite); }
+
+.verdict { padding: var(--s-4) 0; border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); background: var(--paper); }
+.verdict h2 { font-family: var(--mono); font-size: .8125rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+.verdict p { margin-top: var(--s-2); font-size: clamp(1.25rem, 1.05rem + 1vw, 1.5625rem); line-height: 1.4; font-weight: 500; }
+
+.cite-row { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--rule); }
+.cite-row h2 { font-family: var(--mono); font-size: .8125rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+.cite pre { margin-top: var(--s-3); font: 400 .9375rem/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); }
+.sources { margin-top: var(--s-3); font-size: .9375rem; color: var(--ink-2); }
+.sources li { padding: var(--s-1) 0; border-bottom: 1px dotted var(--rule-soft); }
+
+.foot { margin-top: var(--s-8); padding: var(--s-3) 0 var(--s-7); border-top: 2px solid var(--rule); }
+.foot .cols { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3) var(--s-6); font-size: .875rem; color: var(--ink-2); }
+.foot ul { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); font-family: var(--mono); }
+.foot ul a { display: inline-block; padding: var(--s-2) 0; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .btn:active { transform: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<aside class="label" aria-label="Fiche de direction">
+  <div class="page">
+    <dl>
+      <div><dt>Direction</dt><dd class="dir">B · Carnet</dd></div>
+      <div><dt>Classe de référence</dt><dd>Carnet de laboratoire : quadrillage, marge, notes datées, tampons de preuve. Un desk de mesure tient un cahier d'expériences avant de tenir un site.</dd></div>
+      <div><dt>Tells tués</dt><dd>Fond sombre, ambre, IBM Plex, rails numérotés, cartes, radius, hachures (remplacées par le tampon NON MESURÉ), pilule.</dd></div>
+      <div><dt>Ce qui est gardé</dt><dd>Nav en quatre entrées, registre, dernière mesure, instruments, écrits, abonnement. Tous les chiffres.</dd></div>
+    </dl>
+  </div>
+</aside>
+
+<header class="head page">
+  <div class="row">
+    <p class="note">f° 1 · <time datetime="2026-12-04">2026-12-04</time></p>
+    <div class="brandline">
+      <a class="brand" href="#main" aria-current="page">x-rain<small>desk de mesure de l'économie agentique</small></a>
+      <nav class="nav" aria-label="Principale">
+        <ul>
+          <li><a href="../instruments.html">Instruments</a></li>
+          <li><a href="../ecrits.html">Écrits</a></li>
+          <li><a href="../predictions.html">Prédictions</a></li>
+          <li><a href="../methode.html">Méthode</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="page">
+
+  <section class="hero row" aria-labelledby="h-hero">
+    <p class="note">Pas de portrait : le registre tient lieu de bio.</p>
+    <div>
+      <h1 id="h-hero">Je mesure l'économie agentique.</h1>
+      <p>Qui laisse passer les agents, où ça casse, à quelle vitesse ça change.</p>
+    </div>
+  </section>
+
+  <section class="entry" aria-labelledby="h-band">
+    <div class="row">
+      <p class="note">Les ratées seront publiées comme les tenues.</p>
+      <div>
+        <div class="entry__h"><h2 id="h-band">Registre</h2><span class="d">relié · état au 2026-12-04</span></div>
+        <table class="ledger">
+          <caption>Registre des prédictions, folios ouverts</caption>
+          <thead><tr><th scope="col">Folio</th><th scope="col">Entrée</th><th scope="col" class="v">Valeur</th></tr></thead>
+          <tbody>
+            <tr><td class="f"><a href="../predictions.html#P12">P12</a></td><th scope="row">Prochaine échéance<small>Le « 20 % moins cher » de ShopDuck tient-il à la mesure indépendante ?</small></th><td class="v"><time datetime="2027-01-31">2027-01-31</time></td></tr>
+            <tr><td class="f">·</td><th scope="row">Dernier résultat scoré<small>Le premier verdict tombe avec P12.</small></th><td class="v">aucun, encore</td></tr>
+            <tr><td class="f">Σ</td><th scope="row">enregistrées</th><td class="v">12</td></tr>
+            <tr><td class="f">Σ</td><th scope="row">scorée</th><td class="v">0</td></tr>
+          </tbody>
+          <tfoot><tr><td>Σ</td><td>scellées</td><td class="v">3</td></tr></tfoot>
+        </table>
+        <p class="ledger-links"><a href="../predictions.html">Le registre</a><a href="../donnees/registre.json">JSON</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="entry" aria-labelledby="h-finding">
+    <div class="row">
+      <p class="note">Aucun fichier de run publié pour ce chiffre : la mesure vit dans le README.</p>
+      <div>
+        <div class="entry__h"><h2 id="h-finding">Dernière mesure</h2><span class="d">woro · README du <time datetime="2026-11-26">2026-11-26</time> · mur Turnstile de Cloudflare</span></div>
+        <article class="measure" aria-labelledby="h-claim">
+          <div class="top">
+            <p class="big" aria-hidden="true">×38</p>
+            <p class="stamp stamp--ok">Mesuré<small>woro · 26.XI.2026</small></p>
+          </div>
+          <p class="claim" id="h-claim"><span class="vh">Trente-huit fois plus de contenu. </span>Même profil de navigateur, même IP, même page : sans fenêtre, le défi rend <span class="num">284</span> caractères. Avec une vraie fenêtre, <span class="num">10 791</span>.</p>
+          <p class="src">Le mur ne s'ouvre qu'à un navigateur qui ressemble à un navigateur. Mesure propre, consignée dans le README de woro le 26 nov. 2026.</p>
+          <p class="links"><a href="#essai">Lire l'essai</a><a href="#essai">Le protocole</a></p>
+        </article>
+      </div>
+    </div>
+    <div class="row">
+      <p class="note">Le mur se ferme à l'étape <b>2</b>. Rien d'autre ne bouge.</p>
+      <table class="proc">
+        <caption>Protocole · README woro · 2026-11-26</caption>
+        <thead><tr><th scope="col">#</th><th scope="col">Étape</th><th scope="col" class="v">Résultat</th></tr></thead>
+        <tbody>
+          <tr><td class="i">1</td><td class="s">profil navigateur et IP fixés</td><td class="v">identiques</td></tr>
+          <tr class="rupture"><td class="i">2</td><td class="s">sans fenêtre, défi Turnstile</td><td class="v">284 car. · MUR</td></tr>
+          <tr><td class="i">3</td><td class="s">fenêtre réelle, même défi</td><td class="v">10 791 car. · OK</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="entry" aria-labelledby="h-index">
+    <div class="row">
+      <p class="note">woro : dépôt privé, ouverture prévue.</p>
+      <div>
+        <div class="entry__h"><h2 id="h-index">Index</h2><span class="d">instruments et écrits</span></div>
+        <div class="sub-h"><h3>Instruments</h3><a href="../instruments.html">Tous les instruments</a></div>
+        <ul class="list">
+          <li><span class="n"><a href="../instruments.html#woro">woro</a></span><span class="s">privé · run 2026-11-24</span><span class="d">La flotte qui traverse les funnels.</span></li>
+          <li><span class="n"><a href="../instruments.html#barometre">baromètre</a></span><span class="s">éd. #0 · 2027-01</span><span class="d">L'index mensuel de parité machine.</span></li>
+          <li><span class="n"><a href="../instruments.html#mnema">mnema</a></span><span class="s">en prod · 4 934 nœuds</span><span class="d">La mémoire à warrants.</span></li>
+          <li><span class="n"><a href="../instruments.html#skillproof">skillproof</a></span><span class="s">en pause</span><span class="d">Les skills testés à la main.</span></li>
+        </ul>
+        <div class="sub-h"><h3>Écrits</h3><a href="../ecrits.html">Tous les écrits</a></div>
+        <ol class="list">
+          <li><time class="date" datetime="2026-12-04">2026-12-04</time><span class="s">essai · 5 min</span><a class="t" href="#essai">Le clic coûte 68 000 tokens</a><span class="d">Un agent qui clique repaie à chaque visite ce qu'un script paie une fois.</span></li>
+          <li class="planned"><time class="date" datetime="2027-01">2027-01</time><span class="s">run · à paraître</span><span class="t">Le benchmark des quatre assistants d'achat</span><span class="d">Le « 20 % moins cher » de ShopDuck, vérifié sur 20 produits identiques. Tranche P12.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="entry" aria-labelledby="h-sub">
+    <div class="row">
+      <p class="note">Le verdict de P12 part le jour de l'échéance, tenu ou raté.</p>
+      <div>
+        <div class="entry__h"><h2 id="h-sub">Recevoir chaque mesure et chaque verdict</h2></div>
+        <p class="form-lead">Un courriel par publication, rien d'autre.</p>
+        <form action="/abonnement" method="post" data-subscribe>
+          <div class="field">
+            <label for="email-b">Adresse électronique</label>
+            <input id="email-b" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="nom@domaine.fr" aria-describedby="email-b-hint email-b-err">
+            <button class="btn" type="submit">S'abonner</button>
+            <p class="hint" id="email-b-hint">Désinscription en un clic dans chaque envoi.</p>
+            <p class="err" id="email-b-err" hidden></p>
+            <p class="ok" role="status" hidden>Noté. Maquette : rien n'est envoyé depuis cette page.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="row">
+    <span class="note" aria-hidden="true"></span>
+    <p class="folio" role="separator" aria-label="Fin de l'accueil, début de l'extrait d'essai"><span>f° 2 · extrait d'essai</span><span>x-rain · Écrits</span></p>
+  </div>
+
+  <article class="essay" id="essai" aria-labelledby="h-essay">
+    <header class="row entry">
+      <p class="note">Chiffres de Reduck : les leurs, pas rejoués.</p>
+      <div>
+        <p class="kick"><a href="../ecrits.html">Écrits</a> · essai · doctrine · <time datetime="2026-12-04">2026-12-04</time></p>
+        <h1 id="h-essay">Le clic coûte 68 000 tokens</h1>
+        <p class="spec">
+          <span>protocole <b>Turnstile</b></span>
+          <a href="../donnees/runs/fatou-2026-11-24/results.jsonl">run <b>fatou</b>, JSONL</a>
+          <span>licence <b>CC BY 4.0</b></span>
+          <span>lecture <b>5 min</b></span>
+          <a href="#citer">citer</a>
+        </p>
+        <p class="epi"><b>Statut épistémique :</b> confiance élevée sur mes propres mesures, moyenne sur la généralisation. Les chiffres de Reduck cités ici sont les leurs, auto-déclarés, et je les prends pour tels.</p>
+      </div>
+    </header>
+
+    <div class="row mt">
+      <p class="note">Le script paie une fois ; l'agent, à chaque visite.</p>
+      <div class="prose">
+        <p>Je nomme <b>coût de redécouverte</b> ce qu'un agent paie à chaque visite pour comprendre un site qu'il a déjà compris. Il se mesure en tokens brûlés avant le premier clic utile : lire la page, deviner les sélecteurs, essayer, se tromper, réessayer. Un script paie ce coût une fois, à l'écriture, puis zéro à chaque exécution.</p>
+        <h2>Deux mesures, deux sources</h2>
+        <p>Ma mesure à moi porte sur le passage des murs anti-robot. Même profil de navigateur, même adresse IP, même page Cloudflare. En mode sans fenêtre, le défi Turnstile rend 284 caractères de texte. Avec une vraie fenêtre, 10 791. Trente-huit fois plus de contenu pour le même clic.</p>
+      </div>
+    </div>
+
+    <div class="row mt">
+      <p class="note">Chaque panneau a sa propre échelle : ne pas comparer les longueurs de A à B.</p>
+      <figure aria-labelledby="fig1-cap">
+        <div class="plot">
+          <div class="panel">
+            <h3>A · Tokens pour une recherche LinkedIn</h3>
+            <p class="stamp stamp--no">Non mesuré<small>auto-déclaré · Reduck</small></p>
+            <div class="bars">
+              <div class="bar"><span class="lb"><span>agent qui navigue</span><span class="v">68 400</span></span><span class="tr"><span class="bf bf--third" style="--w:100%"></span></span></div>
+              <div class="bar"><span class="lb"><span>agent qui exécute un script</span><span class="v">9 800</span></span><span class="tr"><span class="bf bf--third" style="--w:14.3%"></span></span></div>
+            </div>
+            <p class="n">≈ 7 pour 1, non vérifié par le desk</p>
+          </div>
+          <div class="panel">
+            <h3>B · Texte rendu par le défi Turnstile</h3>
+            <p class="stamp stamp--ok">Mesuré<small>woro · 26.XI.2026</small></p>
+            <div class="bars">
+              <div class="bar"><span class="lb"><span>sans fenêtre</span><span class="v">284</span></span><span class="tr"><span class="bf" style="--w:2.6%"></span></span></div>
+              <div class="bar"><span class="lb"><span>fenêtre réelle</span><span class="v">10 791</span></span><span class="tr"><span class="bf" style="--w:100%"></span></span></div>
+            </div>
+            <p class="n">×38 pour le même clic</p>
+          </div>
+        </div>
+        <figcaption id="fig1-cap"><b>Deux écarts, deux statuts de preuve.</b> A en tokens, B en caractères. Barre pleine à l'encre : mesure du desk. Barre creuse au rouge : chiffre tiers que je n'ai pas rejoué.
+          <span class="s">Sources : reduck.ai, page d'accueil, consultée le 2026-12-04 · woro, README (dépôt privé, sur demande) du 2026-11-26, profil et IP identiques.</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="row mt">
+      <p class="note">Exception : les sites qui changent à chaque visite se scriptent mal.</p>
+      <aside class="verdict" aria-labelledby="h-verdict">
+        <h2 id="h-verdict">Verdict</h2>
+        <p>Fais-le à ta façon. Mais si tu dois traverser le même site plus de trois fois, gèle le chemin dans un script, et surveille-le : un script mort ne prévient pas.</p>
+      </aside>
+    </div>
+
+    <div class="row mt">
+      <span class="note" aria-hidden="true"></span>
+      <section class="cite" id="citer" aria-labelledby="h-cite">
+        <div class="cite-row"><h2 id="h-cite">Citation</h2><button class="btn btn--text" type="button" data-copy="cite-b" hidden>copier</button></div>
+        <pre id="cite-b">x-rain, « Le clic coûte 68 000 tokens », 4 déc. 2026, https://h0rowitz.github.io/essai.html, CC BY 4.0.</pre>
+        <ul class="sources">
+          <li>reduck.ai : benchmark LinkedIn, auto-déclaré, consulté le 2026-12-04</li>
+          <li>woro, README (dépôt privé, sur demande) : mesures Turnstile, profil et IP identiques, 2026-11-26</li>
+          <li>étude Visa, 2026-11 : 43 % d'échecs</li>
+          <li><a href="../donnees/runs/fatou-2026-11-24/results.jsonl">run fatou</a>, 2026-11-24 : 6 passages, résultats bruts en JSONL</li>
+        </ul>
+      </section>
+    </div>
+  </article>
+</main>
+
+<footer class="page">
+  <div class="row">
+    <span class="note" aria-hidden="true"></span>
+    <div class="foot">
+      <div class="cols">
+        <div>
+          <p>x-rain · desk de mesure de l'économie agentique · contenu CC BY 4.0</p>
+          <p>Mis à jour le 4 déc. 2026. Méthode publiée, prédictions scorées en public.</p>
+        </div>
+        <nav aria-label="Couche machine"><ul>
+          <li><a href="../llms.txt">llms.txt</a></li>
+          <li><a href="../donnees/registre.json">registre.json</a></li>
+          <li><a href="#citer">citer</a></li>
+        </ul></nav>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Subscription: client-side check with an on-brand message instead of the
+   browser bubble. The demo never posts. */
+document.querySelectorAll("form[data-subscribe]").forEach(function (f) {
+  f.noValidate = true;
+  var i = f.querySelector("input"), e = f.querySelector(".err"), ok = f.querySelector(".ok"), b = f.querySelector("button");
+  function clear() { i.removeAttribute("aria-invalid"); e.hidden = true; }
+  i.addEventListener("input", function () { if (i.validity.valid) clear(); });
+  f.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!i.validity.valid) {
+      e.textContent = i.validity.valueMissing ? "Adresse vide : saisissez-en une pour recevoir les verdicts." : "Adresse incomplète : il manque le @ ou le domaine.";
+      i.setAttribute("aria-invalid", "true"); e.hidden = false; i.focus(); return;
+    }
+    clear(); b.disabled = true; b.textContent = "Envoi…";
+    setTimeout(function () { b.textContent = "Inscrit"; ok.hidden = false; }, 600);
+  });
+});
+document.querySelectorAll("[data-copy]").forEach(function (b) {
+  b.hidden = false;
+  b.addEventListener("click", function () {
+    var t = document.getElementById(b.dataset.copy).textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(
+      function () { b.textContent = "copié"; },
+      function () { b.textContent = "copie refusée : sélectionnez le texte"; });
+    setTimeout(function () { b.textContent = "copier"; }, 2200);
+  });
+});
+</script>
+</body>
+</html>

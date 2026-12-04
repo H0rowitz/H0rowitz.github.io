@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le clic coûte 68 000 tokens · x-rain</title>
+<meta name="description" content="Le coût de redécouverte : ce qu'un agent paie à chaque visite pour comprendre un site qu'il a déjà compris. Pourquoi une mesure répétée exige un script.">
+<link rel="canonical" href="https://h0rowitz.github.io/essai.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=B612+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Le clic coûte 68 000 tokens",
+  "url": "https://h0rowitz.github.io/essai.html",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "timeRequired": "PT5M",
+  "genre": "essai",
+  "author": { "@id": "https://h0rowitz.github.io/#desk", "@type": "Person", "name": "x-rain" },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isPartOf": { "@id": "https://h0rowitz.github.io/#site" },
+  "isBasedOn": [
+    { "@type": "CreativeWork", "name": "woro, README : ouvrir une page derrière Cloudflare (mesure Turnstile)", "dateModified": "2026-11-26" },
+    { "@type": "Dataset", "name": "Run woro fatou, 2026-11-24 : 6 passages, marketplace anonymisée", "url": "https://h0rowitz.github.io/donnees/runs/fatou-2026-11-24/results.jsonl", "encodingFormat": "application/jsonl", "temporalCoverage": "2026-11-24" },
+    { "@type": "WebPage", "name": "Reduck, benchmark LinkedIn (auto-déclaré)", "url": "https://reduck.ai" }
+  ],
+  "abstract": "Un agent qui clique repaie à chaque visite le coût de redécouverte. Pour une tâche répétée, le script est la seule forme qui ne le repaie pas ; pour une mesure répétée, c'est une condition de validité."
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="sigil" viewBox="0 0 16 16" aria-hidden="true"><rect class="r" x="2" y="3" width="12" height="2"/><rect class="r" x="2" y="7" width="12" height="2"/><rect class="r" x="2" y="11" width="5" height="2"/><rect class="x" x="9" y="12" width="5" height="2"/></svg>
+      x-rain
+    </a>
+    <nav class="site-nav" aria-label="Principale">
+      <ul>
+        <li><a href="instruments.html">Instruments</a></li>
+        <li><a href="ecrits.html" aria-current="true">Écrits</a></li>
+        <li><a href="predictions.html">Prédictions</a></li>
+        <li><a href="methode.html">Méthode</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Fond noir" title="Fond noir / fond clair" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1.75" y="1.75" width="14.5" height="14.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="1.75" y="1.75" width="7.25" height="14.5" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<article class="essay" aria-labelledby="h-essay">
+
+  <header class="essay-head">
+    <p class="kicker"><a href="ecrits.html">Écrits</a> · essai · doctrine · <time datetime="2026-12-04">4 déc. 2026</time></p>
+    <h1 class="title" id="h-essay">Le clic coûte 68 000 tokens</h1>
+    <p class="spec">
+      <a href="#protocole">protocole <b>Turnstile</b></a>
+      <a href="donnees/runs/fatou-2026-11-24/results.jsonl">run <b>fatou</b> → JSONL</a>
+      <span>licence <b>CC BY 4.0</b></span>
+      <span>lecture <b>5 min</b></span>
+      <a href="#citer">citer</a>
+    </p>
+    <p class="epistemic"><b>Statut épistémique :</b> confiance élevée sur mes propres mesures, moyenne sur la généralisation. Les chiffres de Reduck cités ici sont les leurs, auto-déclarés, et je les prends pour tels.</p>
+  </header>
+
+  <div class="essay-body">
+    <p class="lede">Je nomme <b>coût de redécouverte</b> ce qu'un agent paie à chaque visite pour comprendre un site qu'il a déjà compris. Il se mesure en tokens brûlés avant le premier clic utile : lire la page, deviner les sélecteurs, essayer, se tromper, réessayer. Un script paie ce coût une fois, à l'écriture, puis zéro à chaque exécution.</p>
+
+    <h2><span class="n">Cas</span>Deux mesures, deux sources</h2>
+    <p>Reduck publie sur sa page d'accueil une comparaison mesurée chez eux : une recherche de profils sur LinkedIn coûte 68 400 tokens à un agent qui navigue, contre 9 800 à un agent qui exécute un script. Sept pour un. C'est leur chiffre, sur leur produit, et je le prends comme indice.</p>
+    <p>Ma mesure à moi porte sur autre chose : le passage des murs anti-robot. Même profil de navigateur, même adresse IP, même page Cloudflare. En mode sans fenêtre, le défi Turnstile rend 284 caractères de texte. Avec une vraie fenêtre, 10 791. Trente-huit fois plus de contenu pour le même clic, parce que le mur ne s'ouvre qu'à un navigateur qui ressemble à un navigateur.</p>
+
+    <figure class="fig" aria-labelledby="fig1-cap">
+      <p class="fig-k"><span>Fig. 1 · deux écarts, deux statuts de preuve</span><span>échelles séparées</span></p>
+      <div class="fig-panels">
+        <div>
+          <div class="panel-h">
+            <h3>A · Tokens pour une recherche LinkedIn<span>chiffres de Reduck, en tokens</span></h3>
+            <span class="tampon tampon--non tampon--sm">Non mesuré<small>auto-déclaré</small></span>
+          </div>
+          <svg class="dw" viewBox="0 0 320 124" role="img" aria-label="Non mesuré, chiffres annoncés par Reduck. Agent qui navigue : 68 400 tokens. Agent qui exécute un script : 9 800 tokens. Environ 7 pour 1.">
+              <line class="ext" x1="10" y1="6" x2="10" y2="114"/>
+              <text x="16" y="18" font-size="13">agent qui navigue</text>
+              <rect class="hidden" x="10" y="26" width="300" height="14"/>
+              <text class="mono" x="310" y="18" font-size="13" text-anchor="end"><tspan class="grp">68 400</tspan></text>
+              <text x="16" y="70" font-size="13">agent qui exécute un script</text>
+              <rect class="hidden" x="10" y="78" width="43" height="14"/>
+              <text class="mono" x="310" y="70" font-size="13" text-anchor="end"><tspan class="grp">9 800</tspan></text>
+              <text class="g" x="62" y="90" font-size="12">≈ 7 pour 1, non vérifié par le desk</text>
+            </svg>
+        </div>
+        <div>
+          <div class="panel-h">
+            <h3>B · Texte rendu par le défi Turnstile<span>mesure propre, en caractères</span></h3>
+            <span class="tampon tampon--mesure tampon--sm">Mesuré<small>woro</small></span>
+          </div>
+          <svg class="dw" viewBox="0 0 320 124" role="img" aria-label="Mesuré. Sans fenêtre, le mur : 284 caractères, rupture. Avec fenêtre, le contenu : 10 791 caractères. 38 fois plus.">
+              <line class="ext" x1="10" y1="6" x2="10" y2="114"/>
+              <text class="rt" x="16" y="18" font-size="13">sans fenêtre → mur</text>
+              <rect class="rf" x="10" y="26" width="8" height="14"/>
+              <text class="rt" x="24" y="38" font-size="12" font-weight="700" letter-spacing="1">RUPTURE</text>
+              <text class="mono rt" x="310" y="18" font-size="13" text-anchor="end">284</text>
+              <text x="16" y="70" font-size="13">avec fenêtre → contenu</text>
+              <rect class="solid" x="10" y="78" width="300" height="14"/>
+              <text class="mono" x="310" y="70" font-size="13" text-anchor="end"><tspan class="grp">10 791</tspan></text>
+              <text x="310" y="114" font-size="13" text-anchor="end"><tspan class="mono" font-weight="700">×38</tspan> = 38 fois plus de texte</text>
+            </svg>
+        </div>
+      </div>
+      <div class="read">
+        <figcaption id="fig1-cap" class="howto"><b>Comment lire :</b> A en tokens, B en caractères. Chaque panneau a sa propre échelle : ne mettez pas une barre de A face à une barre de B. Barre pleine : mesurée par le desk. Contour en pointillé : chiffre tiers annoncé par Reduck, que je n'ai pas rejoué. En B, <span class="r">la barre rouge est celle qui casse</span> : sans fenêtre, le navigateur bute sur le mur.
+          <span class="src-line">Sources : reduck.ai, page d'accueil, consultée le <time datetime="2026-12-04">2026-12-04</time> · woro, README (dépôt privé, sur demande)<!-- PLACEHOLDER:woro-public --> du <time datetime="2026-11-26">2026-11-26</time>, profil et IP identiques.</span>
+        </figcaption>
+      </div>
+    </figure>
+
+    <h2><span class="n">Thèse</span>La règle, et le plan</h2>
+    <p>Un agent qui clique est acceptable pour une tâche unique. Pour une tâche répétée, le script est la seule forme qui ne repaie pas la redécouverte. Et pour une mesure répétée, c'est plus qu'une économie : c'est une condition de validité.</p>
+    <ol>
+      <li>Ce que coûte la redécouverte.</li>
+      <li>Ce que le script ne résout pas.</li>
+      <li>Ce que ça change quand on mesure.</li>
+    </ol>
+
+    <h2><span class="n">1</span>Ce que coûte la redécouverte</h2>
+    <p>Un agent qui navigue reconstruit le chemin à chaque visite. Il lit la page, choisit un bouton, clique, lit la suivante. Flexible, et cher : chaque étape est un appel au modèle, chaque appel est facturé, et le chemin peut différer d'une visite à l'autre. Sur une tâche unique, c'est le bon outil. Sur la centième visite du même site, on paie quatre-vingt-dix-neuf fois pour réapprendre ce qu'on savait déjà.</p>
+    <p>Le script inverse la dépense. Le chemin est écrit une fois, en code déterministe ; l'exécution ne raisonne plus, elle déroule. Le coût de redécouverte tombe à zéro, et c'est exactement ce que vendent les outils de ce marché : le même site, traversé sans repayer l'apprentissage.</p>
+
+    <h2><span class="n">2</span>Ce que le script ne résout pas</h2>
+    <p>La fragilité. Un site change plus souvent qu'on ne croit, et le coût réel d'un script n'est pas son écriture, c'est sa maintenance. Reduck couvre 676 sites avec 1 200 scripts et affirme que l'agent répare le script cassé en le réécrivant sur le site tel qu'il est aujourd'hui. C'est plausible, et je ne l'ai pas mesuré chez eux.</p>
+    <p>Chez moi, la réparation est une boucle : l'agent réécrit, un gate tenu à l'écart vérifie, le score dit si la réécriture a amélioré ou dégradé. Sans ce gate, la réparation est une croyance. Avec, c'est une mesure. Le coût de redécouverte revient alors une fois par casse, pas une fois par visite.</p>
+    <p>Exception : les sites qui changent à chaque visite, prix dynamiques et recommandations personnalisées, se scriptent mal. Pour eux, l'agent qui clique reste le bon outil, et le script n'est qu'un cache.</p>
+
+    <h2><span class="n">3</span>Ce que ça change quand on mesure</h2>
+    <p>Si chaque édition du Baromètre réapprenait les sites, deux choses se mélangeraient dans le diff : ce que le site a changé, et ce que l'agent a changé d'humeur. Le script sépare les deux. Même chemin, même ordre, mêmes étapes : la seule variable qui reste est le site. Un script ne rend pas la mesure plus rapide ; il la rend comparable.</p>
+    <p>C'est pour ça que la flotte tourne sur des scripts par site et pas sur des agents libres. Le 43 % d'échecs du test Visa de <time datetime="2026-11">novembre 2026</time> mesure des agents qui découvrent. Le Baromètre doit mesurer des sites qui bloquent. Deux questions, deux instruments.</p>
+    <p>Et c'est pour ça qu'un run isolé ne prouve rien : <a href="donnees/runs/fatou-2026-11-24/results.jsonl">six passages sur une marketplace de crédit</a>, le <time datetime="2026-11-24">24 nov. 2026</time>, ont montré qu'un segment entier ne pouvait pas acheter, onze étapes d'errance jusqu'à l'abandon, pour une raison unique et mécanique : aucun couple montant-durée du catalogue n'entrait dans son budget. Un agent qui clique aurait pu trouver la même impasse ; il n'aurait pas pu garantir que l'impasse était la même le mois suivant. Le script le peut.</p>
+
+    <h2><span class="n">Coût</span>Ce que je paie</h2>
+    <p>Écrire un script par site, le réparer quand il casse, vérifier que la réparation n'a rien cassé ailleurs. Sur cinquante sites, cinquante chemins à entretenir. La maintenance d'un corpus de scripts est un métier, pas une corvée. C'est aussi pour ça que la qualité des scripts, plus que l'outil, est ce qui se vend.</p>
+  </div>
+
+  <aside class="verdict" aria-labelledby="h-verdict">
+    <h2 class="kicker" id="h-verdict">Verdict</h2>
+    <p>Fais-le à ta façon. Mais si tu dois traverser le même site plus de trois fois, gèle le chemin dans un script, et surveille-le : un script mort ne prévient pas.</p>
+  </aside>
+
+  <section class="run-link" id="protocole" aria-labelledby="h-proto">
+    <div class="run-link__head">
+      <h2 class="kicker" id="h-proto">Protocole · mesure Turnstile</h2>
+      <span>README woro, <time datetime="2026-11-26">2026-11-26</time> · dépôt privé, sur demande</span><!-- PLACEHOLDER:woro-public -->
+    </div>
+    <figure class="drawing" aria-labelledby="fig2-cap">
+      <p class="fig-k"><span>Fig. 2 · le schéma du mur</span><span>à l'échelle</span></p>
+      <div class="frame">
+        <!-- Read left to right as a sentence: what is held constant, the
+             one thing that changes (the window), the control, what got
+             through. Both bars share one origin and one scale. -->
+        <svg class="dw wide" viewBox="0 0 760 304" aria-hidden="true">
+          <text class="head" x="20" y="26" font-size="14">ce qui ne change pas</text>
+          <text class="head" x="740" y="26" font-size="14" text-anchor="end">ce que le navigateur arrive à lire</text>
+
+          <rect class="box" x="20" y="88" width="150" height="164"/>
+          <text x="95" y="134" font-size="16" font-weight="600" text-anchor="middle">navigateur</text>
+          <text x="95" y="153" font-size="16" font-weight="600" text-anchor="middle">identique</text>
+          <text class="g" x="95" y="186" font-size="13" text-anchor="middle">même profil</text>
+          <text class="g" x="95" y="204" font-size="13" text-anchor="middle">même adresse IP</text>
+          <text class="g" x="95" y="222" font-size="13" text-anchor="middle">même page</text>
+
+          <!-- the control: stops above the second path, which goes through -->
+          <text x="380" y="58" font-size="14" text-anchor="middle">contrôle anti-robot</text>
+          <text class="g" x="380" y="75" font-size="13" text-anchor="middle">de Cloudflare</text>
+          <line class="wall" x1="380" y1="86" x2="380" y2="204"/>
+
+          <!-- path 1: no window, stopped -->
+          <text x="182" y="114" font-size="15">sans fenêtre → mur</text>
+          <line class="ink" x1="170" y1="124" x2="364" y2="124"/>
+          <line class="rwall" x1="380" y1="106" x2="380" y2="142"/>
+          <path class="rs" d="M368 110 L374 117 L362 124 L374 131 L368 138"/>
+          <text class="rt" x="366" y="154" font-size="15" font-weight="700" letter-spacing="1.5" text-anchor="end">RUPTURE</text>
+          <text class="rt" x="366" y="172" font-size="14" text-anchor="end">pris pour un robot</text>
+
+          <!-- path 2: real window, through -->
+          <text x="182" y="222" font-size="15">avec fenêtre → contenu</text>
+          <line class="ink" x1="170" y1="232" x2="410" y2="232"/>
+          <path class="solid" d="M419 232 l-10 -4.5 v9z"/>
+          <text class="g" x="366" y="252" font-size="13" text-anchor="end">laissé passer</text>
+
+          <!-- what was read: same origin, same scale (320 units = 10 791 car.) -->
+          <line class="ext-d" x1="420" y1="100" x2="420" y2="272"/>
+          <rect class="rf" x="420" y="117" width="8" height="14"/>
+          <text class="rt" x="440" y="129" font-size="15"><tspan class="mono" font-weight="700">284</tspan> caractères : la page du mur</text>
+          <text class="g" x="440" y="148" font-size="13">rien d'autre à lire</text>
+          <text class="g" x="420" y="216" font-size="13">la page entière</text>
+          <rect class="solid" x="420" y="225" width="320" height="14"/>
+          <line class="ext" x1="740" y1="244" x2="740" y2="272"/>
+          <line class="thin" x1="420" y1="262" x2="740" y2="262"/>
+          <path class="solid" d="M420 262 l8 -3.5 v7z M740 262 l-8 -3.5 v7z"/>
+          <rect class="ko" x="502" y="251" width="156" height="22"/>
+          <text x="580" y="267" font-size="15" text-anchor="middle"><tspan class="mono grp" font-weight="700">10 791</tspan> caractères</text>
+          <text class="g" x="740" y="294" font-size="13" text-anchor="end">Les deux barres partent du même trait et sont à la même échelle.</text>
+        </svg>
+        <svg class="dw narrow" viewBox="0 0 340 344" aria-hidden="true">
+          <text class="head" x="10" y="16" font-size="13">ce qui ne change pas</text>
+          <rect class="box" x="10" y="24" width="320" height="60"/>
+          <text x="170" y="50" font-size="16" font-weight="600" text-anchor="middle">navigateur identique</text>
+          <text class="g" x="170" y="72" font-size="12.5" text-anchor="middle">même profil · même adresse IP · même page</text>
+
+          <text x="206" y="112" font-size="13" text-anchor="middle">contrôle anti-robot (Cloudflare)</text>
+          <line class="wall" x1="206" y1="120" x2="206" y2="226"/>
+
+          <line class="ink" x1="30" y1="84" x2="30" y2="252"/>
+          <text x="44" y="142" font-size="13.5">sans fenêtre → mur</text>
+          <line class="ink" x1="30" y1="152" x2="193" y2="152"/>
+          <line class="rwall" x1="206" y1="136" x2="206" y2="168"/>
+          <path class="rs" d="M197 140 L202 146 L192 152 L202 158 L197 164"/>
+          <text class="rt" x="194" y="182" font-size="14" font-weight="700" letter-spacing="1.2" text-anchor="end">RUPTURE</text>
+          <text class="rt" x="194" y="199" font-size="13" text-anchor="end">pris pour un robot</text>
+          <rect class="rf" x="222" y="145" width="3" height="14"/>
+          <text class="rt" x="232" y="157" font-size="13"><tspan class="mono" font-weight="700">284</tspan> caractères</text>
+          <text class="g" x="232" y="175" font-size="12">la page du mur</text>
+
+          <text x="44" y="242" font-size="13.5">avec fenêtre → contenu</text>
+          <line class="ink" x1="30" y1="252" x2="213" y2="252"/>
+          <path class="solid" d="M221 252 l-9 -4 v8z"/>
+          <text class="g" x="194" y="270" font-size="12" text-anchor="end">laissé passer</text>
+          <line class="ext-d" x1="222" y1="134" x2="222" y2="292"/>
+          <rect class="solid" x="222" y="245" width="108" height="14"/>
+          <line class="ext" x1="330" y1="262" x2="330" y2="292"/>
+          <line class="thin" x1="222" y1="286" x2="330" y2="286"/>
+          <path class="solid" d="M222 286 l7 -3 v6z M330 286 l-7 -3 v6z"/>
+          <text x="276" y="306" font-size="12.5" text-anchor="middle"><tspan class="mono grp" font-weight="700">10 791</tspan> caractères</text>
+          <text class="g" x="10" y="336" font-size="12">Les deux barres sont à la même échelle.</text>
+        </svg>
+        <dl class="cartouche">
+          <div class="title-cell"><dt>Désignation</dt><dd>Le mur anti-robot de Cloudflare</dd></div>
+          <div class="ratio-cell"><dt>Rapport</dt><dd><b>×38</b> = 38 fois plus de contenu lisible</dd></div>
+          <div><dt>Source</dt><dd>README woro</dd></div>
+          <div><dt>Date</dt><dd><time datetime="2026-11-26">2026-11-26</time></dd></div>
+        </dl>
+      </div>
+      <div class="read">
+        <p class="margin-note"><b>Tolérance non publiée</b>Une seule mesure, pas de marge d'erreur connue.</p>
+        <figcaption id="fig2-cap" class="howto"><b>Comment lire :</b> on garde le même navigateur, la même adresse IP et la même page ; on ne change qu'une chose, la fenêtre affichée ou non. <span class="r">Sans fenêtre, ça casse</span> : le contrôle de Cloudflare prend le navigateur pour un robot et ne laisse voir que la page du mur, 284 caractères. Avec la fenêtre, il passe et lit la page entière, 10 791 caractères.</figcaption>
+      </div>
+    </figure>
+    <table class="trace">
+      <caption class="visually-hidden">Protocole de la mesure Turnstile, consigné dans le README de woro ; ce n'est pas la trace d'un run</caption>
+      <thead><tr><th scope="col">#</th><th scope="col">Étape</th><th scope="col" class="v">Résultat</th></tr></thead>
+      <tbody>
+        <tr><td class="i">1</td><td class="step">profil navigateur et IP fixés</td><td class="v ok">identiques</td></tr>
+        <tr class="rupture"><td class="i">2</td><td class="step">sans fenêtre → défi Turnstile</td><td class="v ko">284 car. · MUR</td></tr>
+        <tr><td class="i">3</td><td class="step">fenêtre réelle → même défi</td><td class="v ok"><span class="grp">10 791</span> car. · OK</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="cite" id="citer" aria-labelledby="h-cite">
+    <div class="cite__row"><h2 class="kicker" id="h-cite">Citation</h2><button class="btn btn--ghost" type="button" data-copy="cite-essai" hidden>copier</button></div>
+    <pre id="cite-essai">x-rain, « Le clic coûte 68 000 tokens », 4 déc. 2026, https://h0rowitz.github.io/essai.html, CC BY 4.0.</pre>
+    <ul class="sources">
+      <li>reduck.ai : benchmark LinkedIn, auto-déclaré, consulté le <time datetime="2026-12-04">2026-12-04</time></li>
+      <li>woro, README (dépôt privé, sur demande)<!-- PLACEHOLDER:woro-public --> : mesures Turnstile, profil et IP identiques, <time datetime="2026-11-26">2026-11-26</time></li>
+      <li>étude Visa, <time datetime="2026-11">2026-11</time> : 43 % d'échecs</li>
+      <li><a href="donnees/runs/fatou-2026-11-24/results.jsonl">run fatou</a>, <time datetime="2026-11-24">2026-11-24</time> : 6 passages, résultats bruts en JSONL, marketplace anonymisée</li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Essais">
+    <a href="design-slop.html"><span class="dir">← Précédent</span><span class="t">Votre site ressemble à du Claude</span></a>
+    <span class="off next" aria-disabled="true"><span class="dir">Suivant →</span><span class="t">La zone est card-first · à paraître <time datetime="2027-04">2027-04</time></span></span>
+  </nav>
+
+  <section class="subscribe mt-6" aria-labelledby="h-sub">
+    <h2 class="h3" id="h-sub">Recevoir le prochain run</h2>
+    <p>Le benchmark des quatre assistants d'achat sort en <time datetime="2027-01">janvier 2027</time> et tranche P12. Un courriel par publication.</p>
+    <form action="https://github.com/H0rowitz/H0rowitz.github.io/issues/new" method="get" target="_blank" data-subscribe>
+      <input type="hidden" name="title" value="Abonnement">
+      <div class="field">
+        <label for="email-essai">Adresse électronique</label>
+        <input id="email-essai" name="body" type="email" required autocomplete="email" inputmode="email" placeholder="nom@domaine.fr" aria-describedby="email-essai-hint">
+        <button class="btn" type="submit">S'abonner</button>
+        <p class="hint" id="email-essai-hint">L'abonnement passe par une issue GitHub, ouverte dans un nouvel onglet et publique, adresse comprise ; le courriel arrive quand le desk en aura un.</p>
+        <p class="error" id="email-essai-err">Adresse incomplète : il manque le @ ou le domaine.</p>
+      </div>
+    </form>
+  </section>
+
+  <p class="meta mt-6">Chaque chiffre de cette page sort d'une mesure ou d'une source nommée. Rien n'est simulé. Les runs sont rejouables, les traces conservées.</p>
+
+</article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p>x-rain · desk de mesure de l'économie agentique · contenu CC BY 4.0</p>
+      <p>Publié le <time datetime="2026-12-04">4 déc. 2026</time>.</p>
+    </div>
+    <nav aria-label="Couche machine"><ul class="machine">
+      <li><a href="llms.txt">llms.txt</a></li>
+      <li><a href="donnees/runs/fatou-2026-11-24/results.jsonl">run fatou (JSONL)</a></li>
+      <li><a href="donnees/registre.json">registre.json</a></li>
+    </ul></nav>
+  </div>
+</footer>
+</body>
+</html>

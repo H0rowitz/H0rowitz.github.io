@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Méthode · x-rain</title>
+<meta name="description" content="Comment me contredire, ce que je mesure, ce que je ne mesure pas, et les règles du registre des prédictions.">
+<link rel="canonical" href="https://h0rowitz.github.io/methode.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=B612+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "Méthode",
+  "url": "https://h0rowitz.github.io/methode.html",
+  "inLanguage": "fr",
+  "isPartOf": { "@id": "https://h0rowitz.github.io/#site" },
+  "about": { "@id": "https://h0rowitz.github.io/#desk" },
+  "dateModified": "2026-12-04",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="sigil" viewBox="0 0 16 16" aria-hidden="true"><rect class="r" x="2" y="3" width="12" height="2"/><rect class="r" x="2" y="7" width="12" height="2"/><rect class="r" x="2" y="11" width="5" height="2"/><rect class="x" x="9" y="12" width="5" height="2"/></svg>
+      x-rain
+    </a>
+    <nav class="site-nav" aria-label="Principale">
+      <ul>
+        <li><a href="instruments.html">Instruments</a></li>
+        <li><a href="ecrits.html">Écrits</a></li>
+        <li><a href="predictions.html">Prédictions</a></li>
+        <li><a href="methode.html" aria-current="page">Méthode</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Fond noir" title="Fond noir / fond clair" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1.75" y="1.75" width="14.5" height="14.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="1.75" y="1.75" width="7.25" height="14.5" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <header class="page-head">
+    <p class="kicker">Méthode · version du <time datetime="2026-12-04">4 déc. 2026</time></p>
+    <h1 class="title visually-hidden">Méthode</h1>
+  </header>
+
+  <section class="contradict" id="contredire" aria-labelledby="h-contra">
+    <p class="kicker"><b>Avant tout le reste</b></p>
+    <h2 class="title" id="h-contra">Comment me contredire</h2>
+    <p class="contradict__lead">Tout est daté, donc tout est attaquable. Trois voies, chacune publiée à côté de ce qu'elle réfute, jamais en note de bas de page.</p>
+    <ol>
+      <li>
+        <h3>Un re-run public</h3>
+        <p>Rejouez un run avec le même protocole. Si le résultat diffère, le vôtre est publié à côté du mien, avec le diff.</p>
+        <a href="instruments.html#woro">woro : run publié, dépôt sur demande</a>
+      </li>
+      <li>
+        <h3>Une prédiction ratée</h3>
+        <p>Chaque prédiction porte la condition qui la tue. À l'échéance, elle est scorée en public, ratées comprises. Aucune échéance ne bouge.</p>
+        <a href="predictions.html">Le registre</a>
+      </li>
+      <li>
+        <h3>Une source primaire contraire</h3>
+        <p>Un document qui contredit un chiffre cité ici. La correction est datée sous forme d'errata ; l'original reste lisible.</p>
+        <a href="https://github.com/H0rowitz/H0rowitz.github.io/issues/new?title=Contradiction&amp;body=Ce%20que%20je%20contredis%20%3A%20">Ouvrir une contradiction<span class="visually-hidden"> (issue GitHub)</span></a>
+      </li>
+    </ol>
+  </section>
+
+  <section class="block" aria-labelledby="h-measure">
+    <h2 class="rail" id="h-measure"><b>01</b>Ce que je mesure</h2>
+    <dl class="rules">
+      <div>
+        <dt>La règle des deux générations</dt>
+        <dd>Tout score est une moyenne sur au moins 2 runs, avec l'intervalle. Un run unique est un tirage au sort : <b>0,73 point sur 6</b> d'écart moyen mesuré entre deux générations du même essai. Source : protocole du banc d'essais, round 3 du <time datetime="2026-12-03">3 déc. 2026</time>, fichier <code>out3/noise_generation.csv</code>.</dd>
+      </div>
+      <div>
+        <dt>Le refus est un résultat</dt>
+        <dd>Un accès bloqué, un agent indisponible, un site muré : mesuré et publié comme finding, jamais comme trou dans les données.</dd>
+      </div>
+      <div>
+        <dt>Un script par site</dt>
+        <dd>La flotte rejoue le même chemin à chaque édition, pour que le diff mesure le site et pas l'humeur de l'agent. Raisonnement complet dans <a href="essai.html">Le clic coûte 68 000 tokens</a>.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="block" aria-labelledby="h-not">
+    <h2 class="rail" id="h-not"><b>02</b>Ce que je ne mesure pas</h2>
+    <dl class="rules">
+      <div>
+        <dt>Hors périmètre</dt>
+        <dd>Applications natives. Biais d'horaire. Les coulisses des jardins murés comme Amazon : mesurées de l'extérieur seulement, et dit comme tel.</dd>
+      </div>
+      <div>
+        <dt>Limites volontaires</dt>
+        <dd>Parcours publics uniquement. <b>Jamais de compte créé, jamais d'achat réel, jamais de donnée personnelle.</b> Les parcours s'arrêtent avant le paiement.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="block" id="reproductibilite" aria-labelledby="h-repro">
+    <h2 class="rail" id="h-repro"><b>03</b>Reproductibilité</h2>
+    <dl class="rules">
+      <div>
+        <dt>Runs</dt>
+        <dd>Run hashé et publié (results.jsonl), traces conservées ; seeds et scripts dans le dépôt à ouvrir.<!-- PLACEHOLDER:woro-public --> Rien n'est signé aujourd'hui.</dd>
+      </div>
+      <div>
+        <dt>Éditions du baromètre</dt>
+        <dd>Une édition est un objet JSON immuable, scellé par son hash sha256 et chaîné à l'édition précédente. Une correction ne modifie pas une édition : elle produit une errata datée.</dd>
+      </div>
+      <div>
+        <dt>Dates</dt>
+        <dd>En prose : <time datetime="2026-12-04">4 déc. 2026</time>. Dans les tables et les données : <time datetime="2026-12-04">2026-12-04</time>, ISO 8601. Un seul système par contexte, jamais mélangés.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="block" id="registre" aria-labelledby="h-reg">
+    <h2 class="rail" id="h-reg"><b>04</b>Règles du registre</h2>
+    <dl class="rules">
+      <div><dt>1 · Falsifiable</dt><dd>Pas de prédiction sans condition qui puisse la tuer. Une prédiction inviolable est une opinion, et une opinion n'a pas de ligne ici.</dd></div>
+      <div><dt>2 · EARLY = demi-miss</dt><dd>La direction sans le timing n'est pas un track record.</dd></div>
+      <div><dt>3 · Échéances fixes</dt><dd>Les échéances ne bougent jamais après enregistrement.</dd></div>
+      <div><dt>4 · Public</dt><dd>Le registre est public dès la première vague publiée.</dd></div>
+      <div><dt>5 · Set scellé</dt><dd>Environ 30 % des prédictions sont écrites, hashées, et révélées à l'échéance seulement. Le score public se mesure aussi sur ce que personne n'a vu : c'est la défense contre l'optimisation contre soi-même. Ce qui est haché et comment le vérifier : <a href="predictions.html#hash">spec du hash</a>.</dd></div>
+      <div><dt>6 · Réflexivité</dt><dd>Chaque entrée porte un flag <code>none</code>, <code>weak</code> ou <code>strong</code>. Les <code>strong</code> sont scorées deux fois, brute et ajustée. Une prédiction qui déplace le monde mesure l'influence, pas la prescience : c'est un résultat, pas un contaminant.</dd></div>
+    </dl>
+  </section>
+
+  <section class="block" id="citer" aria-labelledby="h-cite">
+    <h2 class="rail" id="h-cite"><b>05</b>Citer</h2>
+    <div class="stack">
+      <p class="prose">Tout le contenu est sous licence CC BY 4.0. Citez avec le lien de la page et sa date. Les agents peuvent partir de <a href="llms.txt">llms.txt</a> ; chaque page porte ses métadonnées en JSON-LD.</p>
+      <div class="cite">
+        <div class="cite__row"><b>Modèle de citation</b><button class="btn btn--ghost" type="button" data-copy="cite-model" hidden>copier</button></div>
+        <pre id="cite-model">x-rain, « Titre de la page », date de publication, URL, CC BY 4.0.</pre>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p>x-rain · desk de mesure de l'économie agentique · contenu CC BY 4.0</p>
+      <p>Mis à jour le <time datetime="2026-12-04">4 déc. 2026</time>.</p>
+    </div>
+    <nav aria-label="Couche machine"><ul class="machine">
+      <li><a href="llms.txt">llms.txt</a></li>
+      <li><a href="donnees/registre.json">registre.json</a></li>
+      <li><a href="methode.html#citer">citer</a></li>
+    </ul></nav>
+  </div>
+</footer>
+</body>
+</html>
