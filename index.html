@@ -1,21 +1,21 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>x-rain, analyste indépendant</title>
-<meta name="description" content="Je mesure l'économie agentique : qui laisse passer les agents, où ça casse, à quelle vitesse ça change. Méthode publiée, prédictions scorées en public.">
+<title>x-rain, independent analyst</title>
+<meta name="description" content="I measure the agentic economy: who lets agents through, where it breaks, how fast it changes. Published method, predictions scored in public.">
 <link rel="canonical" href="https://h0rowitz.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
-<link rel="alternate" type="application/json" href="donnees/registre.json" title="Registre des prédictions (JSON)">
+<link rel="alternate" type="application/json" href="donnees/registre.json" title="Prediction register (JSON)">
 <meta name="color-scheme" content="light dark">
 <script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=B612+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
-<link rel="stylesheet" href="styles.css?v=74d8b688">
-<script src="site.js?v=80108bcf" defer></script>
+<link rel="stylesheet" href="styles.css?v=c88e68eb">
+<script src="site.js?v=25654822" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -25,8 +25,8 @@
       "@id": "https://h0rowitz.github.io/#site",
       "name": "x-rain",
       "url": "https://h0rowitz.github.io/",
-      "inLanguage": "fr",
-      "description": "Analyste indépendant. Je mesure l'économie agentique.",
+      "inLanguage": "en",
+      "description": "Independent analyst. I measure the agentic economy.",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "publisher": { "@id": "https://h0rowitz.github.io/#desk" }
     },
@@ -34,7 +34,7 @@
       "@type": "Person",
       "@id": "https://h0rowitz.github.io/#desk",
       "name": "x-rain",
-      "description": "Analyste. Mesure l'économie agentique ; track record public dans le registre des prédictions.",
+      "description": "Analyst. Measures the agentic economy; public track record in the prediction register.",
       "url": "https://h0rowitz.github.io/"
     }
   ]
@@ -42,7 +42,7 @@
 </script>
 </head>
 <body>
-<a class="skip" href="#main">Aller au contenu</a>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="site-head">
   <div class="wrap">
@@ -50,15 +50,15 @@
       <svg class="sigil" viewBox="0 0 16 16" aria-hidden="true"><rect class="r" x="2" y="3" width="12" height="2"/><rect class="r" x="2" y="7" width="12" height="2"/><rect class="r" x="2" y="11" width="5" height="2"/><rect class="x" x="9" y="12" width="5" height="2"/></svg>
       x-rain
     </a>
-    <nav class="site-nav" aria-label="Principale">
+    <nav class="site-nav" aria-label="Main">
       <ul>
         <li><a href="instruments.html">Instruments</a></li>
-        <li><a href="ecrits.html">Écrits</a></li>
-        <li><a href="predictions.html">Prédictions</a></li>
-        <li><a href="methode.html">Méthode</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        <li><a href="predictions.html">Predictions</a></li>
+        <li><a href="method.html">Method</a></li>
       </ul>
     </nav>
-    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Fond noir" title="Fond noir / fond clair" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1.75" y="1.75" width="14.5" height="14.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="1.75" y="1.75" width="7.25" height="14.5" fill="currentColor"/></svg></button>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Black sheet" title="Black sheet / paper" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1.75" y="1.75" width="14.5" height="14.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="1.75" y="1.75" width="7.25" height="14.5" fill="currentColor"/></svg></button>
   </div>
 </header>
 
@@ -66,13 +66,13 @@
 
   <section class="planche" aria-labelledby="h-hero">
     <div class="planche__titre">
-      <h1 id="h-hero">Je mesure l'économie agentique.</h1>
-      <p class="lead">Qui laisse passer les agents, où ça casse, à quelle vitesse ça change. <b>Pas de portrait : le registre tient lieu de bio.</b></p>
-      <p class="planche__liens"><a href="#h-finding">La dernière mesure</a><a href="predictions.html">Le registre</a></p>
+      <h1 id="h-hero">I measure the agentic economy.</h1>
+      <p class="lead">Who lets agents through, where it breaks, how fast it changes. <b>No portrait: the register stands in for a bio.</b></p>
+      <p class="planche__liens"><a href="#h-finding">The latest measurement</a><a href="predictions.html">The register</a></p>
     </div>
-    <figure class="planche__champ" aria-label="Figure 0 : la marque x-rain, cotée">
-      <p class="fig-k" aria-hidden="true"><span>Fig. 0</span><span>cotée</span></p>
-      <svg class="dw" viewBox="0 14 240 287" role="img" aria-label="La marque x-rain dessinée et cotée en unités d'une grille de 16. Deux lignes pleines de 12, au pas de 4. La troisième casse : 5, un vide de 2, puis un talon de 5 tombé d'une unité. Ce décalage est la rupture.">
+    <figure class="planche__champ" aria-label="Figure 0: the x-rain mark, dimensioned">
+      <p class="fig-k" aria-hidden="true"><span>Fig. 0</span><span>dimensioned</span></p>
+      <svg class="dw" viewBox="0 14 240 287" role="img" aria-label="The x-rain mark drawn and dimensioned in units of a 16 grid. Two solid rows of 12, at a pitch of 4. The third breaks: 5, a gap of 2, then a heel of 5 dropped by one unit. That offset is the break.">
             <!-- 1 unit = 12 px; x = 12u, y = 22 + 12u. -->
             <rect class="solid" x="24" y="58" width="144" height="24"/>
             <rect class="solid" x="24" y="106" width="144" height="24"/>
@@ -110,54 +110,54 @@
             <text class="mono" x="54" y="207" font-size="13" text-anchor="middle">5</text>
             <text class="mono rt" x="96" y="207" font-size="13" font-weight="700" text-anchor="middle">2</text>
             <text class="mono" x="138" y="207" font-size="13" text-anchor="middle">5</text>
-            <text class="rt" x="24" y="244" font-size="13">La troisième ligne casse : son</text>
-            <text class="rt" x="24" y="261" font-size="13">talon (le petit segment) tombe</text>
-            <text class="rt" x="24" y="278" font-size="13">d'une unité. C'est la rupture.</text>
-            <text class="g" x="24" y="297" font-size="12">cotes en unités, grille de 16</text>
+            <text class="rt" x="24" y="244" font-size="13">The third row breaks: its</text>
+            <text class="rt" x="24" y="261" font-size="13">heel (the short segment) drops</text>
+            <text class="rt" x="24" y="278" font-size="13">by one unit. That is the break.</text>
+            <text class="g" x="24" y="297" font-size="12">dimensions in units, grid of 16</text>
           </svg>
     </figure>
-    <dl class="cartouche-titre" aria-label="Cartouche de la planche">
-      <div class="dessin"><dt class="visually-hidden">Dessin</dt><dd>La marque</dd></div>
-      <div class="auteur"><dt class="visually-hidden">Auteur</dt><dd>x-rain</dd></div>
-      <div><dt>Date</dt><dd><time datetime="2026-12-04">4 déc. 2026</time></dd></div>
-      <div><dt>Unité</dt><dd>1 case = 1/16</dd></div>
+    <dl class="cartouche-titre" aria-label="Title block of the sheet">
+      <div class="dessin"><dt class="visually-hidden">Drawing</dt><dd>The mark</dd></div>
+      <div class="auteur"><dt class="visually-hidden">Author</dt><dd>x-rain</dd></div>
+      <div><dt>Date</dt><dd><time datetime="2026-12-04">4 Dec 2026</time></dd></div>
+      <div><dt>Unit</dt><dd>1 square = 1/16</dd></div>
     </dl>
   </section>
 
   <section class="block" aria-labelledby="h-band">
-    <h2 class="rail" id="h-band"><b>01</b>Registre</h2>
+    <h2 class="rail" id="h-band"><b>01</b>Register</h2>
     <div>
       <table class="carac">
-        <caption class="visually-hidden">État du registre des prédictions : prochaine échéance, dernier verdict, comptes</caption>
-        <thead><tr><th scope="col">Caractéristique</th><th scope="col">État</th><th scope="col" class="v">Valeur</th></tr></thead>
+        <caption class="visually-hidden">State of the prediction register: next deadline, latest verdict, counts</caption>
+        <thead><tr><th scope="col">Characteristic</th><th scope="col">State</th><th scope="col" class="v">Value</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><a class="ref" href="predictions.html#P12">P12</a>, prochaine échéance<small>Le « 20 % moins cher » de ShopDuck tient-il à la mesure indépendante ?</small></th><td class="ev"><span class="tampon tampon--attente tampon--sm">En attente</span></td><td class="v"><time datetime="2027-01-31">2027-01-31</time><small data-deadline="2027-01-31">échéance</small></td></tr>
-          <tr><th scope="row">Dernier résultat scoré<small>Le premier verdict tombe avec P12. Les ratées seront publiées comme les tenues.</small></th><td class="ev"><span class="src-tag">aucun</span></td><td class="v" aria-label="aucun verdict">—</td></tr>
-          <tr><th scope="row">Prédictions enregistrées</th><td class="ev"><span class="src-tag">compté</span></td><td class="v">12</td></tr>
-          <tr><th scope="row">Scorées</th><td class="ev"><span class="src-tag">compté</span></td><td class="v">0</td></tr>
-          <tr><th scope="row">Scellées</th><td class="ev"><span class="tampon tampon--scellee tampon--sm">Scellée</span></td><td class="v">3</td></tr>
+          <tr><th scope="row"><a class="ref" href="predictions.html#P12">P12</a>, next deadline<small>Does ShopDuck’s “20% cheaper” hold under independent measurement?</small></th><td class="ev"><span class="tampon tampon--attente tampon--sm">Pending</span></td><td class="v"><time datetime="2027-01-31">2027-01-31</time><small data-deadline="2027-01-31">deadline</small></td></tr>
+          <tr><th scope="row">Latest scored result<small>The first verdict lands with P12. Misses will be published like hits.</small></th><td class="ev"><span class="src-tag">none</span></td><td class="v" aria-label="no verdict">—</td></tr>
+          <tr><th scope="row">Predictions registered</th><td class="ev"><span class="src-tag">counted</span></td><td class="v">12</td></tr>
+          <tr><th scope="row">Scored</th><td class="ev"><span class="src-tag">counted</span></td><td class="v">0</td></tr>
+          <tr><th scope="row">Sealed</th><td class="ev"><span class="tampon tampon--scellee tampon--sm">Sealed</span></td><td class="v">3</td></tr>
         </tbody>
       </table>
-      <p class="after"><a href="predictions.html">Le registre</a><a href="donnees/registre.json">JSON</a></p>
+      <p class="after"><a href="predictions.html">The register</a><a href="donnees/registre.json">JSON</a></p>
     </div>
   </section>
 
   <section class="block" aria-labelledby="h-finding">
-    <h2 class="rail" id="h-finding"><b>02</b>Dernière mesure</h2>
+    <h2 class="rail" id="h-finding"><b>02</b>Latest measurement</h2>
     <article aria-labelledby="h-finding-claim">
-      <p class="kicker"><b>woro</b>, mon outil de mesure, README du <time datetime="2026-11-26">26 nov. 2026</time>, mur Turnstile de Cloudflare</p>
+      <p class="kicker"><b>woro</b>, my measuring tool, README of <time datetime="2026-11-26">26 Nov 2026</time>, Cloudflare Turnstile wall</p>
       <div class="measure-top mt-3">
         <div class="ratio-block">
-          <p class="tampon tampon--mesure">Mesuré<small>woro, 2026-11-26</small></p>
+          <p class="tampon tampon--mesure">Measured<small>woro, 2026-11-26</small></p>
           <p class="ratio" aria-hidden="true">×38</p>
-          <span class="ratio-u" aria-hidden="true">fois plus de texte lisible</span>
+          <span class="ratio-u" aria-hidden="true">times more readable text</span>
         </div>
         <div>
-          <p class="claim-big" id="h-finding-claim"><span class="visually-hidden">Mesuré. Trente-huit fois plus de contenu. </span>Même profil de navigateur, même IP, même page : sans fenêtre, le défi rend <span class="num">284</span> caractères. Avec une vraie fenêtre, <span class="num">10 791</span>.</p>
-          <p class="claim-src">Le mur ne s'ouvre qu'à un navigateur qui ressemble à un navigateur. Mesure propre, consignée dans le README de woro le <time datetime="2026-11-26">26 nov. 2026</time> ; aucun fichier de run n'est publié pour ce chiffre.</p>
+          <p class="claim-big" id="h-finding-claim"><span class="visually-hidden">Measured. Thirty-eight times more content. </span>Same browser profile, same IP, same page: with no window, the challenge returns <span class="num">284</span> characters. With a real window, <span class="num">10,791</span>.</p>
+          <p class="claim-src">The wall only opens for a browser that looks like a browser. The desk’s own measurement, logged in the woro README on <time datetime="2026-11-26">26 Nov 2026</time>; no run file is published for this figure.</p>
           <p class="links">
-            <a href="essai.html">Lire l'essai</a>
-            <a href="essai.html#protocole">Le protocole</a><!-- PLACEHOLDER:woro-public -->
+            <a href="essay.html">Read the essay</a>
+            <a href="essay.html#protocol">The protocol</a><!-- PLACEHOLDER:woro-public -->
           </p>
         </div>
       </div>
@@ -167,91 +167,91 @@
                one thing that changes (the window), the control, what got
                through. Both bars share one origin and one scale. -->
           <svg class="dw wide" viewBox="0 0 760 304" aria-hidden="true">
-            <text class="head" x="20" y="26" font-size="15">ce qui ne change pas</text>
-            <text class="head" x="740" y="26" font-size="15" text-anchor="end">ce que le navigateur arrive à lire</text>
+            <text class="head" x="20" y="26" font-size="15">what stays the same</text>
+            <text class="head" x="740" y="26" font-size="15" text-anchor="end">what the browser gets to read</text>
 
             <rect class="box" x="20" y="88" width="150" height="164"/>
-            <text x="95" y="132" font-size="17" font-weight="600" text-anchor="middle">navigateur</text>
-            <text x="95" y="153" font-size="17" font-weight="600" text-anchor="middle">identique</text>
-            <text x="95" y="186" font-size="14" text-anchor="middle">même profil</text>
-            <text x="95" y="204" font-size="14" text-anchor="middle">même adresse IP</text>
-            <text x="95" y="222" font-size="14" text-anchor="middle">même page</text>
+            <text x="95" y="132" font-size="17" font-weight="600" text-anchor="middle">same</text>
+            <text x="95" y="153" font-size="17" font-weight="600" text-anchor="middle">browser</text>
+            <text x="95" y="186" font-size="14" text-anchor="middle">same profile</text>
+            <text x="95" y="204" font-size="14" text-anchor="middle">same IP address</text>
+            <text x="95" y="222" font-size="14" text-anchor="middle">same page</text>
 
             <!-- the control: stops above the second path, which goes through -->
-            <text x="380" y="58" font-size="15" text-anchor="middle">contrôle anti-robot</text>
-            <text x="380" y="75" font-size="14" text-anchor="middle">de Cloudflare</text>
+            <text x="380" y="58" font-size="15" text-anchor="middle">bot check</text>
+            <text x="380" y="75" font-size="14" text-anchor="middle">by Cloudflare</text>
             <line class="wall" x1="380" y1="86" x2="380" y2="204"/>
 
             <!-- path 1: no window, stopped -->
-            <text x="182" y="114" font-size="16">sans fenêtre → mur</text>
+            <text x="182" y="114" font-size="16">no window → wall</text>
             <line class="ink" x1="170" y1="124" x2="364" y2="124"/>
             <line class="rwall" x1="380" y1="106" x2="380" y2="142"/>
             <path class="rs" d="M368 110 L374 117 L362 124 L374 131 L368 138"/>
-            <text class="rt" x="366" y="154" font-size="16" font-weight="700" letter-spacing="1.5" text-anchor="end">RUPTURE</text>
-            <text class="rt" x="366" y="172" font-size="15" text-anchor="end">pris pour un robot</text>
+            <text class="rt" x="366" y="154" font-size="16" font-weight="700" letter-spacing="1.5" text-anchor="end">BREAK</text>
+            <text class="rt" x="366" y="172" font-size="15" text-anchor="end">taken for a bot</text>
 
             <!-- path 2: real window, through -->
-            <text x="182" y="222" font-size="16">avec fenêtre → contenu</text>
+            <text x="182" y="222" font-size="16">with window → content</text>
             <line class="ink" x1="170" y1="232" x2="410" y2="232"/>
             <path class="solid" d="M419 232 l-10 -4.5 v9z"/>
-            <text x="366" y="252" font-size="14" text-anchor="end">laissé passer</text>
+            <text x="366" y="252" font-size="14" text-anchor="end">let through</text>
 
-            <!-- what was read: same origin, same scale (320 units = 10 791 car.) -->
+            <!-- what was read: same origin, same scale (320 units = 10,791 chars) -->
             <line class="ext-d" x1="420" y1="100" x2="420" y2="272"/>
             <rect class="rf" x="420" y="117" width="8" height="14"/>
-            <text class="rt" x="440" y="129" font-size="16"><tspan class="mono" font-weight="700">284</tspan> caractères : la page du mur</text>
-            <text class="g" x="440" y="148" font-size="14">rien d'autre à lire</text>
-            <text x="420" y="216" font-size="14">la page entière</text>
+            <text class="rt" x="440" y="129" font-size="16"><tspan class="mono" font-weight="700">284</tspan> characters: the wall page</text>
+            <text class="g" x="440" y="148" font-size="14">nothing else to read</text>
+            <text x="420" y="216" font-size="14">the whole page</text>
             <rect class="solid" x="420" y="225" width="320" height="14"/>
             <line class="ext" x1="740" y1="244" x2="740" y2="272"/>
             <line class="thin" x1="420" y1="262" x2="740" y2="262"/>
             <path class="solid" d="M420 262 l8 -3.5 v7z M740 262 l-8 -3.5 v7z"/>
             <rect class="ko" x="502" y="251" width="156" height="22"/>
-            <text x="580" y="267" font-size="16" text-anchor="middle"><tspan class="mono grp" font-weight="700">10 791</tspan> caractères</text>
-            <text class="g" x="740" y="294" font-size="14" text-anchor="end">Les deux barres partent du même trait et sont à la même échelle.</text>
+            <text x="580" y="267" font-size="16" text-anchor="middle"><tspan class="mono grp" font-weight="700">10<tspan class="sep">,</tspan>791</tspan> characters</text>
+            <text class="g" x="740" y="294" font-size="14" text-anchor="end">Both bars start from the same line, on the same scale.</text>
           </svg>
           <svg class="dw narrow" viewBox="0 0 340 344" aria-hidden="true">
-            <text class="head" x="10" y="16" font-size="14">ce qui ne change pas</text>
+            <text class="head" x="10" y="16" font-size="14">what stays the same</text>
             <rect class="box" x="10" y="24" width="320" height="60"/>
-            <text x="170" y="50" font-size="17" font-weight="600" text-anchor="middle">navigateur identique</text>
-            <text x="170" y="72" font-size="13.5" text-anchor="middle">même profil, même adresse IP, même page</text>
+            <text x="170" y="50" font-size="17" font-weight="600" text-anchor="middle">same browser</text>
+            <text x="170" y="72" font-size="13.5" text-anchor="middle">same profile, same IP address, same page</text>
 
-            <text x="206" y="112" font-size="14" text-anchor="middle">contrôle anti-robot (Cloudflare)</text>
+            <text x="206" y="112" font-size="14" text-anchor="middle">Cloudflare bot check</text>
             <line class="wall" x1="206" y1="120" x2="206" y2="226"/>
 
             <line class="ink" x1="30" y1="84" x2="30" y2="252"/>
-            <text x="44" y="142" font-size="14.5">sans fenêtre → mur</text>
+            <text x="44" y="142" font-size="14.5">no window → wall</text>
             <line class="ink" x1="30" y1="152" x2="193" y2="152"/>
             <line class="rwall" x1="206" y1="136" x2="206" y2="168"/>
             <path class="rs" d="M197 140 L202 146 L192 152 L202 158 L197 164"/>
-            <text class="rt" x="194" y="182" font-size="15" font-weight="700" letter-spacing="1.2" text-anchor="end">RUPTURE</text>
-            <text class="rt" x="194" y="199" font-size="14" text-anchor="end">pris pour un robot</text>
+            <text class="rt" x="194" y="182" font-size="15" font-weight="700" letter-spacing="1.2" text-anchor="end">BREAK</text>
+            <text class="rt" x="194" y="199" font-size="14" text-anchor="end">taken for a bot</text>
             <rect class="rf" x="222" y="145" width="3" height="14"/>
-            <text class="rt" x="232" y="157" font-size="14"><tspan class="mono" font-weight="700">284</tspan> caractères</text>
-            <text x="232" y="175" font-size="13">la page du mur</text>
+            <text class="rt" x="232" y="157" font-size="14"><tspan class="mono" font-weight="700">284</tspan> characters</text>
+            <text x="232" y="175" font-size="13">the wall page</text>
 
-            <text x="44" y="242" font-size="14.5">avec fenêtre → contenu</text>
+            <text x="44" y="242" font-size="14.5">with window → content</text>
             <line class="ink" x1="30" y1="252" x2="213" y2="252"/>
             <path class="solid" d="M221 252 l-9 -4 v8z"/>
-            <text x="194" y="270" font-size="13" text-anchor="end">laissé passer</text>
+            <text x="194" y="270" font-size="13" text-anchor="end">let through</text>
             <line class="ext-d" x1="222" y1="134" x2="222" y2="292"/>
             <rect class="solid" x="222" y="245" width="108" height="14"/>
             <line class="ext" x1="330" y1="262" x2="330" y2="292"/>
             <line class="thin" x1="222" y1="286" x2="330" y2="286"/>
             <path class="solid" d="M222 286 l7 -3 v6z M330 286 l-7 -3 v6z"/>
-            <text x="271" y="306" font-size="13.5" text-anchor="middle"><tspan class="mono grp" font-weight="700">10 791</tspan> caractères</text>
-            <text class="g" x="10" y="336" font-size="13">Les deux barres sont à la même échelle.</text>
+            <text x="271" y="306" font-size="13.5" text-anchor="middle"><tspan class="mono grp" font-weight="700">10<tspan class="sep">,</tspan>791</tspan> characters</text>
+            <text class="g" x="10" y="336" font-size="13">Both bars are on the same scale.</text>
           </svg>
           <dl class="cartouche">
-            <div class="title-cell"><dt>Désignation</dt><dd>Le mur anti-robot de Cloudflare</dd></div>
-            <div class="ratio-cell"><dt>Rapport</dt><dd><b>×38</b> = 38 fois plus de contenu lisible</dd></div>
+            <div class="title-cell"><dt>Designation</dt><dd>Cloudflare’s bot wall</dd></div>
+            <div class="ratio-cell"><dt>Ratio</dt><dd><b>×38</b> = 38 times more readable content</dd></div>
             <div><dt>Source</dt><dd>README woro</dd></div>
             <div><dt>Date</dt><dd><time datetime="2026-11-26">2026-11-26</time></dd></div>
           </dl>
         </div>
         <div class="read">
-          <p class="margin-note"><b>Tolérance non publiée</b>Une seule mesure, pas de marge d'erreur connue.</p>
-          <figcaption id="dw-cap" class="howto"><b>Comment lire :</b> on garde le même navigateur, la même adresse IP et la même page ; on ne change qu'une chose, la fenêtre affichée ou non. <span class="r">Sans fenêtre, ça casse</span> : le contrôle de Cloudflare prend le navigateur pour un robot et ne laisse voir que la page du mur, 284 caractères. Avec la fenêtre, il passe et lit la page entière, 10 791 caractères.</figcaption>
+          <p class="margin-note"><b>Tolerance not published</b>A single measurement, no known margin of error.</p>
+          <figcaption id="dw-cap" class="howto"><b>How to read:</b> the browser, the IP address and the page stay the same; only one thing changes, whether a window is shown. <span class="r">Without a window, it breaks</span>: Cloudflare’s check takes the browser for a bot and shows only the wall page, 284 characters. With a window, the browser gets through and reads the whole page, 10,791 characters.</figcaption>
         </div>
       </figure>
     </article>
@@ -263,36 +263,36 @@
       <div>
         <div class="section-head">
           <h3 class="h3">Instruments</h3>
-          <a href="instruments.html">Tous les instruments</a>
+          <a href="instruments.html">All instruments</a>
         </div>
         <ul class="ilist" role="list">
-          <li><span class="n"><a href="instruments.html#woro">woro</a></span><span class="d">Teste les parcours d'achat avec des agents.</span><span class="status status--live"><span>privé (ouverture prévue), run <time datetime="2026-11-24">2026-11-24</time></span></span><!-- PLACEHOLDER:woro-public --></li>
-          <li><span class="n"><a href="instruments.html#barometre">baromètre</a></span><span class="d">L'index mensuel : quels sites laissent passer les agents.</span><span class="status status--wip"><span>éd. #0, <time datetime="2027-01">2027-01</time></span></span></li>
-          <li><span class="n"><a href="instruments.html#mnema">mnema</a></span><span class="d">La mémoire qui garde la provenance de chaque fait.</span><span class="status status--live"><span>en prod, <span class="grp">4 934</span> nœuds</span></span></li>
-          <li><span class="n"><a href="instruments.html#skillproof">skillproof</a></span><span class="d">Les skills testés à la main.</span><span class="status status--held">en pause</span></li>
+          <li><span class="n"><a href="instruments.html#woro">woro</a></span><span class="d">Tests checkout journeys with agents.</span><span class="status status--live"><span>private (opening planned), run <time datetime="2026-11-24">2026-11-24</time></span></span><!-- PLACEHOLDER:woro-public --></li>
+          <li><span class="n"><a href="instruments.html#barometer">barometer</a></span><span class="d">The monthly index: which sites let agents through.</span><span class="status status--wip"><span>ed. #0, <time datetime="2027-01">2027-01</time></span></span></li>
+          <li><span class="n"><a href="instruments.html#mnema">mnema</a></span><span class="d">The memory that keeps the provenance of every fact.</span><span class="status status--live"><span>in production, <span class="grp">4<span class="sep">,</span>934</span> nodes</span></span></li>
+          <li><span class="n"><a href="instruments.html#skillproof">skillproof</a></span><span class="d">Skills tested by hand.</span><span class="status status--held">paused</span></li>
         </ul>
       </div>
       <div>
         <div class="section-head">
-          <h3 class="h3">Écrits</h3>
-          <a href="ecrits.html">Tous les écrits</a>
+          <h3 class="h3">Writing</h3>
+          <a href="writing.html">All writing</a>
         </div>
         <ol class="entries" role="list">
           <li class="entry" data-type="essai" data-state="published">
             <time datetime="2026-12-04">2026-12-04</time>
-            <span class="chip chip--essai">essai</span>
+            <span class="chip chip--essai">essay</span>
             <div class="entry__body">
-              <p class="entry__title"><a href="design-slop.html">Votre site ressemble à du Claude</a></p>
-              <p class="entry__hook">Un site généré est l'échantillon le plus probable d'une distribution.</p>
+              <p class="entry__title"><a href="design-slop.html">Your site looks like Claude</a></p>
+              <p class="entry__hook">A generated site is the most probable sample of a distribution.</p>
             </div>
             <span class="entry__time">4 min</span>
           </li>
           <li class="entry" data-type="essai" data-state="published">
             <time datetime="2026-12-04">2026-12-04</time>
-            <span class="chip chip--essai">essai</span>
+            <span class="chip chip--essai">essay</span>
             <div class="entry__body">
-              <p class="entry__title"><a href="essai.html">Le clic coûte 68 000 tokens</a></p>
-              <p class="entry__hook">Un agent qui clique repaie à chaque visite ce qu'un script paie une fois.</p>
+              <p class="entry__title"><a href="essay.html">A click costs 68,000 tokens</a></p>
+              <p class="entry__hook">An agent that clicks pays again on every visit what a script pays once.</p>
             </div>
             <span class="entry__time">5 min</span>
           </li>
@@ -300,10 +300,10 @@
             <time class="date" datetime="2027-01">2027-01</time>
             <span class="chip chip--run">run</span>
             <div class="entry__body">
-              <p class="entry__title">Le benchmark des quatre assistants d'achat</p>
-              <p class="entry__hook">Le « 20 % moins cher » de ShopDuck, vérifié sur 20 produits identiques. Tranche P12.</p>
+              <p class="entry__title">The benchmark of four shopping assistants</p>
+              <p class="entry__hook">ShopDuck’s “20% cheaper”, checked on 20 identical products. Settles P12.</p>
             </div>
-            <span class="entry__time">à paraître</span>
+            <span class="entry__time">forthcoming</span>
           </li>
         </ol>
       </div>
@@ -311,18 +311,18 @@
   </section>
 
   <section class="block" aria-labelledby="h-sub">
-    <h2 class="rail" id="h-sub"><b>04</b>Abonnement</h2>
+    <h2 class="rail" id="h-sub"><b>04</b>Subscribe</h2>
     <div class="subscribe">
-      <h3 class="h3">Recevoir chaque mesure et chaque verdict</h3>
-      <p>Un courriel par publication, rien d'autre. Le verdict de P12 part le jour de l'échéance, tenu ou raté.</p>
+      <h3 class="h3">Get every measurement and every verdict</h3>
+      <p>One email per publication, nothing else. The P12 verdict goes out on its deadline, hit or miss.</p>
       <form action="https://github.com/H0rowitz/H0rowitz.github.io/issues/new" method="get" target="_blank" data-subscribe>
-        <input type="hidden" name="title" value="Abonnement">
+        <input type="hidden" name="title" value="Subscription">
         <div class="field">
-          <label for="email-home">Adresse électronique</label>
-          <input id="email-home" name="body" type="email" required autocomplete="email" inputmode="email" placeholder="nom@domaine.fr" aria-describedby="email-home-hint">
-          <button class="btn" type="submit">S'abonner</button>
-          <p class="hint" id="email-home-hint">L'abonnement passe par une issue GitHub, ouverte dans un nouvel onglet et publique, adresse comprise ; le courriel arrive quand j'en aurai un.</p>
-          <p class="error" id="email-home-err">Adresse incomplète : il manque le @ ou le domaine.</p>
+          <label for="email-home">Email address</label>
+          <input id="email-home" name="body" type="email" required autocomplete="email" inputmode="email" placeholder="name@domain.com" aria-describedby="email-home-hint">
+          <button class="btn" type="submit">Subscribe</button>
+          <p class="hint" id="email-home-hint">Subscribing opens a GitHub issue in a new tab, public, address included; emails start once I have an email setup.</p>
+          <p class="error" id="email-home-err">Incomplete address: the @ or the domain is missing.</p>
         </div>
       </form>
     </div>
@@ -332,8 +332,8 @@
 
 <footer class="site-foot">
   <div class="wrap">
-    <p>x-rain, analyste indépendant. Contenu CC BY 4.0. Mis à jour le <time datetime="2026-12-04">4 déc. 2026</time>. <a href="methode.html#citer">Citer cette page</a>.</p>
-    <nav aria-label="Données"><p class="data-links">Données : <a href="donnees/registre.json">le registre des prédictions (JSON)</a>, <a href="llms.txt">la carte pour les agents (llms.txt)</a></p></nav>
+    <p>x-rain, independent analyst. Content CC BY 4.0. Updated <time datetime="2026-12-04">4 Dec 2026</time>. <a href="method.html#cite">Cite this page</a>.</p>
+    <nav aria-label="Data"><p class="data-links">Data: <a href="donnees/registre.json">the prediction register (JSON)</a>, <a href="llms.txt">the map for agents (llms.txt)</a></p></nav>
   </div>
 </footer>
 </body>

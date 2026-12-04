@@ -1,25 +1,25 @@
 # x-rain
 
-> Analyste indépendant qui mesure l'économie agentique : qui laisse passer les agents, où ça casse, à quelle vitesse ça change. Méthode publiée, prédictions scorées en public, licence CC BY 4.0.
+> Independent analyst measuring the agentic economy: who lets agents through, where it breaks, how fast it changes. Published method, predictions scored in public, CC BY 4.0 licence.
 
-Tout le contenu est en français. Les chiffres sont datés ; les dates des données sont en ISO 8601. Citer avec le lien de la page et la date de consultation.
+All content is in English. Figures are dated; data dates are in ISO 8601. Cite with the page link and the date you accessed it.
 
 ## Pages
 
-- [Accueil](https://h0rowitz.github.io/): dernière mesure, prochaine échéance du registre, index
-- [Instruments](https://h0rowitz.github.io/instruments.html): woro, baromètre, mnema, skillproof, avec statut et compteurs
-- [Écrits](https://h0rowitz.github.io/ecrits.html): essais, runs et cas, publiés et à paraître
-- [Votre site ressemble à du Claude](https://h0rowitz.github.io/design-slop.html): essai du 2026-12-04 sur la médiane générée en design, et la classe de référence retenue pour ce site
-- [Le clic coûte 68 000 tokens](https://h0rowitz.github.io/essai.html): essai du 2026-12-04 sur le coût de redécouverte
-- [Prédictions](https://h0rowitz.github.io/predictions.html): registre public, 12 entrées, 0 scorée au 2026-12-04
-- [Méthode](https://h0rowitz.github.io/methode.html): ce qui est mesuré, ce qui ne l'est pas, comment me contredire
+- [Home](https://h0rowitz.github.io/): latest measurement, next register deadline, index
+- [Instruments](https://h0rowitz.github.io/instruments.html): woro, barometer, mnema, skillproof, with status and counters
+- [Writing](https://h0rowitz.github.io/writing.html): essays, runs and cases, published and forthcoming
+- [Your site looks like Claude](https://h0rowitz.github.io/design-slop.html): essay of 2026-12-04 on the generated median in design, and the reference class chosen for this site
+- [A click costs 68,000 tokens](https://h0rowitz.github.io/essay.html): essay of 2026-12-04 on the cost of rediscovery
+- [Predictions](https://h0rowitz.github.io/predictions.html): public register, 12 entries, 0 scored as of 2026-12-04
+- [Method](https://h0rowitz.github.io/method.html): what is measured, what is not, how to contradict me
 
-## Données brutes
+## Raw data
 
-- [registre.json](https://h0rowitz.github.io/donnees/registre.json): le registre des prédictions, texte verbatim du registre source ; chaque entrée porte son sha256 ; les scellées ne portent que lui, leurs dates et leur statut, sans texte
-- [verifier.py](https://h0rowitz.github.io/donnees/verifier.py): recalcule les hashes du registre (Python 3, bibliothèque standard) ; la spec du hash est dans sa docstring
-- [run fatou, 2026-11-24](https://h0rowitz.github.io/donnees/runs/fatou-2026-11-24/results.jsonl): 6 passages d'un run woro sur une marketplace de crédit anonymisée, une ligne JSON par passage
+- [registre.json](https://h0rowitz.github.io/donnees/registre.json): the prediction register, verbatim text of the source register; every entry carries its sha256; sealed entries carry only the hash, their dates and their status, no text
+- [verifier.py](https://h0rowitz.github.io/donnees/verifier.py): recomputes the register hashes (Python 3, standard library); the hash spec is in its docstring
+- [fatou run, 2026-11-24](https://h0rowitz.github.io/donnees/runs/fatou-2026-11-24/results.jsonl): 6 passes of a woro run on an anonymised credit marketplace, one JSON line per pass
 
 ## Optional
 
-- [Contrat d'édition du baromètre](https://h0rowitz.github.io/methode.html#reproductibilite)
+- [Barometer edition contract](https://h0rowitz.github.io/method.html#reproducibility)

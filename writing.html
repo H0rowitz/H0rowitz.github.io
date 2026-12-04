@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing / x-rain</title>
+<meta name="description" content="Instrumented essays, cases and runs. One figure per paragraph, one source per figure.">
+<link rel="canonical" href="https://h0rowitz.github.io/writing.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=B612+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
+<link rel="stylesheet" href="styles.css?v=c88e68eb">
+<script src="site.js?v=25654822" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Writing",
+  "url": "https://h0rowitz.github.io/writing.html",
+  "inLanguage": "en",
+  "isPartOf": { "@id": "https://h0rowitz.github.io/#site" },
+  "dateModified": "2026-12-04",
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "item": { "@type": "Article", "headline": "Your site looks like Claude", "url": "https://h0rowitz.github.io/design-slop.html", "datePublished": "2026-12-04", "timeRequired": "PT4M" } },
+      { "@type": "ListItem", "position": 2, "item": { "@type": "Article", "headline": "A click costs 68,000 tokens", "url": "https://h0rowitz.github.io/essay.html", "datePublished": "2026-12-04", "timeRequired": "PT5M" } }
+    ]
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="sigil" viewBox="0 0 16 16" aria-hidden="true"><rect class="r" x="2" y="3" width="12" height="2"/><rect class="r" x="2" y="7" width="12" height="2"/><rect class="r" x="2" y="11" width="5" height="2"/><rect class="x" x="9" y="12" width="5" height="2"/></svg>
+      x-rain
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="instruments.html">Instruments</a></li>
+        <li><a href="writing.html" aria-current="page">Writing</a></li>
+        <li><a href="predictions.html">Predictions</a></li>
+        <li><a href="method.html">Method</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Black sheet" title="Black sheet / paper" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1.75" y="1.75" width="14.5" height="14.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="1.75" y="1.75" width="7.25" height="14.5" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <header class="page-head">
+    <p class="kicker">Writing: 2 published, 4 forthcoming</p>
+    <h1 class="title">Essays, runs and cases.</h1>
+    <p class="lead">One figure per paragraph, one source per figure. Forthcoming titles carry a date: they are commitments, not vague promises.</p>
+  </header>
+
+  <section class="block block--tight filterable" aria-labelledby="h-list">
+    <h2 class="rail" id="h-list"><b>01</b>Index</h2>
+    <div>
+      <fieldset class="filter">
+        <legend class="meta">Filter by type</legend>
+        <input type="radio" name="f" id="f-all" checked><label for="f-all">All<span class="count">6</span></label>
+        <input type="radio" name="f" id="f-pub"><label for="f-pub">Published<span class="count">2</span></label>
+        <input type="radio" name="f" id="f-essai"><label for="f-essai">Essays<span class="count">3</span></label>
+        <input type="radio" name="f" id="f-run"><label for="f-run">Runs<span class="count">2</span></label>
+        <input type="radio" name="f" id="f-cas"><label for="f-cas">Cases<span class="count">1</span></label>
+      </fieldset>
+
+      <ol class="entries" role="list">
+        <li class="entry" data-type="essai" data-state="published">
+          <time datetime="2026-12-04">2026-12-04</time>
+          <span class="chip chip--essai">essay</span>
+          <div class="entry__body">
+            <p class="entry__title"><a href="design-slop.html">Your site looks like Claude</a></p>
+            <p class="entry__hook">A generated site is the most likely sample of a distribution. Before you touch a pixel, pick the reference class.</p>
+          </div>
+          <span class="entry__time">4 min</span>
+        </li>
+        <li class="entry" data-type="essai" data-state="published">
+          <time datetime="2026-12-04">2026-12-04</time>
+          <span class="chip chip--essai">essay</span>
+          <div class="entry__body">
+            <p class="entry__title"><a href="essay.html">A click costs 68,000 tokens</a></p>
+            <p class="entry__hook">An agent that clicks pays again on every visit what a script pays once. For a repeated measurement, the script is a condition of validity.</p>
+          </div>
+          <span class="entry__time">5 min</span>
+        </li>
+        <li class="entry entry--planned" data-type="run" data-state="planned">
+          <time class="date" datetime="2027-01">2027-01</time>
+          <span class="chip chip--run">run</span>
+          <div class="entry__body">
+            <p class="entry__title">The benchmark of the four shopping assistants</p>
+            <p class="entry__hook">ShopDuck’s “20% cheaper”, checked on 20 identical products. Settles <a href="predictions.html#P12">P12</a>.</p>
+          </div>
+          <span class="entry__time">forthcoming</span>
+        </li>
+        <li class="entry entry--planned" data-type="cas" data-state="planned">
+          <time class="date" datetime="2027-02">2027-02</time>
+          <span class="chip chip--cas">case</span>
+          <div class="entry__body">
+            <p class="entry__title">The fatou case: the segment that could not buy</p>
+            <p class="entry__hook">Eleven steps of wandering, one mechanical cause: no amount and term pair in the catalogue fit the budget. Raw results already published: <a href="donnees/runs/fatou-2026-11-24/results.jsonl">run of <time datetime="2026-11-24">2026-11-24</time>, JSONL</a>.</p>
+          </div>
+          <span class="entry__time">forthcoming</span>
+        </li>
+        <li class="entry entry--planned" data-type="run" data-state="planned">
+          <time class="date" datetime="2027-03">2027-03</time>
+          <span class="chip chip--run">run</span>
+          <div class="entry__body">
+            <p class="entry__title">How many scripts break each month, and how many get repaired</p>
+            <p class="entry__hook">The rediscovery cost comes back once per break. We count the breaks.</p>
+          </div>
+          <span class="entry__time">forthcoming</span>
+        </li>
+        <li class="entry entry--planned" data-type="essai" data-state="planned">
+          <time class="date" datetime="2027-04">2027-04</time>
+          <span class="chip chip--essai">essay</span>
+          <div class="entry__body">
+            <p class="entry__title">The zone is card first: why the agent rail does not exist there</p>
+            <p class="entry__hook">Wave, Orange Money, MoMo: no agent token. What <a href="predictions.html#P8">P8</a> bets, and why nobody is building.</p>
+          </div>
+          <span class="entry__time">forthcoming</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block block--tight" aria-labelledby="h-cite">
+    <h2 class="rail" id="h-cite"><b>02</b>Cite</h2>
+    <div class="cite">
+      <div class="cite__row"><b>Cite this index</b><button class="btn btn--ghost" type="button" data-copy="cite-ecrits" hidden>copy</button></div>
+      <pre id="cite-ecrits">x-rain, “Writing”, as of 4 Dec 2026, https://h0rowitz.github.io/writing.html, CC BY 4.0.</pre>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>x-rain, independent analyst. Content CC BY 4.0. Updated <time datetime="2026-12-04">4 Dec 2026</time>. <a href="method.html#cite">Cite this page</a>.</p>
+    <nav aria-label="Data"><p class="data-links">Data: <a href="donnees/registre.json">the prediction register (JSON)</a>, <a href="llms.txt">the map for agents (llms.txt)</a></p></nav>
+  </div>
+</footer>
+</body>
+</html>

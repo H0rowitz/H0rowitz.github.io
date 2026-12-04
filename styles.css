@@ -109,6 +109,8 @@ b, strong { font-weight: 600; }
 /* A mono space is a full cell, so a grouped numeral (10 791, 66 %) reads as two
    numbers. Shrink the gap visually; the copied text keeps its plain space. */
 .num, .grp { word-spacing: -.3em; white-space: nowrap; }
+/* A mono comma fills a whole cell and reads as "10, 791"; the serif comma is narrow. */
+.grp .sep { font-family: var(--serif); }
 /* ISO dates are data: never split 2027-01-31 at its hyphens. */
 time { white-space: nowrap; }
 .u { font-variant-caps: all-small-caps; letter-spacing: .05em; font-size: 1.05em; }
@@ -537,7 +539,7 @@ time { white-space: nowrap; }
 .essay-head .spec a { text-decoration: none; }
 .essay-head .spec a b { text-decoration: underline; text-underline-offset: .2em; }
 .essay-head .spec a:hover b { text-decoration-thickness: 2px; }
-.essay-head .spec a[href="#citer"] { color: var(--ink); text-decoration: underline; align-self: end; font-variant-caps: normal; letter-spacing: 0; font-size: var(--fs-sm); }
+.essay-head .spec a[href="#cite"] { color: var(--ink); text-decoration: underline; align-self: end; font-variant-caps: normal; letter-spacing: 0; font-size: var(--fs-sm); }
 .epistemic { margin-top: var(--s-4); max-width: 40rem; font-family: var(--prose); font-size: 1.0625rem; line-height: 1.55; color: var(--grey); }
 .epistemic b { color: var(--ink); font-family: var(--serif); font-variant-caps: all-small-caps; letter-spacing: .06em; }
 @media (min-width: 700px) {
@@ -606,7 +608,7 @@ time { white-space: nowrap; }
 .contradict li { counter-increment: voie; display: flex; flex-direction: column; gap: var(--s-2); border-top: var(--rule-ligne); padding-top: var(--s-2); min-width: 0; }
 @media (min-width: 820px) { .contradict li { border-top: 0; padding-top: 0; } }
 .contradict h3 { font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
-.contradict h3::before { content: "Voie " counter(voie); display: block; font: 400 var(--fs-meta)/1.4 var(--mono); color: var(--grey-2); }
+.contradict h3::before { content: "Route " counter(voie); display: block; font: 400 var(--fs-meta)/1.4 var(--mono); color: var(--grey-2); }
 .contradict p { color: var(--grey); font-size: .9375rem; }
 .contradict li > a { margin-top: auto; display: inline-block; padding: var(--s-1) 0; font-size: .9375rem; overflow-wrap: anywhere; font-weight: 600; }
 @media (min-width: 700px) { .contradict { padding-left: var(--s-5); display: grid; grid-template-columns: calc(var(--desig) - var(--s-5) + 2px) minmax(0, 1fr); column-gap: var(--s-6); } .contradict > .kicker { grid-row: 1 / span 4; padding-top: .7rem; } .contradict > :not(.kicker) { grid-column: 2; } }

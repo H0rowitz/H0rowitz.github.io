@@ -1,36 +1,36 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prédictions / x-rain</title>
-<meta name="description" content="Le registre des prédictions, scoré en public : 12 enregistrées, 0 scorée, 3 scellées. Première échéance le 31 janvier 2027.">
+<title>Predictions / x-rain</title>
+<meta name="description" content="The prediction register, scored in public: 12 registered, 0 scored, 3 sealed. First deadline on 31 January 2027.">
 <link rel="canonical" href="https://h0rowitz.github.io/predictions.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
-<link rel="alternate" type="application/json" href="donnees/registre.json" title="Registre des prédictions (JSON)">
+<link rel="alternate" type="application/json" href="donnees/registre.json" title="Prediction register (JSON)">
 <meta name="color-scheme" content="light dark">
 <script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=B612+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
-<link rel="stylesheet" href="styles.css?v=74d8b688">
-<script src="site.js?v=80108bcf" defer></script>
+<link rel="stylesheet" href="styles.css?v=c88e68eb">
+<script src="site.js?v=25654822" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "Registre des prédictions x-rain, vague 1",
-  "description": "Prédictions falsifiables sur l'économie agentique, enregistrées les 2026-12-02 et 2026-12-03, texte verbatim du registre source, avec condition de réfutation, échéance fixe, flag de réflexivité et set scellé par hash sha256.",
+  "name": "x-rain prediction register, wave 1",
+  "description": "Falsifiable predictions on the agentic economy, registered on 2026-12-02 and 2026-12-03, verbatim text of the source register, each with a refutation condition, a fixed deadline, a reflexivity flag, and a set sealed by sha256 hash.",
   "url": "https://h0rowitz.github.io/predictions.html",
-  "inLanguage": "fr",
+  "inLanguage": "en",
   "creator": { "@id": "https://h0rowitz.github.io/#desk", "@type": "Person", "name": "x-rain" },
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "dateCreated": "2026-12-02",
   "dateModified": "2026-12-04",
   "temporalCoverage": "2026-12-02/2028-06-30",
-  "variableMeasured": ["verdict (HIT, MISS, EARLY, INVALID)", "réflexivité (none, weak, strong)"],
-  "isBasedOn": { "@type": "CreativeWork", "name": "predictions-wave1.md (registre source, privé jusqu'à la révélation des scellées)" },
+  "variableMeasured": ["verdict (HIT, MISS, EARLY, INVALID)", "reflexivity (none, weak, strong)"],
+  "isBasedOn": { "@type": "CreativeWork", "name": "predictions-wave1.md (source register, private until the sealed entries are revealed)" },
   "distribution": [
     { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://h0rowitz.github.io/donnees/registre.json" }
   ]
@@ -38,7 +38,7 @@
 </script>
 </head>
 <body>
-<a class="skip" href="#main">Aller au contenu</a>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="site-head">
   <div class="wrap">
@@ -46,155 +46,155 @@
       <svg class="sigil" viewBox="0 0 16 16" aria-hidden="true"><rect class="r" x="2" y="3" width="12" height="2"/><rect class="r" x="2" y="7" width="12" height="2"/><rect class="r" x="2" y="11" width="5" height="2"/><rect class="x" x="9" y="12" width="5" height="2"/></svg>
       x-rain
     </a>
-    <nav class="site-nav" aria-label="Principale">
+    <nav class="site-nav" aria-label="Main">
       <ul>
         <li><a href="instruments.html">Instruments</a></li>
-        <li><a href="ecrits.html">Écrits</a></li>
-        <li><a href="predictions.html" aria-current="page">Prédictions</a></li>
-        <li><a href="methode.html">Méthode</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        <li><a href="predictions.html" aria-current="page">Predictions</a></li>
+        <li><a href="method.html">Method</a></li>
       </ul>
     </nav>
-    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Fond noir" title="Fond noir / fond clair" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1.75" y="1.75" width="14.5" height="14.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="1.75" y="1.75" width="7.25" height="14.5" fill="currentColor"/></svg></button>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Black sheet" title="Black sheet / paper" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1.75" y="1.75" width="14.5" height="14.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="1.75" y="1.75" width="7.25" height="14.5" fill="currentColor"/></svg></button>
   </div>
 </header>
 
 <main id="main" class="wrap">
 
   <header class="page-head">
-    <p class="kicker">Registre, vague 1, enregistrée les <time datetime="2026-12-02">2</time> et <time datetime="2026-12-03">3 déc. 2026</time></p>
-    <h1 class="title">Le registre, scoré en public.</h1>
-    <p class="lead">Les ratées se publient comme les tenues. Les échéances ne bougent jamais après enregistrement : rater dans les règles vaut mieux que déplacer les règles.</p>
+    <p class="kicker">Register, wave 1, registered on <time datetime="2026-12-02">2</time> and <time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h1 class="title">The register, scored in public.</h1>
+    <p class="lead">Misses are published like hits. Deadlines never move after registration: missing within the rules beats moving the rules.</p>
   </header>
 
   <section class="block block--tight" aria-labelledby="h-scored">
-    <h2 class="rail" id="h-scored"><b>01</b>Scorées</h2>
+    <h2 class="rail" id="h-scored"><b>01</b>Scored</h2>
     <div class="empty">
-      <p class="empty__title"><span class="num">0</span> scorée sur 12</p>
-      <p>Aucune échéance n'est encore passée. Le premier verdict tombe le <time datetime="2027-01-31">31 janv. 2027</time> avec <a href="#P12">P12</a>, le jour même, tenu ou raté. Il apparaîtra ici en premier, avant toute analyse.</p>
+      <p class="empty__title"><span class="num">0</span> scored out of 12</p>
+      <p>No deadline has passed yet. The first verdict lands on <time datetime="2027-01-31">31 Jan 2027</time> with <a href="#P12">P12</a>, that same day, held or missed. It will show here first, before any analysis.</p>
     </div>
   </section>
 
   <section class="block block--tight" aria-labelledby="h-open">
-    <h2 class="rail" id="h-open"><b>02</b>Ouvertes</h2>
+    <h2 class="rail" id="h-open"><b>02</b>Open</h2>
     <div class="stack">
-      <div class="legend" role="group" aria-label="Légende">
-        <p class="legend__h">Verdict : quatre tampons</p>
-        <span><span class="tampon tampon--attente tampon--sm">En attente</span> pas encore échue</span>
-        <span><span class="tampon tampon--scellee tampon--sm">Scellée</span> texte hashé, révélé à l'échéance</span>
-        <span><span class="tampon tampon--tenue tampon--sm">Tenue</span> HIT : la condition est remplie à l'échéance</span>
-        <span><span class="tampon tampon--ratee tampon--sm">Ratée</span> MISS ; EARLY (direction juste, échéance ratée) compte demi-miss ; INVALID, non falsifiable</span>
-        <p class="legend__h">Réflexivité</p>
-        <span><span class="chip chip--refl-strong">strong</span> la publication peut déplacer l'issue : scorée deux fois, brute et ajustée</span>
-        <span><span class="chip chip--refl-weak">weak</span> lecture marginale : la publication pèse peu sur l'issue</span>
-        <span><span class="chip chip--refl-none">none</span> le monde ne lit pas le registre : aucun effet attendu</span>
+      <div class="legend" role="group" aria-label="Legend">
+        <p class="legend__h">Verdict: four stamps</p>
+        <span><span class="tampon tampon--attente tampon--sm">Pending</span> not yet due</span>
+        <span><span class="tampon tampon--scellee tampon--sm">Sealed</span> text hashed, revealed at the deadline</span>
+        <span><span class="tampon tampon--tenue tampon--sm">Held</span> HIT: the condition is met at the deadline</span>
+        <span><span class="tampon tampon--ratee tampon--sm">Missed</span> MISS; EARLY (right direction, missed deadline) counts as half a miss; INVALID, unfalsifiable</span>
+        <p class="legend__h">Reflexivity</p>
+        <span><span class="chip chip--refl-strong">strong</span> publishing can move the outcome: scored twice, raw and adjusted</span>
+        <span><span class="chip chip--refl-weak">weak</span> marginal readership: publishing weighs little on the outcome</span>
+        <span><span class="chip chip--refl-none">none</span> the world does not read the register: no effect expected</span>
       </div>
 
       <div class="table-wrap">
         <table class="data data--stack">
-          <caption class="meta">12 prédictions, triées par échéance. Prédiction, condition et échéance sont recopiées mot pour mot du registre source, sans reformulation. Le tampon EN ATTENTE signifie : pas encore échue ; un verdict ne se pose qu'à l'échéance.</caption>
+          <caption class="meta">12 predictions, sorted by deadline. Prediction, condition and deadline are copied word for word from the source register, never reworded. The PENDING stamp means: not yet due; a verdict is set only at the deadline.</caption>
           <thead>
-            <tr><th scope="col">ID</th><th scope="col">Prédiction et condition falsifiable</th><th scope="col">Échéance</th><th scope="col">Réflexivité</th><th scope="col">Verdict</th></tr>
+            <tr><th scope="col">ID</th><th scope="col">Prediction and falsifiable condition</th><th scope="col">Deadline</th><th scope="col">Reflexivity</th><th scope="col">Verdict</th></tr>
           </thead>
           <tbody>
             <!-- registre:start -->
             <tr id="P12" class="next">
               <th scope="row" class="id"><a href="#P12">P12</a></th>
-              <td class="claim"><p>Le « 20 % moins cher que Muse » de ShopDuck (annonce du 3 déc 2026) est un benchmark auto-déclaré : à la mesure indépendante sur 20 produits identiques, l'écart moyen réel sera inférieur à 20 %, ou non reproductible sur la moitié des cas</p><small><span class="lbl">Condition falsifiable :</span> Test simultané ShopDuck vs Muse, mêmes produits, mêmes contraintes, prix constatés</small><small class="stamp">enregistrée <time datetime="2026-12-03">2026-12-03</time>, <span class="hash" title="sha256 ce989991a0a28d76cd0d359679156c4126413dec4695b92420fca99e8122476a">sha256 ce989991a0a2…476a</span></small></td>
-              <td class="when" data-label="échéance"><time datetime="2027-01-31">31 janv 2027</time><small data-deadline="2027-01-31"></small></td>
-              <td class="flags" data-label="réflexivité"><span class="chip chip--refl-strong">strong</span></td>
-              <td class="verdict-cell" data-label="verdict"><span class="tampon tampon--attente tampon--sm">En attente</span></td>
+              <td class="claim"><p>ShopDuck's "20% cheaper than Muse" (announced 3 Dec 2026) is a self-declared benchmark: under independent measurement on 20 identical products, the real average gap will be under 20%, or not reproducible in half the cases</p><small><span class="lbl">Falsifiable condition:</span> Simultaneous ShopDuck vs Muse test, same products, same constraints, observed prices</small><small class="stamp">registered <time datetime="2026-12-03">2026-12-03</time>, <span class="hash" title="sha256 c619ba23a779040b731c075044d56ce4c6cabfd53e0add01dbdce2e972cd41e7">sha256 c619ba23a779…41e7</span></small></td>
+              <td class="when" data-label="deadline"><time datetime="2027-01-31">31 Jan 2027</time><small data-deadline="2027-01-31"></small></td>
+              <td class="flags" data-label="reflexivity"><span class="chip chip--refl-strong">strong</span></td>
+              <td class="verdict-cell" data-label="verdict"><span class="tampon tampon--attente tampon--sm">Pending</span></td>
             </tr>
             <tr id="P1">
               <th scope="row" class="id"><a href="#P1">P1</a></th>
-              <td class="claim"><p>Un 2ᵉ puis un 3ᵉ retailer majeur ouvrent une gateway agent (accès checkout structuré, pas juste navigation)</p><small><span class="lbl">Condition falsifiable :</span> Annonce publique, chacun ; les comptes par trimestre sont dans le Baromètre</small><small class="stamp">enregistrée <time datetime="2026-12-02">2026-12-02</time>, <span class="hash" title="sha256 170270b10d52c0682b45e2b7b629d2929e3a9b436172d960db05a335d83ef681">sha256 170270b10d52…f681</span></small></td>
-              <td class="when" data-label="échéance"><time datetime="2027-03-31">31 mars 2027</time></td>
-              <td class="flags" data-label="réflexivité"><span class="chip chip--refl-strong">strong</span></td>
-              <td class="verdict-cell" data-label="verdict"><span class="tampon tampon--attente tampon--sm">En attente</span></td>
+              <td class="claim"><p>A 2nd, then a 3rd major retailer opens an agent gateway (structured checkout access, not just browsing)</p><small><span class="lbl">Falsifiable condition:</span> Public announcement for each; the quarterly counts are in the Barometer</small><small class="stamp">registered <time datetime="2026-12-02">2026-12-02</time>, <span class="hash" title="sha256 60593e633c251fc716445bad3c55fecc5f0ef41b441ad4414930c31abfa276c0">sha256 60593e633c25…76c0</span></small></td>
+              <td class="when" data-label="deadline"><time datetime="2027-03-31">31 Mar 2027</time></td>
+              <td class="flags" data-label="reflexivity"><span class="chip chip--refl-strong">strong</span></td>
+              <td class="verdict-cell" data-label="verdict"><span class="tampon tampon--attente tampon--sm">Pending</span></td>
             </tr>
             <tr id="P4">
               <th scope="row" class="id"><a href="#P4">P4</a></th>
-              <td class="claim"><p>La FIDO Alliance publie un draft de standard sur les mandats d'agents</p><small><span class="lbl">Condition falsifiable :</span> Draft public dans les registres FIDO</small><small class="stamp">enregistrée <time datetime="2026-12-02">2026-12-02</time>, <span class="hash" title="sha256 0e56410fa286265d1e7fb6413fa19aa5dfadce8b52ad921971014fca5549f51d">sha256 0e56410fa286…f51d</span></small></td>
-              <td class="when" data-label="échéance"><time datetime="2027-06-30">30 juin 2027</time></td>
-              <td class="flags" data-label="réflexivité"><span class="chip chip--refl-none">none</span></td>
-              <td class="verdict-cell" data-label="verdict"><span class="tampon tampon--attente tampon--sm">En attente</span></td>
+              <td class="claim"><p>The FIDO Alliance publishes a draft standard on agent mandates</p><small><span class="lbl">Falsifiable condition:</span> Public draft in the FIDO registries</small><small class="stamp">registered <time datetime="2026-12-02">2026-12-02</time>, <span class="hash" title="sha256 204b2eb683ae274ce51cf37e99a2418fac35a8ef5e2c78586836f88c5d959b88">sha256 204b2eb683ae…9b88</span></small></td>
+              <td class="when" data-label="deadline"><time datetime="2027-06-30">30 Jun 2027</time></td>
+              <td class="flags" data-label="reflexivity"><span class="chip chip--refl-none">none</span></td>
+              <td class="verdict-cell" data-label="verdict"><span class="tampon tampon--attente tampon--sm">Pending</span></td>
             </tr>
             <tr id="P6">
               <th scope="row" class="id"><a href="#P6">P6</a></th>
-              <td class="claim"><p>Le plancher comportemental converge : les programmes de salle suivis en population réelle deviennent identifiables comme médiane de modèle</p><small><span class="lbl">Condition falsifiable :</span> Survey du planeur mesurée à 6 et 12 mois : % des programmes in situ correspondant à la médiane de la vague 0</small><small class="stamp">enregistrée <time datetime="2026-12-02">2026-12-02</time>, <span class="hash" title="sha256 b13a311c5eb8c4ee6c126347c3cda339c17556ef1e14bf255e119aa87a722cd0">sha256 b13a311c5eb8…2cd0</span></small></td>
-              <td class="when" data-label="échéance"><time datetime="2027-06-30">2027-06-30</time><small>30 juin 2027 (6 mois) / 30 nov 2027 (12 mois)</small></td>
-              <td class="flags" data-label="réflexivité"><span class="chip chip--refl-none">none</span></td>
-              <td class="verdict-cell" data-label="verdict"><span class="tampon tampon--attente tampon--sm">En attente</span></td>
+              <td class="claim"><p>The behavioural floor converges: gym programs followed in the real population become identifiable as the model median</p><small><span class="lbl">Falsifiable condition:</span> Planner survey measured at 6 and 12 months: % of in situ programs matching the wave 0 median</small><small class="stamp">registered <time datetime="2026-12-02">2026-12-02</time>, <span class="hash" title="sha256 9f52e943e535d99d652ab4364236509fc5c04ed07e71e9673f6382b95868237c">sha256 9f52e943e535…237c</span></small></td>
+              <td class="when" data-label="deadline"><time datetime="2027-06-30">2027-06-30</time><small>30 Jun 2027 (6 months) / 30 Nov 2027 (12 months)</small></td>
+              <td class="flags" data-label="reflexivity"><span class="chip chip--refl-none">none</span></td>
+              <td class="verdict-cell" data-label="verdict"><span class="tampon tampon--attente tampon--sm">Pending</span></td>
             </tr>
             <tr id="P7">
               <th scope="row" class="id"><a href="#P7">P7</a></th>
-              <td class="claim"><p>L'anti-médian converge aussi : la position « no-AI » du sommet devient un uniforme lisible et compressé</p><small><span class="lbl">Condition falsifiable :</span> Observation : apparition d'un uniforme anti-IA identifiable (produits, signaux, marques) sur ≥ 2 marchés</small><small class="stamp">enregistrée <time datetime="2026-12-02">2026-12-02</time>, <span class="hash" title="sha256 907d9479d09f6525a7d4c2a4253f2dc5541f8b40d499cc87f3fdc244aa7eedb6">sha256 907d9479d09f…edb6</span></small></td>
-              <td class="when" data-label="échéance"><time datetime="2027-06-30">30 juin 2027</time></td>
-              <td class="flags" data-label="réflexivité"><span class="chip chip--refl-weak">weak</span></td>
-              <td class="verdict-cell" data-label="verdict"><span class="tampon tampon--attente tampon--sm">En attente</span></td>
+              <td class="claim"><p>The anti-median converges too: the "no AI" stance at the top becomes a readable, compressed uniform</p><small><span class="lbl">Falsifiable condition:</span> Observation: an identifiable anti-AI uniform (products, signals, brands) appears in ≥ 2 markets</small><small class="stamp">registered <time datetime="2026-12-02">2026-12-02</time>, <span class="hash" title="sha256 170ca640bd18e7474b898fe6efdeac0215b950c5dd05f37ff4590289a0c16d89">sha256 170ca640bd18…6d89</span></small></td>
+              <td class="when" data-label="deadline"><time datetime="2027-06-30">30 Jun 2027</time></td>
+              <td class="flags" data-label="reflexivity"><span class="chip chip--refl-weak">weak</span></td>
+              <td class="verdict-cell" data-label="verdict"><span class="tampon tampon--attente tampon--sm">Pending</span></td>
             </tr>
             <tr id="P9">
               <th scope="row" class="id"><a href="#P9">P9</a></th>
-              <td class="claim"><p>Un réseau passe en GA (pas pilot) sur les paiements d'agents, et un rulebook de responsabilité suit dans les 2 trimestres</p><small><span class="lbl">Condition falsifiable :</span> Annonce GA identifiable, puis publication de règles de responsabilité attribuant les pertes</small><small class="stamp">enregistrée <time datetime="2026-12-02">2026-12-02</time>, <span class="hash" title="sha256 10e5c54b873991a9fcee28202fe2cfbc5e67d84769bcb317e87eec4629bbd029">sha256 10e5c54b8739…d029</span></small></td>
-              <td class="when" data-label="échéance"><time datetime="2027-06-30">2027-06-30</time><small>GA d'ici 30 juin 2027 ; rulebook d'ici 31 déc 2027</small></td>
-              <td class="flags" data-label="réflexivité"><span class="chip chip--refl-weak">weak</span></td>
-              <td class="verdict-cell" data-label="verdict"><span class="tampon tampon--attente tampon--sm">En attente</span></td>
+              <td class="claim"><p>A network goes GA (not pilot) on agent payments, and a liability rulebook follows within 2 quarters</p><small><span class="lbl">Falsifiable condition:</span> Identifiable GA announcement, then publication of liability rules that allocate losses</small><small class="stamp">registered <time datetime="2026-12-02">2026-12-02</time>, <span class="hash" title="sha256 bd716e9ed160b032bf6d9792acae9196fe0c82a2ba210851f41605034e347c3f">sha256 bd716e9ed160…7c3f</span></small></td>
+              <td class="when" data-label="deadline"><time datetime="2027-06-30">2027-06-30</time><small>GA by 30 Jun 2027; rulebook by 31 Dec 2027</small></td>
+              <td class="flags" data-label="reflexivity"><span class="chip chip--refl-weak">weak</span></td>
+              <td class="verdict-cell" data-label="verdict"><span class="tampon tampon--attente tampon--sm">Pending</span></td>
             </tr>
             <tr id="P2">
               <th scope="row" class="id"><a href="#P2">P2</a></th>
-              <td class="claim"><p>Amazon ouvre « quiet » : un partenariat d'échange de valeur avec des agents tiers, sans jamais employer le mot « capitulation »</p><small><span class="lbl">Condition falsifiable :</span> Annonce, earnings call ou intégration documentée ; Jassy a déjà posé le cadre (« value exchange »)</small><small class="stamp">enregistrée <time datetime="2026-12-02">2026-12-02</time>, <span class="hash" title="sha256 f926ad045e9f9eacd0d5da728a9a9c11acfa98ad6907aabb196bd7dc5c5f3bca">sha256 f926ad045e9f…3bca</span></small></td>
-              <td class="when" data-label="échéance"><time datetime="2027-12-31">31 déc 2027</time></td>
-              <td class="flags" data-label="réflexivité"><span class="chip chip--refl-weak">weak</span></td>
-              <td class="verdict-cell" data-label="verdict"><span class="tampon tampon--attente tampon--sm">En attente</span></td>
+              <td class="claim"><p>Amazon opens "quietly": a value exchange partnership with third party agents, without ever using the word "capitulation"</p><small><span class="lbl">Falsifiable condition:</span> Announcement, earnings call or documented integration; Jassy has already set the frame ("value exchange")</small><small class="stamp">registered <time datetime="2026-12-02">2026-12-02</time>, <span class="hash" title="sha256 2a5b993b8cd5330f5b304750b9a56a71768be5bf197075d51aacf6306f434ce0">sha256 2a5b993b8cd5…4ce0</span></small></td>
+              <td class="when" data-label="deadline"><time datetime="2027-12-31">31 Dec 2027</time></td>
+              <td class="flags" data-label="reflexivity"><span class="chip chip--refl-weak">weak</span></td>
+              <td class="verdict-cell" data-label="verdict"><span class="tampon tampon--attente tampon--sm">Pending</span></td>
             </tr>
             <tr id="P3">
               <th scope="row" class="id"><a href="#P3">P3</a></th>
-              <td class="claim"><p>Un produit d'assurance « erreur d'agent » souscriptible par un tiers (pas une promesse réseau propriétaire type Amex) existe</p><small><span class="lbl">Condition falsifiable :</span> Produit tarifé identifiable chez un carrier/MGA</small><small class="stamp">enregistrée <time datetime="2026-12-02">2026-12-02</time>, <span class="hash" title="sha256 cffa0c828959b34737e4eb5ae4eb3115dc489710bb1d3f6c581a79fb1829be46">sha256 cffa0c828959…be46</span></small></td>
-              <td class="when" data-label="échéance"><time datetime="2027-12-31">2027-12-31</time><small>31 déc 2027 ; signal leading : offres d'emploi assurance mentionnant « agent » d'ici 31 mars 2027</small></td>
-              <td class="flags" data-label="réflexivité"><span class="chip chip--refl-weak">weak</span></td>
-              <td class="verdict-cell" data-label="verdict"><span class="tampon tampon--attente tampon--sm">En attente</span></td>
+              <td class="claim"><p>An "agent error" insurance product that a third party can buy (not a proprietary network promise like Amex) exists</p><small><span class="lbl">Falsifiable condition:</span> Identifiable priced product at a carrier or MGA</small><small class="stamp">registered <time datetime="2026-12-02">2026-12-02</time>, <span class="hash" title="sha256 7c845ef656e113c58e8c4293349823d86ed5263f0c6030eff9563cdbfca2ec9d">sha256 7c845ef656e1…ec9d</span></small></td>
+              <td class="when" data-label="deadline"><time datetime="2027-12-31">2027-12-31</time><small>31 Dec 2027; leading signal: insurance job postings mentioning "agent" by 31 Mar 2027</small></td>
+              <td class="flags" data-label="reflexivity"><span class="chip chip--refl-weak">weak</span></td>
+              <td class="verdict-cell" data-label="verdict"><span class="tampon tampon--attente tampon--sm">Pending</span></td>
             </tr>
             <tr id="P8">
               <th scope="row" class="id"><a href="#P8">P8</a></th>
-              <td class="claim"><p>La zone UEMOA reste sans rail agent : aucun jeton/passerelle agent n'existe sur Wave/Orange Money/MoMo</p><small><span class="lbl">Condition falsifiable :</span> Baromètre annexe zone : 12 mois de mesures d'absence conséquentes</small><small class="stamp">enregistrée <time datetime="2026-12-02">2026-12-02</time>, <span class="hash" title="sha256 aa47bfb53d58e15f76a82ccc692208b8c7f2dc7e38e9c51c89c366cbe0c5ec0a">sha256 aa47bfb53d58…ec0a</span></small></td>
-              <td class="when" data-label="échéance"><time datetime="2027-12-31">31 déc 2027</time></td>
-              <td class="flags" data-label="réflexivité"><span class="chip chip--refl-none">none</span></td>
-              <td class="verdict-cell" data-label="verdict"><span class="tampon tampon--attente tampon--sm">En attente</span></td>
+              <td class="claim"><p>The WAEMU zone stays without an agent rail: no agent token or gateway exists on Wave, Orange Money or MoMo</p><small><span class="lbl">Falsifiable condition:</span> Barometer zone annex: 12 months of consistent absence measurements</small><small class="stamp">registered <time datetime="2026-12-02">2026-12-02</time>, <span class="hash" title="sha256 0a44820df541b284c4a9c34da5feb3856b6babf924e5c84bf66c80b88191c519">sha256 0a44820df541…c519</span></small></td>
+              <td class="when" data-label="deadline"><time datetime="2027-12-31">31 Dec 2027</time></td>
+              <td class="flags" data-label="reflexivity"><span class="chip chip--refl-none">none</span></td>
+              <td class="verdict-cell" data-label="verdict"><span class="tampon tampon--attente tampon--sm">Pending</span></td>
             </tr>
             <tr id="P5" class="sealed">
               <th scope="row" class="id"><a href="#P5">P5</a></th>
-              <td class="claim"><p class="sealed-note">Texte hashé, révélé à l'échéance.</p><small class="stamp">enregistrée <time datetime="2026-12-02">2026-12-02</time>, <span class="hash" title="sha256 494ccd36370f36abc1bca0f4f32f89ce7e087b47365527a5775b813c5632206a">sha256 494ccd36370f…206a</span></small></td>
-              <td class="when" data-label="révélée le"><time datetime="2027-12-31">2027-12-31</time></td>
-              <td class="flags pending" data-label="réflexivité">à la révélation</td>
-              <td class="verdict-cell" data-label="verdict"><span class="tampon tampon--scellee tampon--sm">Scellée</span></td>
+              <td class="claim"><p class="sealed-note">Text hashed, revealed at the deadline.</p><small class="stamp">registered <time datetime="2026-12-02">2026-12-02</time>, <span class="hash" title="sha256 4f04ab1d573b2318a9222113734836451d1824099952f518413ac9b50d7009e0">sha256 4f04ab1d573b…09e0</span></small></td>
+              <td class="when" data-label="revealed on"><time datetime="2027-12-31">2027-12-31</time></td>
+              <td class="flags pending" data-label="reflexivity">at reveal</td>
+              <td class="verdict-cell" data-label="verdict"><span class="tampon tampon--scellee tampon--sm">Sealed</span></td>
             </tr>
             <tr id="P10" class="sealed">
               <th scope="row" class="id"><a href="#P10">P10</a></th>
-              <td class="claim"><p class="sealed-note">Texte hashé, révélé à l'échéance.</p><small class="stamp">enregistrée <time datetime="2026-12-02">2026-12-02</time>, <span class="hash" title="sha256 180077f35e316f67e0a7eeba0cddc44b595de0d163720c6319e06da494bd06d0">sha256 180077f35e31…06d0</span></small></td>
-              <td class="when" data-label="révélée le"><time datetime="2027-12-31">2027-12-31</time></td>
-              <td class="flags pending" data-label="réflexivité">à la révélation</td>
-              <td class="verdict-cell" data-label="verdict"><span class="tampon tampon--scellee tampon--sm">Scellée</span></td>
+              <td class="claim"><p class="sealed-note">Text hashed, revealed at the deadline.</p><small class="stamp">registered <time datetime="2026-12-02">2026-12-02</time>, <span class="hash" title="sha256 e05c4d0de3cfb61c1bfa43e4e53b5ecd8935349f856f4dfbd5078d21c54c570b">sha256 e05c4d0de3cf…570b</span></small></td>
+              <td class="when" data-label="revealed on"><time datetime="2027-12-31">2027-12-31</time></td>
+              <td class="flags pending" data-label="reflexivity">at reveal</td>
+              <td class="verdict-cell" data-label="verdict"><span class="tampon tampon--scellee tampon--sm">Sealed</span></td>
             </tr>
             <tr id="P11" class="sealed">
               <th scope="row" class="id"><a href="#P11">P11</a></th>
-              <td class="claim"><p class="sealed-note">Texte hashé, révélé à l'échéance.</p><small class="stamp">enregistrée <time datetime="2026-12-02">2026-12-02</time>, <span class="hash" title="sha256 79bbd49a6f58f79b63416abc8d8a9b1c0235cc458f0a39c5248a5efa22c26de7">sha256 79bbd49a6f58…6de7</span></small></td>
-              <td class="when" data-label="révélée le"><time datetime="2028-06-30">2028-06-30</time></td>
-              <td class="flags pending" data-label="réflexivité">à la révélation</td>
-              <td class="verdict-cell" data-label="verdict"><span class="tampon tampon--scellee tampon--sm">Scellée</span></td>
+              <td class="claim"><p class="sealed-note">Text hashed, revealed at the deadline.</p><small class="stamp">registered <time datetime="2026-12-02">2026-12-02</time>, <span class="hash" title="sha256 9ee3fb33dff2e50fff1cf7318e42e554db530e3787a2129f45db15e4979376d0">sha256 9ee3fb33dff2…76d0</span></small></td>
+              <td class="when" data-label="revealed on"><time datetime="2028-06-30">2028-06-30</time></td>
+              <td class="flags pending" data-label="reflexivity">at reveal</td>
+              <td class="verdict-cell" data-label="verdict"><span class="tampon tampon--scellee tampon--sm">Sealed</span></td>
             </tr>
             <!-- registre:end -->
           </tbody>
         </table>
       </div>
 
-      <p class="meta prose" id="hash">Chaque entrée porte une empreinte sha256 ; la procédure de vérification est décrite dans la <a href="methode.html#verifier-hash">méthode</a>.</p>
+      <p class="meta prose" id="hash">Every entry carries a sha256 fingerprint; the verification procedure is in the <a href="method.html#verify-hash">method</a>. The register was translated from French on <time datetime="2026-12-04">4 Dec 2026</time>, before any deadline: the hashes shown are those of the English text, and the method lists the French ones they replace.</p>
     </div>
   </section>
 
   <section class="block block--tight" aria-labelledby="h-cite">
-    <h2 class="rail" id="h-cite"><b>03</b>Citer</h2>
+    <h2 class="rail" id="h-cite"><b>03</b>Cite</h2>
     <div class="cite">
-      <div class="cite__row"><b>Citer le registre</b><button class="btn btn--ghost" type="button" data-copy="cite-reg" hidden>copier</button></div>
-      <pre id="cite-reg">x-rain, « Registre des prédictions, vague 1 », enregistré les 2 et 3 déc. 2026, état au 4 déc. 2026, https://h0rowitz.github.io/predictions.html, CC BY 4.0.</pre>
+      <div class="cite__row"><b>Cite the register</b><button class="btn btn--ghost" type="button" data-copy="cite-reg" hidden>copy</button></div>
+      <pre id="cite-reg">x-rain, “Prediction register, wave 1”, registered 2 and 3 Dec 2026, as of 4 Dec 2026, https://h0rowitz.github.io/predictions.html, CC BY 4.0.</pre>
     </div>
   </section>
 
@@ -202,8 +202,8 @@
 
 <footer class="site-foot">
   <div class="wrap">
-    <p>x-rain, analyste indépendant. Contenu CC BY 4.0. Mis à jour le <time datetime="2026-12-04">4 déc. 2026</time>. <a href="methode.html#citer">Citer cette page</a>.</p>
-    <nav aria-label="Données"><p class="data-links">Données : <a href="donnees/registre.json">le registre des prédictions (JSON)</a>, <a href="llms.txt">la carte pour les agents (llms.txt)</a></p></nav>
+    <p>x-rain, independent analyst. Content CC BY 4.0. Updated <time datetime="2026-12-04">4 Dec 2026</time>. <a href="method.html#cite">Cite this page</a>.</p>
+    <nav aria-label="Data"><p class="data-links">Data: <a href="donnees/registre.json">the prediction register (JSON)</a>, <a href="llms.txt">the map for agents (llms.txt)</a></p></nav>
   </div>
 </footer>
 </body>

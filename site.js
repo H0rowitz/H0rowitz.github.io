@@ -27,16 +27,16 @@
     btn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(src.innerText.trim());
-        btn.textContent = "copié";
+        btn.textContent = "copied";
         btn.dataset.state = "done";
       } catch {
-        btn.textContent = "copie refusée : sélectionner le texte";
+        btn.textContent = "copy blocked: select the text";
       }
-      setTimeout(() => { btn.textContent = "copier"; delete btn.dataset.state; }, 2400);
+      setTimeout(() => { btn.textContent = "copy"; delete btn.dataset.state; }, 2400);
     });
   });
 
-  // Day counter to a deadline. The HTML already says "échéance AAAA-MM-JJ".
+  // Day counter to a deadline. The HTML already says "deadline YYYY-MM-DD".
   const day = 864e5;
   document.querySelectorAll("[data-deadline]").forEach((el) => {
     const end = Date.parse(el.dataset.deadline);
@@ -44,7 +44,7 @@
     const now = new Date();
     const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
     const left = Math.round((end - today) / day);
-    el.textContent = left > 0 ? `J−${left}` : left === 0 ? "échéance aujourd'hui" : "échue, verdict en cours";
+    el.textContent = left > 0 ? `D−${left}` : left === 0 ? "due today" : "past due, verdict pending";
   });
 
   // 404: echo the requested path as text, never as HTML.
@@ -85,7 +85,7 @@
         body = Object.assign(document.createElement("input"), { type: "hidden", name: "body" });
         form.append(body);
       }
-      body.value = `Abonnement à x-rain.\n\nAdresse : ${input.value}\nPage : ${location.pathname}`;
+      body.value = `Subscription to x-rain.\n\nAddress: ${input.value}\nPage: ${location.pathname}`;
       input.removeAttribute("name");
     });
   });

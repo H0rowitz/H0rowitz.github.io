@@ -15,18 +15,25 @@ What is hashed, exactly:
 - ID: the first cell of the entry's row, e.g. "P5".
 - REGISTERED: the registration date, ISO 8601 (YYYY-MM-DD). The markdown
   header states it: 2026-12-02 for every entry except P12, 2026-12-03.
-- PREDICTION, CONDITION, DEADLINE: the cells of the columns "Prédiction",
-  "Condition falsifiable" and "Échéance", verbatim. Each cell is stripped of
+- PREDICTION, CONDITION, DEADLINE: the cells of the columns "Prediction",
+  "Falsifiable condition" and "Deadline", verbatim. Each cell is stripped of
   the spaces that pad it inside the table and nothing else.
 - Separator: U+007C "|", no trailing newline. Encoding: UTF-8.
 - Normalisation: Unicode NFC, and only NFC. Dates inside the cells stay as
-  written in French ("31 déc 2027"), never converted to ISO. Dashes (U+2014,
-  U+2013), guillemets, U+1D49 and every other character are kept as they are;
-  nothing is folded to ASCII.
+  written in English ("31 Dec 2027"), never converted to ISO. Symbols
+  (U+2192, U+2265, U+00D7), straight quotes and every other character are
+  kept as they are; nothing is folded to ASCII.
+
+The register was written in French and translated on 2026-12-04, before any
+deadline. The French original keeps its own columns ("Prédiction",
+"Condition falsifiable", "Échéance") and the same spec; this script reads
+either, so the French hashes published until 2026-12-04 stay checkable:
+
+    python3 verifier.py predictions-wave1.fr.md P5
 
 Equivalent shell check, once the line is in a file written in NFC:
 
-    printf '%s' "$(cat ligne.txt)" | shasum -a 256
+    printf '%s' "$(cat line.txt)" | shasum -a 256
 """
 
 from __future__ import annotations
@@ -38,7 +45,8 @@ import unicodedata
 
 REGISTERED = {"P12": "2026-12-03"}
 DEFAULT_REGISTERED = "2026-12-02"
-COLUMNS = ("Prédiction", "Condition falsifiable", "Échéance")
+COLUMNS = ("Prediction", "Falsifiable condition", "Deadline")
+COLUMNS_FR = ("Prédiction", "Condition falsifiable", "Échéance")
 
 
 def hash_input(entry_id: str, registered: str, prediction: str, condition: str, deadline: str) -> str:
@@ -50,9 +58,11 @@ def digest(text: str) -> str:
 
 
 def read_markdown(path: str) -> dict[str, dict[str, str]]:
-    """Rows of the first table whose header holds the three hashed columns."""
+    """Rows of the first table whose header holds the three hashed columns.
+    French headers are renamed to the English ones."""
     rows: dict[str, dict[str, str]] = {}
     header: list[str] | None = None
+    rename = dict(zip(COLUMNS_FR, COLUMNS))
     with open(path, encoding="utf-8") as fh:
         for line in fh:
             line = line.rstrip("\n")
@@ -62,8 +72,8 @@ def read_markdown(path: str) -> dict[str, dict[str, str]]:
                 continue
             cells = [c.strip(" ") for c in line.strip().strip("|").split("|")]
             if header is None:
-                if all(col in cells for col in COLUMNS):
-                    header = cells
+                if all(col in cells for col in COLUMNS) or all(col in cells for col in COLUMNS_FR):
+                    header = [rename.get(c, c) for c in cells]
                 continue
             if set("".join(cells)) <= set("-: "):
                 continue
@@ -84,12 +94,12 @@ def check_json(path: str) -> int:
     bad = 0
     for e in data["entries"]:
         if e.get("held_out"):
-            print(f"{e['id']} {e['sha256']} scellée, vérifiable à la révélation")
+            print(f"{e['id']} {e['sha256']} sealed, checkable at reveal")
             continue
         got = digest(hash_input(e["id"], e["registered"], e["prediction"], e["condition"], e["deadline_text"]))
         ok = got == e["sha256"]
         bad += not ok
-        print(f"{e['id']} {got} {'ok' if ok else 'DIFFÈRE'}")
+        print(f"{e['id']} {got} {'ok' if ok else 'MISMATCH'}")
     return 1 if bad else 0
 
 
