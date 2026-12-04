@@ -1,4 +1,4 @@
-# x-rain site: design system and pages
+# H0rowitz site: design system and pages
 
 Static HTML plus one stylesheet. No framework, no build step for the pages. `site.js`
 holds the only scripts (theme toggle, copy citation, day counter, 404 path echo,
@@ -134,7 +134,7 @@ the title block under the drawing. The register band stays in the body, as secti
 | MISSED (red) | MISS; EARLY (half miss) and INVALID say so under the word | none yet |
 
 A pending prediction is never NOT MEASURED: that stamp qualifies a measure, and a
-prediction is not scored until its deadline. Counts of x-rain's own ledger carry
+prediction is not scored until its deadline. Counts of H0rowitz's own ledger carry
 their source (`counted (JSON)`, `counted (scripts/metrics.py)`), not a stamp. The
 register stamps are emitted by `tools/register.py` from `status`, `verdict` and
 `held_out`; the hashed cells are untouched.
@@ -196,8 +196,8 @@ Resolved on 2026-12-04:
 
 | Was | Now |
 |---|---|
-| Domain `x-rain.xxx` | `https://h0rowitz.github.io` everywhere, `../tools/register.py` `BASE_URL` included. No custom domain yet. |
-| Contact `contradiction@x-rain.xxx` | A prefilled GitHub issue: `issues/new?title=Contradiction&body=…` (`method.html`), `title=Dead%20link` (`404.html`). |
+| Domain `h0rowitz.xxx` | `https://h0rowitz.github.io` everywhere, `../tools/register.py` `BASE_URL` included. No custom domain yet. |
+| Contact `contradiction@h0rowitz.xxx` | A prefilled GitHub issue: `issues/new?title=Contradiction&body=…` (`method.html`), `title=Dead%20link` (`404.html`). |
 | Subscribe endpoint `/abonnement` | No backend. The form GETs `issues/new` in a new tab with `title=Subscription`; `site.js` writes the address into `body`. Without JS the email field is itself named `body`. The issue is public and the hint says so. |
 | `skillproof.dev` | `https://skillier.ai`, the instrument's real domain (skillproof was a copy). |
 

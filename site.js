@@ -88,7 +88,7 @@
         body = Object.assign(document.createElement("input"), { type: "hidden", name: "body" });
         form.append(body);
       }
-      body.value = `Please add this address to the x-rain list.\n\nAddress: ${input.value}\nPage: ${location.pathname}`;
+      body.value = `Please add this address to the H0rowitz list.\n\nAddress: ${input.value}\nPage: ${location.pathname}`;
       input.removeAttribute("name");
     });
   });
