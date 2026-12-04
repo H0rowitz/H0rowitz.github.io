@@ -1,6 +1,6 @@
 # x-rain
 
-> Desk de mesure de l'économie agentique : qui laisse passer les agents, où ça casse, à quelle vitesse ça change. Méthode publiée, prédictions scorées en public, licence CC BY 4.0.
+> Analyste indépendant qui mesure l'économie agentique : qui laisse passer les agents, où ça casse, à quelle vitesse ça change. Méthode publiée, prédictions scorées en public, licence CC BY 4.0.
 
 Tout le contenu est en français. Les chiffres sont datés ; les dates des données sont en ISO 8601. Citer avec le lien de la page et la date de consultation.
 
@@ -12,7 +12,7 @@ Tout le contenu est en français. Les chiffres sont datés ; les dates des donn�
 - [Votre site ressemble à du Claude](https://h0rowitz.github.io/design-slop.html): essai du 2026-12-04 sur la médiane générée en design, et la classe de référence retenue pour ce site
 - [Le clic coûte 68 000 tokens](https://h0rowitz.github.io/essai.html): essai du 2026-12-04 sur le coût de redécouverte
 - [Prédictions](https://h0rowitz.github.io/predictions.html): registre public, 12 entrées, 0 scorée au 2026-12-04
-- [Méthode](https://h0rowitz.github.io/methode.html): ce qui est mesuré, ce qui ne l'est pas, comment contredire le desk
+- [Méthode](https://h0rowitz.github.io/methode.html): ce qui est mesuré, ce qui ne l'est pas, comment me contredire
 
 ## Données brutes
 

@@ -85,7 +85,7 @@
         body = Object.assign(document.createElement("input"), { type: "hidden", name: "body" });
         form.append(body);
       }
-      body.value = `Abonnement au desk x-rain.\n\nAdresse : ${input.value}\nPage : ${location.pathname}`;
+      body.value = `Abonnement à x-rain.\n\nAdresse : ${input.value}\nPage : ${location.pathname}`;
       input.removeAttribute("name");
     });
   });

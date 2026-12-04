@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>x-rain · direction B · carnet</title>
-<meta name="description" content="Direction B : la peau d'un carnet de laboratoire, quadrillage, marge annotée et tampons de preuve, appliquée à l'accueil et à un extrait d'essai du desk.">
+<title>Direction B, carnet / x-rain</title>
+<meta name="description" content="Direction B : la peau d'un carnet de laboratoire, quadrillage, marge annotée et tampons de preuve, appliquée à l'accueil et à un extrait d'essai.">
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 /* Lab notebook skin. The page is squared paper with a ruled margin; the
    margin column carries the author's later notes in graphite italic.
    Two inks with fixed roles:
-   blue stamp = MESURÉ (the desk ran it), red stamp = NON MESURÉ or rupture.
+   blue stamp = MESURÉ (x-rain ran it), red stamp = NON MESURÉ or rupture.
    The grid is an SVG tile, not a CSS gradient, and stays under 1.2:1 against
    the paper so it never competes with text. */
 :root {
@@ -256,8 +256,8 @@ figcaption .s { display: block; margin-top: var(--s-2); font-size: .875rem; font
 <aside class="label" aria-label="Fiche de direction">
   <div class="page">
     <dl>
-      <div><dt>Direction</dt><dd class="dir">B · Carnet</dd></div>
-      <div><dt>Classe de référence</dt><dd>Carnet de laboratoire : quadrillage, marge, notes datées, tampons de preuve. Un desk de mesure tient un cahier d'expériences avant de tenir un site.</dd></div>
+      <div><dt>Direction</dt><dd class="dir">B : Carnet</dd></div>
+      <div><dt>Classe de référence</dt><dd>Carnet de laboratoire : quadrillage, marge, notes datées, tampons de preuve. Un analyste qui mesure tient un cahier d'expériences avant de tenir un site.</dd></div>
       <div><dt>Tells tués</dt><dd>Fond sombre, ambre, IBM Plex, rails numérotés, cartes, radius, hachures (remplacées par le tampon NON MESURÉ), pilule.</dd></div>
       <div><dt>Ce qui est gardé</dt><dd>Nav en quatre entrées, registre, dernière mesure, instruments, écrits, abonnement. Tous les chiffres.</dd></div>
     </dl>
@@ -266,9 +266,9 @@ figcaption .s { display: block; margin-top: var(--s-2); font-size: .875rem; font
 
 <header class="head page">
   <div class="row">
-    <p class="note">f° 1 · <time datetime="2026-12-04">2026-12-04</time></p>
+    <p class="note">f° 1, <time datetime="2026-12-04">2026-12-04</time></p>
     <div class="brandline">
-      <a class="brand" href="#main" aria-current="page">x-rain<small>desk de mesure de l'économie agentique</small></a>
+      <a class="brand" href="#main" aria-current="page">x-rain<small>analyste indépendant, économie agentique</small></a>
       <nav class="nav" aria-label="Principale">
         <ul>
           <li><a href="../instruments.html">Instruments</a></li>
@@ -295,13 +295,13 @@ figcaption .s { display: block; margin-top: var(--s-2); font-size: .875rem; font
     <div class="row">
       <p class="note">Les ratées seront publiées comme les tenues.</p>
       <div>
-        <div class="entry__h"><h2 id="h-band">Registre</h2><span class="d">relié · état au 2026-12-04</span></div>
+        <div class="entry__h"><h2 id="h-band">Registre</h2><span class="d">relié, état au 2026-12-04</span></div>
         <table class="ledger">
           <caption>Registre des prédictions, folios ouverts</caption>
           <thead><tr><th scope="col">Folio</th><th scope="col">Entrée</th><th scope="col" class="v">Valeur</th></tr></thead>
           <tbody>
             <tr><td class="f"><a href="../predictions.html#P12">P12</a></td><th scope="row">Prochaine échéance<small>Le « 20 % moins cher » de ShopDuck tient-il à la mesure indépendante ?</small></th><td class="v"><time datetime="2027-01-31">2027-01-31</time></td></tr>
-            <tr><td class="f">·</td><th scope="row">Dernier résultat scoré<small>Le premier verdict tombe avec P12.</small></th><td class="v">aucun, encore</td></tr>
+            <tr><td class="f" aria-label="sans objet">s.o.</td><th scope="row">Dernier résultat scoré<small>Le premier verdict tombe avec P12.</small></th><td class="v">aucun, encore</td></tr>
             <tr><td class="f">Σ</td><th scope="row">enregistrées</th><td class="v">12</td></tr>
             <tr><td class="f">Σ</td><th scope="row">scorée</th><td class="v">0</td></tr>
           </tbody>
@@ -316,11 +316,11 @@ figcaption .s { display: block; margin-top: var(--s-2); font-size: .875rem; font
     <div class="row">
       <p class="note">Aucun fichier de run publié pour ce chiffre : la mesure vit dans le README.</p>
       <div>
-        <div class="entry__h"><h2 id="h-finding">Dernière mesure</h2><span class="d">woro · README du <time datetime="2026-11-26">2026-11-26</time> · mur Turnstile de Cloudflare</span></div>
+        <div class="entry__h"><h2 id="h-finding">Dernière mesure</h2><span class="d">woro, README du <time datetime="2026-11-26">2026-11-26</time>, mur Turnstile de Cloudflare</span></div>
         <article class="measure" aria-labelledby="h-claim">
           <div class="top">
             <p class="big" aria-hidden="true">×38</p>
-            <p class="stamp stamp--ok">Mesuré<small>woro · 26.XI.2026</small></p>
+            <p class="stamp stamp--ok">Mesuré<small>woro, 26.XI.2026</small></p>
           </div>
           <p class="claim" id="h-claim"><span class="vh">Trente-huit fois plus de contenu. </span>Même profil de navigateur, même IP, même page : sans fenêtre, le défi rend <span class="num">284</span> caractères. Avec une vraie fenêtre, <span class="num">10 791</span>.</p>
           <p class="src">Le mur ne s'ouvre qu'à un navigateur qui ressemble à un navigateur. Mesure propre, consignée dans le README de woro le 26 nov. 2026.</p>
@@ -331,12 +331,12 @@ figcaption .s { display: block; margin-top: var(--s-2); font-size: .875rem; font
     <div class="row">
       <p class="note">Le mur se ferme à l'étape <b>2</b>. Rien d'autre ne bouge.</p>
       <table class="proc">
-        <caption>Protocole · README woro · 2026-11-26</caption>
+        <caption>Protocole : README woro, 2026-11-26</caption>
         <thead><tr><th scope="col">#</th><th scope="col">Étape</th><th scope="col" class="v">Résultat</th></tr></thead>
         <tbody>
           <tr><td class="i">1</td><td class="s">profil navigateur et IP fixés</td><td class="v">identiques</td></tr>
-          <tr class="rupture"><td class="i">2</td><td class="s">sans fenêtre, défi Turnstile</td><td class="v">284 car. · MUR</td></tr>
-          <tr><td class="i">3</td><td class="s">fenêtre réelle, même défi</td><td class="v">10 791 car. · OK</td></tr>
+          <tr class="rupture"><td class="i">2</td><td class="s">sans fenêtre, défi Turnstile</td><td class="v">284 car. (MUR)</td></tr>
+          <tr><td class="i">3</td><td class="s">fenêtre réelle, même défi</td><td class="v">10 791 car. (OK)</td></tr>
         </tbody>
       </table>
     </div>
@@ -349,15 +349,15 @@ figcaption .s { display: block; margin-top: var(--s-2); font-size: .875rem; font
         <div class="entry__h"><h2 id="h-index">Index</h2><span class="d">instruments et écrits</span></div>
         <div class="sub-h"><h3>Instruments</h3><a href="../instruments.html">Tous les instruments</a></div>
         <ul class="list">
-          <li><span class="n"><a href="../instruments.html#woro">woro</a></span><span class="s">privé · run 2026-11-24</span><span class="d">La flotte qui traverse les funnels.</span></li>
-          <li><span class="n"><a href="../instruments.html#barometre">baromètre</a></span><span class="s">éd. #0 · 2027-01</span><span class="d">L'index mensuel de parité machine.</span></li>
-          <li><span class="n"><a href="../instruments.html#mnema">mnema</a></span><span class="s">en prod · 4 934 nœuds</span><span class="d">La mémoire à warrants.</span></li>
+          <li><span class="n"><a href="../instruments.html#woro">woro</a></span><span class="s">privé, run 2026-11-24</span><span class="d">La flotte qui traverse les funnels.</span></li>
+          <li><span class="n"><a href="../instruments.html#barometre">baromètre</a></span><span class="s">éd. #0, 2027-01</span><span class="d">L'index mensuel de parité machine.</span></li>
+          <li><span class="n"><a href="../instruments.html#mnema">mnema</a></span><span class="s">en prod, 4 934 nœuds</span><span class="d">La mémoire à warrants.</span></li>
           <li><span class="n"><a href="../instruments.html#skillproof">skillproof</a></span><span class="s">en pause</span><span class="d">Les skills testés à la main.</span></li>
         </ul>
         <div class="sub-h"><h3>Écrits</h3><a href="../ecrits.html">Tous les écrits</a></div>
         <ol class="list">
-          <li><time class="date" datetime="2026-12-04">2026-12-04</time><span class="s">essai · 5 min</span><a class="t" href="#essai">Le clic coûte 68 000 tokens</a><span class="d">Un agent qui clique repaie à chaque visite ce qu'un script paie une fois.</span></li>
-          <li class="planned"><time class="date" datetime="2027-01">2027-01</time><span class="s">run · à paraître</span><span class="t">Le benchmark des quatre assistants d'achat</span><span class="d">Le « 20 % moins cher » de ShopDuck, vérifié sur 20 produits identiques. Tranche P12.</span></li>
+          <li><time class="date" datetime="2026-12-04">2026-12-04</time><span class="s">essai, 5 min</span><a class="t" href="#essai">Le clic coûte 68 000 tokens</a><span class="d">Un agent qui clique repaie à chaque visite ce qu'un script paie une fois.</span></li>
+          <li class="planned"><time class="date" datetime="2027-01">2027-01</time><span class="s">run, à paraître</span><span class="t">Le benchmark des quatre assistants d'achat</span><span class="d">Le « 20 % moins cher » de ShopDuck, vérifié sur 20 produits identiques. Tranche P12.</span></li>
         </ol>
       </div>
     </div>
@@ -385,14 +385,14 @@ figcaption .s { display: block; margin-top: var(--s-2); font-size: .875rem; font
 
   <div class="row">
     <span class="note" aria-hidden="true"></span>
-    <p class="folio" role="separator" aria-label="Fin de l'accueil, début de l'extrait d'essai"><span>f° 2 · extrait d'essai</span><span>x-rain · Écrits</span></p>
+    <p class="folio" role="separator" aria-label="Fin de l'accueil, début de l'extrait d'essai"><span>f° 2, extrait d'essai</span><span>x-rain, Écrits</span></p>
   </div>
 
   <article class="essay" id="essai" aria-labelledby="h-essay">
     <header class="row entry">
       <p class="note">Chiffres de Reduck : les leurs, pas rejoués.</p>
       <div>
-        <p class="kick"><a href="../ecrits.html">Écrits</a> · essai · doctrine · <time datetime="2026-12-04">2026-12-04</time></p>
+        <p class="kick"><a href="../ecrits.html">Écrits</a>, essai, doctrine, <time datetime="2026-12-04">2026-12-04</time></p>
         <h1 id="h-essay">Le clic coûte 68 000 tokens</h1>
         <p class="spec">
           <span>protocole <b>Turnstile</b></span>
@@ -419,17 +419,17 @@ figcaption .s { display: block; margin-top: var(--s-2); font-size: .875rem; font
       <figure aria-labelledby="fig1-cap">
         <div class="plot">
           <div class="panel">
-            <h3>A · Tokens pour une recherche LinkedIn</h3>
-            <p class="stamp stamp--no">Non mesuré<small>auto-déclaré · Reduck</small></p>
+            <h3>A : tokens pour une recherche LinkedIn</h3>
+            <p class="stamp stamp--no">Non mesuré<small>auto-déclaré, Reduck</small></p>
             <div class="bars">
               <div class="bar"><span class="lb"><span>agent qui navigue</span><span class="v">68 400</span></span><span class="tr"><span class="bf bf--third" style="--w:100%"></span></span></div>
               <div class="bar"><span class="lb"><span>agent qui exécute un script</span><span class="v">9 800</span></span><span class="tr"><span class="bf bf--third" style="--w:14.3%"></span></span></div>
             </div>
-            <p class="n">≈ 7 pour 1, non vérifié par le desk</p>
+            <p class="n">≈ 7 pour 1, non vérifié ici</p>
           </div>
           <div class="panel">
-            <h3>B · Texte rendu par le défi Turnstile</h3>
-            <p class="stamp stamp--ok">Mesuré<small>woro · 26.XI.2026</small></p>
+            <h3>B : texte rendu par le défi Turnstile</h3>
+            <p class="stamp stamp--ok">Mesuré<small>woro, 26.XI.2026</small></p>
             <div class="bars">
               <div class="bar"><span class="lb"><span>sans fenêtre</span><span class="v">284</span></span><span class="tr"><span class="bf" style="--w:2.6%"></span></span></div>
               <div class="bar"><span class="lb"><span>fenêtre réelle</span><span class="v">10 791</span></span><span class="tr"><span class="bf" style="--w:100%"></span></span></div>
@@ -437,8 +437,8 @@ figcaption .s { display: block; margin-top: var(--s-2); font-size: .875rem; font
             <p class="n">×38 pour le même clic</p>
           </div>
         </div>
-        <figcaption id="fig1-cap"><b>Deux écarts, deux statuts de preuve.</b> A en tokens, B en caractères. Barre pleine à l'encre : mesure du desk. Barre creuse au rouge : chiffre tiers que je n'ai pas rejoué.
-          <span class="s">Sources : reduck.ai, page d'accueil, consultée le 2026-12-04 · woro, README (dépôt privé, sur demande) du 2026-11-26, profil et IP identiques.</span>
+        <figcaption id="fig1-cap"><b>Deux écarts, deux statuts de preuve.</b> A en tokens, B en caractères. Barre pleine à l'encre : mesure faite ici. Barre creuse au rouge : chiffre tiers que je n'ai pas rejoué.
+          <span class="s">Sources : reduck.ai, page d'accueil, consultée le 2026-12-04 ; woro, README (dépôt privé, sur demande) du 2026-11-26, profil et IP identiques.</span>
         </figcaption>
       </figure>
     </div>
@@ -473,7 +473,7 @@ figcaption .s { display: block; margin-top: var(--s-2); font-size: .875rem; font
     <div class="foot">
       <div class="cols">
         <div>
-          <p>x-rain · desk de mesure de l'économie agentique · contenu CC BY 4.0</p>
+          <p>x-rain, analyste indépendant. Contenu CC BY 4.0.</p>
           <p>Mis à jour le 4 déc. 2026. Méthode publiée, prédictions scorées en public.</p>
         </div>
         <nav aria-label="Couche machine"><ul>

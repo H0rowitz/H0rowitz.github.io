@@ -93,7 +93,7 @@ fusion. What changed against the terminal version:
 **Hero (the sheet).** The home opens as a drawing sheet (`.planche`) framed in a 2px
 rule. The serif title and the position line hold the left of the field, so the title
 stays the first thing read; the right of the field carries fig. 0, the mark dimensioned
-in grid units (overall 12, pitch 4, chain 5 · 2 · 5, the drop of 1 in red = the
+in grid units (overall 12, pitch 4, chain 5, 2, 5, the drop of 1 in red = the
 rupture). The title block (`.cartouche-titre`) docks in the lower right corner against
 the frame, as on a real plate: désignation x-rain, objet « Je mesure l'économie
 agentique », établi par, date, planche XR-01, échelle 1:1. The title block (kicker,
@@ -114,8 +114,8 @@ the title block under the drawing. The register band stays in the body, as secti
 | RATÉE (red) | MISS; EARLY (half miss) and INVALID say so under the word | none yet |
 
 A pending prediction is never NON MESURÉ: that stamp qualifies a measure, and a
-prediction is not scored until its deadline. Counts of the desk's own ledger carry
-their source (`compté · JSON`, `compté · scripts/metrics.py`), not a stamp. The
+prediction is not scored until its deadline. Counts of x-rain's own ledger carry
+their source (`compté (JSON)`, `compté (scripts/metrics.py)`), not a stamp. The
 register stamps are emitted by `outils/registre.py` from `status`, `verdict` and
 `held_out`; the hashed cells are untouched.
 
@@ -192,13 +192,13 @@ lists every marker; delete each marker with its edit. `README` link below means
 
 | File | Today | After publication |
 |---|---|---|
-| `instruments.html` status chip | `dépôt privé, ouverture prévue` | `OSS · <licence>` |
+| `instruments.html` status chip | `dépôt privé, ouverture prévue` | `OSS, <licence>` |
 | `instruments.html` links | `Dépôt et README : sur demande` | `<a href="https://github.com/H0rowitz/woro">Dépôt</a>` and `<a href="README link">README : mesures Turnstile</a>` |
 | `instruments.html` JSON-LD (no marker) | `"license": "proprietary"` | `"codeRepository": "https://github.com/H0rowitz/woro", "license": "<licence URL>"` |
 | `index.html` finding action | `<a href="essai.html#protocole">Le protocole</a>` | `<a href="README link">Le protocole (README woro)</a>` |
-| `index.html` woro row | `privé (ouverture prévue) · run …` | `OSS · run …` |
+| `index.html` woro row | `privé (ouverture prévue), run …` | `OSS, run …` |
 | `essai.html` figure source | `woro, README (dépôt privé, sur demande)` | `<a href="README link">woro, README</a>` |
-| `essai.html` protocol head | `<span>README woro, … · dépôt privé, sur demande</span>` | `<a href="README link">README woro, <time …>2026-11-26</time></a>` |
+| `essai.html` protocol head | `<span>README woro, … ; dépôt privé, sur demande</span>` | `<a href="README link">README woro, <time …>2026-11-26</time></a>` |
 | `essai.html` sources list | `woro, README (dépôt privé, sur demande)` | `<a href="README link">woro, README</a>` |
 | `essai.html` JSON-LD citation (no marker) | no `url` | add `"url": "README link"` |
 | `methode.html` reproducibility | `seeds et scripts dans le dépôt à ouvrir` | `Seeds et scripts publiés, run hashé, traces conservées.` |

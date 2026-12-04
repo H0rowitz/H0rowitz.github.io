@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le clic coûte 68 000 tokens · x-rain</title>
+<title>Le clic coûte 68 000 tokens / x-rain</title>
 <meta name="description" content="Le coût de redécouverte : ce qu'un agent paie à chaque visite pour comprendre un site qu'il a déjà compris. Pourquoi une mesure répétée exige un script.">
 <link rel="canonical" href="https://h0rowitz.github.io/essai.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -63,7 +63,7 @@
 <article class="essay" aria-labelledby="h-essay">
 
   <header class="essay-head">
-    <p class="kicker"><a href="ecrits.html">Écrits</a> · essai · doctrine · <time datetime="2026-12-04">4 déc. 2026</time></p>
+    <p class="kicker"><a href="ecrits.html">Écrits</a>, essai, doctrine, <time datetime="2026-12-04">4 déc. 2026</time></p>
     <h1 class="title" id="h-essay">Le clic coûte 68 000 tokens</h1>
     <p class="spec">
       <a href="#protocole">protocole <b>Turnstile</b></a>
@@ -83,11 +83,11 @@
     <p>Ma mesure à moi porte sur autre chose : le passage des murs anti-robot. Même profil de navigateur, même adresse IP, même page Cloudflare. En mode sans fenêtre, le défi Turnstile rend 284 caractères de texte. Avec une vraie fenêtre, 10 791. Trente-huit fois plus de contenu pour le même clic, parce que le mur ne s'ouvre qu'à un navigateur qui ressemble à un navigateur.</p>
 
     <figure class="fig" aria-labelledby="fig1-cap">
-      <p class="fig-k"><span>Fig. 1 · deux écarts, deux statuts de preuve</span><span>échelles séparées</span></p>
+      <p class="fig-k"><span>Fig. 1 : deux écarts, deux statuts de preuve</span><span>échelles séparées</span></p>
       <div class="fig-panels">
         <div>
           <div class="panel-h">
-            <h3>A · Tokens pour une recherche LinkedIn<span>chiffres de Reduck, en tokens</span></h3>
+            <h3>A : tokens pour une recherche LinkedIn<span>chiffres de Reduck, en tokens</span></h3>
             <span class="tampon tampon--non tampon--sm">Non mesuré<small>auto-déclaré</small></span>
           </div>
           <svg class="dw" viewBox="0 0 320 124" role="img" aria-label="Non mesuré, chiffres annoncés par Reduck. Agent qui navigue : 68 400 tokens. Agent qui exécute un script : 9 800 tokens. Environ 7 pour 1.">
@@ -98,12 +98,12 @@
               <text x="16" y="70" font-size="13">agent qui exécute un script</text>
               <rect class="hidden" x="10" y="78" width="43" height="14"/>
               <text class="mono" x="310" y="70" font-size="13" text-anchor="end"><tspan class="grp">9 800</tspan></text>
-              <text class="g" x="62" y="90" font-size="12">≈ 7 pour 1, non vérifié par le desk</text>
+              <text class="g" x="62" y="90" font-size="12">≈ 7 pour 1, non vérifié ici</text>
             </svg>
         </div>
         <div>
           <div class="panel-h">
-            <h3>B · Texte rendu par le défi Turnstile<span>mesure propre, en caractères</span></h3>
+            <h3>B : texte rendu par le défi Turnstile<span>mesure propre, en caractères</span></h3>
             <span class="tampon tampon--mesure tampon--sm">Mesuré<small>woro</small></span>
           </div>
           <svg class="dw" viewBox="0 0 320 124" role="img" aria-label="Mesuré. Sans fenêtre, le mur : 284 caractères, rupture. Avec fenêtre, le contenu : 10 791 caractères. 38 fois plus.">
@@ -120,8 +120,8 @@
         </div>
       </div>
       <div class="read">
-        <figcaption id="fig1-cap" class="howto"><b>Comment lire :</b> A en tokens, B en caractères. Chaque panneau a sa propre échelle : ne mettez pas une barre de A face à une barre de B. Barre pleine : mesurée par le desk. Contour en pointillé : chiffre tiers annoncé par Reduck, que je n'ai pas rejoué. En B, <span class="r">la barre rouge est celle qui casse</span> : sans fenêtre, le navigateur bute sur le mur.
-          <span class="src-line">Sources : reduck.ai, page d'accueil, consultée le <time datetime="2026-12-04">2026-12-04</time> · woro, README (dépôt privé, sur demande)<!-- PLACEHOLDER:woro-public --> du <time datetime="2026-11-26">2026-11-26</time>, profil et IP identiques.</span>
+        <figcaption id="fig1-cap" class="howto"><b>Comment lire :</b> A en tokens, B en caractères. Chaque panneau a sa propre échelle : ne mettez pas une barre de A face à une barre de B. Barre pleine : mesurée ici. Contour en pointillé : chiffre tiers annoncé par Reduck, que je n'ai pas rejoué. En B, <span class="r">la barre rouge est celle qui casse</span> : sans fenêtre, le navigateur bute sur le mur.
+          <span class="src-line">Sources : reduck.ai, page d'accueil, consultée le <time datetime="2026-12-04">2026-12-04</time> ; woro, README (dépôt privé, sur demande)<!-- PLACEHOLDER:woro-public --> du <time datetime="2026-11-26">2026-11-26</time>, profil et IP identiques.</span>
         </figcaption>
       </div>
     </figure>
@@ -159,11 +159,11 @@
 
   <section class="run-link" id="protocole" aria-labelledby="h-proto">
     <div class="run-link__head">
-      <h2 class="kicker" id="h-proto">Protocole · mesure Turnstile</h2>
-      <span>README woro, <time datetime="2026-11-26">2026-11-26</time> · dépôt privé, sur demande</span><!-- PLACEHOLDER:woro-public -->
+      <h2 class="kicker" id="h-proto">Protocole de la mesure Turnstile</h2>
+      <span>README woro, <time datetime="2026-11-26">2026-11-26</time> ; dépôt privé, sur demande</span><!-- PLACEHOLDER:woro-public -->
     </div>
     <figure class="drawing" aria-labelledby="fig2-cap">
-      <p class="fig-k"><span>Fig. 2 · le schéma du mur</span><span>à l'échelle</span></p>
+      <p class="fig-k"><span>Fig. 2 : le schéma du mur</span><span>à l'échelle</span></p>
       <div class="frame">
         <!-- Read left to right as a sentence: what is held constant, the
              one thing that changes (the window), the control, what got
@@ -216,7 +216,7 @@
           <text class="head" x="10" y="16" font-size="13">ce qui ne change pas</text>
           <rect class="box" x="10" y="24" width="320" height="60"/>
           <text x="170" y="50" font-size="16" font-weight="600" text-anchor="middle">navigateur identique</text>
-          <text class="g" x="170" y="72" font-size="12.5" text-anchor="middle">même profil · même adresse IP · même page</text>
+          <text class="g" x="170" y="72" font-size="12.5" text-anchor="middle">même profil, même adresse IP, même page</text>
 
           <text x="206" y="112" font-size="13" text-anchor="middle">contrôle anti-robot (Cloudflare)</text>
           <line class="wall" x1="206" y1="120" x2="206" y2="226"/>
@@ -261,8 +261,8 @@
       <thead><tr><th scope="col">#</th><th scope="col">Étape</th><th scope="col" class="v">Résultat</th></tr></thead>
       <tbody>
         <tr><td class="i">1</td><td class="step">profil navigateur et IP fixés</td><td class="v ok">identiques</td></tr>
-        <tr class="rupture"><td class="i">2</td><td class="step">sans fenêtre → défi Turnstile</td><td class="v ko">284 car. · MUR</td></tr>
-        <tr><td class="i">3</td><td class="step">fenêtre réelle → même défi</td><td class="v ok"><span class="grp">10 791</span> car. · OK</td></tr>
+        <tr class="rupture"><td class="i">2</td><td class="step">sans fenêtre → défi Turnstile</td><td class="v ko">284 car., MUR</td></tr>
+        <tr><td class="i">3</td><td class="step">fenêtre réelle → même défi</td><td class="v ok"><span class="grp">10 791</span> car., OK</td></tr>
       </tbody>
     </table>
   </section>
@@ -280,7 +280,7 @@
 
   <nav class="pager" aria-label="Essais">
     <a href="design-slop.html"><span class="dir">← Précédent</span><span class="t">Votre site ressemble à du Claude</span></a>
-    <span class="off next" aria-disabled="true"><span class="dir">Suivant →</span><span class="t">La zone est card-first · à paraître <time datetime="2027-04">2027-04</time></span></span>
+    <span class="off next" aria-disabled="true"><span class="dir">Suivant →</span><span class="t">La zone est card-first, à paraître <time datetime="2027-04">2027-04</time></span></span>
   </nav>
 
   <section class="subscribe mt-6" aria-labelledby="h-sub">
@@ -292,7 +292,7 @@
         <label for="email-essai">Adresse électronique</label>
         <input id="email-essai" name="body" type="email" required autocomplete="email" inputmode="email" placeholder="nom@domaine.fr" aria-describedby="email-essai-hint">
         <button class="btn" type="submit">S'abonner</button>
-        <p class="hint" id="email-essai-hint">L'abonnement passe par une issue GitHub, ouverte dans un nouvel onglet et publique, adresse comprise ; le courriel arrive quand le desk en aura un.</p>
+        <p class="hint" id="email-essai-hint">L'abonnement passe par une issue GitHub, ouverte dans un nouvel onglet et publique, adresse comprise ; le courriel arrive quand j'en aurai un.</p>
         <p class="error" id="email-essai-err">Adresse incomplète : il manque le @ ou le domaine.</p>
       </div>
     </form>
@@ -305,15 +305,8 @@
 
 <footer class="site-foot">
   <div class="wrap">
-    <div>
-      <p>x-rain · desk de mesure de l'économie agentique · contenu CC BY 4.0</p>
-      <p>Publié le <time datetime="2026-12-04">4 déc. 2026</time>.</p>
-    </div>
-    <nav aria-label="Couche machine"><ul class="machine">
-      <li><a href="llms.txt">llms.txt</a></li>
-      <li><a href="donnees/runs/fatou-2026-11-24/results.jsonl">run fatou (JSONL)</a></li>
-      <li><a href="donnees/registre.json">registre.json</a></li>
-    </ul></nav>
+    <p>x-rain, analyste indépendant. Contenu CC BY 4.0. Publié le <time datetime="2026-12-04">4 déc. 2026</time>. <a href="methode.html#citer">Citer cette page</a>.</p>
+    <nav aria-label="Données"><p class="data-links">Données : <a href="donnees/registre.json">le registre des prédictions (JSON)</a>, <a href="donnees/runs/fatou-2026-11-24/results.jsonl">le run fatou, données brutes</a>, <a href="llms.txt">la carte pour les agents (llms.txt)</a></p></nav>
   </div>
 </footer>
 </body>

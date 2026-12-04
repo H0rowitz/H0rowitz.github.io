@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Méthode · x-rain</title>
+<title>Méthode / x-rain</title>
 <meta name="description" content="Comment me contredire, ce que je mesure, ce que je ne mesure pas, et les règles du registre des prédictions.">
 <link rel="canonical" href="https://h0rowitz.github.io/methode.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -53,7 +53,7 @@
 <main id="main" class="wrap">
 
   <header class="page-head">
-    <p class="kicker">Méthode · version du <time datetime="2026-12-04">4 déc. 2026</time></p>
+    <p class="kicker">Méthode, version du <time datetime="2026-12-04">4 déc. 2026</time></p>
     <h1 class="title visually-hidden">Méthode</h1>
   </header>
 
@@ -132,14 +132,21 @@
 
   <section class="block" id="registre" aria-labelledby="h-reg">
     <h2 class="rail" id="h-reg"><b>04</b>Règles du registre</h2>
-    <dl class="rules">
-      <div><dt>1 · Falsifiable</dt><dd>Pas de prédiction sans condition qui puisse la tuer. Une prédiction inviolable est une opinion, et une opinion n'a pas de ligne ici.</dd></div>
-      <div><dt>2 · EARLY = demi-miss</dt><dd>La direction sans le timing n'est pas un track record.</dd></div>
-      <div><dt>3 · Échéances fixes</dt><dd>Les échéances ne bougent jamais après enregistrement.</dd></div>
-      <div><dt>4 · Public</dt><dd>Le registre est public dès la première vague publiée.</dd></div>
-      <div><dt>5 · Set scellé</dt><dd>Environ 30 % des prédictions sont écrites, hashées, et révélées à l'échéance seulement. Le score public se mesure aussi sur ce que personne n'a vu : c'est la défense contre l'optimisation contre soi-même. Ce qui est haché et comment le vérifier : <a href="predictions.html#hash">spec du hash</a>.</dd></div>
-      <div><dt>6 · Réflexivité</dt><dd>Chaque entrée porte un flag <code>none</code>, <code>weak</code> ou <code>strong</code>. Les <code>strong</code> sont scorées deux fois, brute et ajustée. Une prédiction qui déplace le monde mesure l'influence, pas la prescience : c'est un résultat, pas un contaminant.</dd></div>
+    <div class="stack">
+    <dl class="rules rules--num">
+      <div><dt><span class="rules__n">1</span><b>Falsifiable</b></dt><dd>Pas de prédiction sans condition qui puisse la tuer. Une prédiction inviolable est une opinion, et une opinion n'a pas de ligne ici.</dd></div>
+      <div><dt><span class="rules__n">2</span><b>EARLY = demi-miss</b></dt><dd>La direction sans le timing n'est pas un track record.</dd></div>
+      <div><dt><span class="rules__n">3</span><b>Échéances fixes</b></dt><dd>Les échéances ne bougent jamais après enregistrement.</dd></div>
+      <div><dt><span class="rules__n">4</span><b>Public</b></dt><dd>Le registre est public dès la première vague publiée.</dd></div>
+      <div><dt><span class="rules__n">5</span><b>Set scellé</b></dt><dd>Environ 30 % des prédictions sont écrites, hashées, et révélées à l'échéance seulement. Le score public se mesure aussi sur ce que personne n'a vu : c'est la défense contre l'optimisation contre soi-même. Ce qui est haché et comment le vérifier : <a href="#verifier-hash">ci-dessous</a>.</dd></div>
+      <div><dt><span class="rules__n">6</span><b>Réflexivité</b></dt><dd>Chaque entrée porte un flag <code>none</code>, <code>weak</code> ou <code>strong</code>. Les <code>strong</code> sont scorées deux fois, brute et ajustée. Une prédiction qui déplace le monde mesure l'influence, pas la prescience : c'est un résultat, pas un contaminant.</dd></div>
     </dl>
+    <div class="prose" id="verifier-hash">
+      <h3 class="h3">Vérifier un hash</h3>
+      <p><b>Ce qui est haché.</b> Pour chaque entrée, publique ou scellée : <code>ID|AAAA-MM-JJ|prédiction|condition|échéance</code>. Les trois derniers champs sont les cellules du registre source, mot pour mot, sans les espaces de bordure. La date d'enregistrement est en ISO 8601 ; les dates dans les cellules restent écrites en français. Normalisation Unicode NFC et rien d'autre : tirets, guillemets et exposants sont conservés tels quels. UTF-8, séparateur <code>|</code>, sans saut de ligne final, sha256 en hexadécimal.</p>
+      <p><b>Vérifier.</b> <code>python3 verifier.py registre.json</code> recalcule les neuf entrées publiques avec le <a href="donnees/verifier.py">script de vérification</a> (Python 3, bibliothèque standard) et le <a href="donnees/registre.json">registre au format JSON</a>. À la révélation, <code>python3 verifier.py predictions-wave1.md P5</code> recalcule une scellée depuis le registre source.</p>
+    </div>
+    </div>
   </section>
 
   <section class="block" id="citer" aria-labelledby="h-cite">
@@ -157,15 +164,8 @@
 
 <footer class="site-foot">
   <div class="wrap">
-    <div>
-      <p>x-rain · desk de mesure de l'économie agentique · contenu CC BY 4.0</p>
-      <p>Mis à jour le <time datetime="2026-12-04">4 déc. 2026</time>.</p>
-    </div>
-    <nav aria-label="Couche machine"><ul class="machine">
-      <li><a href="llms.txt">llms.txt</a></li>
-      <li><a href="donnees/registre.json">registre.json</a></li>
-      <li><a href="methode.html#citer">citer</a></li>
-    </ul></nav>
+    <p>x-rain, analyste indépendant. Contenu CC BY 4.0. Mis à jour le <time datetime="2026-12-04">4 déc. 2026</time>. <a href="methode.html#citer">Citer cette page</a>.</p>
+    <nav aria-label="Données"><p class="data-links">Données : <a href="donnees/registre.json">le registre des prédictions (JSON)</a>, <a href="llms.txt">la carte pour les agents (llms.txt)</a></p></nav>
   </div>
 </footer>
 </body>
