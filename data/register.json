@@ -29,7 +29,7 @@
     "input": "ID|REGISTERED|PREDICTION|CONDITION|DEADLINE",
     "fields": "cells Prediction, Falsifiable condition and Deadline of predictions-wave1.md, verbatim, without the padding spaces; REGISTERED in ISO 8601",
     "normalization": "Unicode NFC only; dates inside the cells as written in English (31 Dec 2027), symbols and quotes unchanged; UTF-8, no trailing newline",
-    "verifier": "https://h0rowitz.github.io/donnees/verifier.py"
+    "verifier": "https://h0rowitz.github.io/data/verifier.py"
   },
   "rules_url": "https://h0rowitz.github.io/method.html#register",
   "translation": {

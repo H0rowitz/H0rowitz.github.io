@@ -8,13 +8,13 @@
 <link rel="canonical" href="https://h0rowitz.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
-<link rel="alternate" type="application/json" href="donnees/registre.json" title="Prediction register (JSON)">
+<link rel="alternate" type="application/json" href="data/register.json" title="Prediction register (JSON)">
 <meta name="color-scheme" content="light dark">
 <script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=B612+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
-<link rel="stylesheet" href="styles.css?v=c88e68eb">
+<link rel="stylesheet" href="styles.css?v=85909038">
 <script src="site.js?v=25654822" defer></script>
 <script type="application/ld+json">
 {
@@ -64,13 +64,13 @@
 
 <main id="main" class="wrap">
 
-  <section class="planche" aria-labelledby="h-hero">
-    <div class="planche__titre">
+  <section class="sheet" aria-labelledby="h-hero">
+    <div class="sheet__title">
       <h1 id="h-hero">I measure the agentic economy.</h1>
       <p class="lead">Who lets agents through, where it breaks, how fast it changes. <b>No portrait: the register stands in for a bio.</b></p>
-      <p class="planche__liens"><a href="#h-finding">The latest measurement</a><a href="predictions.html">The register</a></p>
+      <p class="sheet__links"><a href="#h-finding">The latest measurement</a><a href="predictions.html">The register</a></p>
     </div>
-    <figure class="planche__champ" aria-label="Figure 0: the x-rain mark, dimensioned">
+    <figure class="sheet__field" aria-label="Figure 0: the x-rain mark, dimensioned">
       <p class="fig-k" aria-hidden="true"><span>Fig. 0</span><span>dimensioned</span></p>
       <svg class="dw" viewBox="0 14 240 287" role="img" aria-label="The x-rain mark drawn and dimensioned in units of a 16 grid. Two solid rows of 12, at a pitch of 4. The third breaks: 5, a gap of 2, then a heel of 5 dropped by one unit. That offset is the break.">
             <!-- 1 unit = 12 px; x = 12u, y = 22 + 12u. -->
@@ -116,9 +116,9 @@
             <text class="g" x="24" y="297" font-size="12">dimensions in units, grid of 16</text>
           </svg>
     </figure>
-    <dl class="cartouche-titre" aria-label="Title block of the sheet">
-      <div class="dessin"><dt class="visually-hidden">Drawing</dt><dd>The mark</dd></div>
-      <div class="auteur"><dt class="visually-hidden">Author</dt><dd>x-rain</dd></div>
+    <dl class="sheet__title-block" aria-label="Title block of the sheet">
+      <div class="drawing-cell"><dt class="visually-hidden">Drawing</dt><dd>The mark</dd></div>
+      <div class="author-cell"><dt class="visually-hidden">Author</dt><dd>x-rain</dd></div>
       <div><dt>Date</dt><dd><time datetime="2026-12-04">4 Dec 2026</time></dd></div>
       <div><dt>Unit</dt><dd>1 square = 1/16</dd></div>
     </dl>
@@ -127,18 +127,18 @@
   <section class="block" aria-labelledby="h-band">
     <h2 class="rail" id="h-band"><b>01</b>Register</h2>
     <div>
-      <table class="carac">
+      <table class="characteristics">
         <caption class="visually-hidden">State of the prediction register: next deadline, latest verdict, counts</caption>
         <thead><tr><th scope="col">Characteristic</th><th scope="col">State</th><th scope="col" class="v">Value</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><a class="ref" href="predictions.html#P12">P12</a>, next deadline<small>Does ShopDuck’s “20% cheaper” hold under independent measurement?</small></th><td class="ev"><span class="tampon tampon--attente tampon--sm">Pending</span></td><td class="v"><time datetime="2027-01-31">2027-01-31</time><small data-deadline="2027-01-31">deadline</small></td></tr>
+          <tr><th scope="row"><a class="ref" href="predictions.html#P12">P12</a>, next deadline<small>Does ShopDuck’s “20% cheaper” hold under independent measurement?</small></th><td class="ev"><span class="stamp stamp--pending stamp--sm">Pending</span></td><td class="v"><time datetime="2027-01-31">2027-01-31</time><small data-deadline="2027-01-31">deadline</small></td></tr>
           <tr><th scope="row">Latest scored result<small>The first verdict lands with P12. Misses will be published like hits.</small></th><td class="ev"><span class="src-tag">none</span></td><td class="v" aria-label="no verdict">—</td></tr>
           <tr><th scope="row">Predictions registered</th><td class="ev"><span class="src-tag">counted</span></td><td class="v">12</td></tr>
           <tr><th scope="row">Scored</th><td class="ev"><span class="src-tag">counted</span></td><td class="v">0</td></tr>
-          <tr><th scope="row">Sealed</th><td class="ev"><span class="tampon tampon--scellee tampon--sm">Sealed</span></td><td class="v">3</td></tr>
+          <tr><th scope="row">Sealed</th><td class="ev"><span class="stamp stamp--sealed stamp--sm">Sealed</span></td><td class="v">3</td></tr>
         </tbody>
       </table>
-      <p class="after"><a href="predictions.html">The register</a><a href="donnees/registre.json">JSON</a></p>
+      <p class="after"><a href="predictions.html">The register</a><a href="data/register.json">JSON</a></p>
     </div>
   </section>
 
@@ -148,7 +148,7 @@
       <p class="kicker"><b>woro</b>, my measuring tool, README of <time datetime="2026-11-26">26 Nov 2026</time>, Cloudflare Turnstile wall</p>
       <div class="measure-top mt-3">
         <div class="ratio-block">
-          <p class="tampon tampon--mesure">Measured<small>woro, 2026-11-26</small></p>
+          <p class="stamp stamp--measured">Measured<small>woro, 2026-11-26</small></p>
           <p class="ratio" aria-hidden="true">×38</p>
           <span class="ratio-u" aria-hidden="true">times more readable text</span>
         </div>
@@ -242,7 +242,7 @@
             <text x="271" y="306" font-size="13.5" text-anchor="middle"><tspan class="mono grp" font-weight="700">10<tspan class="sep">,</tspan>791</tspan> characters</text>
             <text class="g" x="10" y="336" font-size="13">Both bars are on the same scale.</text>
           </svg>
-          <dl class="cartouche">
+          <dl class="title-block">
             <div class="title-cell"><dt>Designation</dt><dd>Cloudflare’s bot wall</dd></div>
             <div class="ratio-cell"><dt>Ratio</dt><dd><b>×38</b> = 38 times more readable content</dd></div>
             <div><dt>Source</dt><dd>README woro</dd></div>
@@ -278,18 +278,18 @@
           <a href="writing.html">All writing</a>
         </div>
         <ol class="entries" role="list">
-          <li class="entry" data-type="essai" data-state="published">
+          <li class="entry" data-type="essay" data-state="published">
             <time datetime="2026-12-04">2026-12-04</time>
-            <span class="chip chip--essai">essay</span>
+            <span class="chip chip--essay">essay</span>
             <div class="entry__body">
               <p class="entry__title"><a href="design-slop.html">Your site looks like Claude</a></p>
               <p class="entry__hook">A generated site is the most probable sample of a distribution.</p>
             </div>
             <span class="entry__time">4 min</span>
           </li>
-          <li class="entry" data-type="essai" data-state="published">
+          <li class="entry" data-type="essay" data-state="published">
             <time datetime="2026-12-04">2026-12-04</time>
-            <span class="chip chip--essai">essay</span>
+            <span class="chip chip--essay">essay</span>
             <div class="entry__body">
               <p class="entry__title"><a href="essay.html">A click costs 68,000 tokens</a></p>
               <p class="entry__hook">An agent that clicks pays again on every visit what a script pays once.</p>
@@ -333,7 +333,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <p>x-rain, independent analyst. Content CC BY 4.0. Updated <time datetime="2026-12-04">4 Dec 2026</time>. <a href="method.html#cite">Cite this page</a>.</p>
-    <nav aria-label="Data"><p class="data-links">Data: <a href="donnees/registre.json">the prediction register (JSON)</a>, <a href="llms.txt">the map for agents (llms.txt)</a></p></nav>
+    <nav aria-label="Data"><p class="data-links">Data: <a href="data/register.json">the prediction register (JSON)</a>, <a href="llms.txt">the map for agents (llms.txt)</a></p></nav>
   </div>
 </footer>
 </body>

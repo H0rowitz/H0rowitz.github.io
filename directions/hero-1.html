@@ -49,7 +49,7 @@
 
   --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem;
   --s-6: 2rem; --s-7: 3rem; --s-8: 5rem;
-  --desig: 11rem;
+  --designation: 11rem;
   --page: 64rem;
   --gutter: 1rem;
   --dur: 120ms;
@@ -102,15 +102,15 @@ a:active { color: var(--grey); }
 
 /* Catalogue grid: designation column, hairline, content. */
 .item { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--hair); padding-top: var(--s-3); margin-top: var(--s-7); }
-@media (min-width: 700px) { .item { grid-template-columns: var(--desig) minmax(0, 1fr); column-gap: var(--s-6); } }
-.desig { margin-bottom: var(--s-4); }
-.desig h2 { font-size: 1rem; font-weight: 700; line-height: 1.25; }
-.desig p { font-family: var(--mono); font-size: var(--fs-meta); color: var(--grey-2); margin-top: var(--s-1); }
+@media (min-width: 700px) { .item { grid-template-columns: var(--designation) minmax(0, 1fr); column-gap: var(--s-6); } }
+.designation { margin-bottom: var(--s-4); }
+.designation h2 { font-size: 1rem; font-weight: 700; line-height: 1.25; }
+.designation p { font-family: var(--mono); font-size: var(--fs-meta); color: var(--grey-2); margin-top: var(--s-1); }
 
 .sheet { border-bottom: 2px solid var(--ink); }
 .sheet .wrap { padding-block: var(--s-3); }
 .sheet dl { display: grid; gap: var(--s-2) var(--s-5); font-size: .875rem; line-height: 1.45; }
-@media (min-width: 700px) { .sheet dl { grid-template-columns: var(--desig) 1fr 1fr 1fr; column-gap: var(--s-6); } }
+@media (min-width: 700px) { .sheet dl { grid-template-columns: var(--designation) 1fr 1fr 1fr; column-gap: var(--s-6); } }
 .sheet dt { font-variant-caps: all-small-caps; letter-spacing: .08em; color: var(--grey-2); font-size: 1.05em; }
 .sheet dd { color: var(--grey); }
 .sheet .dir { font-family: var(--mono); color: var(--ink); font-weight: 700; }
@@ -130,14 +130,14 @@ a:active { color: var(--grey); }
 .theme:active { color: var(--grey); }
 
 .sheet .wrap { padding-block: var(--s-2); }
-@media (min-width: 700px) { .sheet dl { grid-template-columns: var(--desig) minmax(0, 1fr); } }
+@media (min-width: 700px) { .sheet dl { grid-template-columns: var(--designation) minmax(0, 1fr); } }
 
 .rh { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand theme" "nav nav"; align-items: center; column-gap: var(--s-4); border-bottom: 1px solid var(--hair); }
 .rh .brand { grid-area: brand; }
 .rh .nav { grid-area: nav; border-top: 1px solid var(--hair-soft); }
 .rh .theme { grid-area: theme; margin-right: -13px; }
 @media (min-width: 700px) {
-  .rh { grid-template-columns: var(--desig) minmax(0, 1fr) auto; grid-template-areas: "brand nav theme"; column-gap: var(--s-6); }
+  .rh { grid-template-columns: var(--designation) minmax(0, 1fr) auto; grid-template-areas: "brand nav theme"; column-gap: var(--s-6); }
   .rh .nav { border-top: 0; }
 }
 .brand { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; font-family: var(--mono); font-weight: 700; font-size: 1.125rem; text-decoration: none; letter-spacing: .02em; justify-self: start; }
@@ -168,11 +168,11 @@ a:active { color: var(--grey); }
 .tb-meta dd { font-family: var(--mono); font-size: var(--fs-data); overflow-wrap: anywhere; }
 .tb-meta .by dd { font-family: var(--serif); font-size: .9375rem; }
 @media (min-width: 700px) {
-  .tb { grid-template-columns: calc(var(--desig) + var(--s-6) / 2 - 2px) minmax(0, 1fr); grid-template-areas: "mark title" "mark pos" "meta meta"; }
+  .tb { grid-template-columns: calc(var(--designation) + var(--s-6) / 2 - 2px) minmax(0, 1fr); grid-template-areas: "mark title" "mark pos" "meta meta"; }
   .tb-mark { padding: var(--s-3); }
   .tb-title, .tb-pos { padding-left: calc(var(--s-6) / 2); }
   .tb-pos { border-top-color: var(--hair-soft); }
-  .tb-meta { grid-template-columns: calc(var(--desig) + var(--s-6) / 2 - 2px) repeat(3, minmax(0, 1fr)); }
+  .tb-meta { grid-template-columns: calc(var(--designation) + var(--s-6) / 2 - 2px) repeat(3, minmax(0, 1fr)); }
   .tb-meta dd { white-space: nowrap; overflow-wrap: normal; }
   .tb-meta .by dd { white-space: normal; }
   .tb-meta div, .tb-meta div:nth-child(3), .tb-meta .by { border-bottom: 0; border-right: 1px solid var(--hair); }
@@ -218,34 +218,34 @@ a:active { color: var(--grey); }
 /* The drawing (signature). It takes the designation column too; the frame
    is a drafting sheet border, the title block closes it. */
 .drawing { margin-top: var(--s-5); }
-@media (min-width: 700px) { .drawing { margin-left: calc(-1 * var(--desig) - var(--s-6)); } }
+@media (min-width: 700px) { .drawing { margin-left: calc(-1 * var(--designation) - var(--s-6)); } }
 .frame { border: 1px solid var(--hair); background: var(--bg); }
 .frame svg { display: block; width: 100%; height: auto; }
 .frame .narrow { display: block; }
 .frame .wide { display: none; }
 @media (min-width: 620px) { .frame .narrow { display: none; } .frame .wide { display: block; } }
-.cartouche { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--hair); font-size: var(--fs-meta); }
-@media (min-width: 620px) { .cartouche { grid-template-columns: 1.4fr 2fr 1fr 1fr; } }
-.cartouche div { padding: var(--s-1) var(--s-2) var(--s-2); border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair-soft); min-width: 0; }
-.cartouche div:nth-child(2n) { border-right: 0; }
-.cartouche .ratio-cell { grid-column: 1 / -1; border-right: 0; order: -1; }
-.cartouche div:last-child { grid-column: 1 / -1; border-bottom: 0; }
+.title-block { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--hair); font-size: var(--fs-meta); }
+@media (min-width: 620px) { .title-block { grid-template-columns: 1.4fr 2fr 1fr 1fr; } }
+.title-block div { padding: var(--s-1) var(--s-2) var(--s-2); border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair-soft); min-width: 0; }
+.title-block div:nth-child(2n) { border-right: 0; }
+.title-block .ratio-cell { grid-column: 1 / -1; border-right: 0; order: -1; }
+.title-block div:last-child { grid-column: 1 / -1; border-bottom: 0; }
 @media (min-width: 620px) {
-  .cartouche div { border-bottom: 0; }
-  .cartouche div:nth-child(2n) { border-right: 1px solid var(--hair); }
-  .cartouche div:last-child { border-right: 0; }
-  .cartouche .ratio-cell { grid-column: auto; order: 0; border-right: 1px solid var(--hair); }
-  .cartouche div:last-child { grid-column: auto; }
+  .title-block div { border-bottom: 0; }
+  .title-block div:nth-child(2n) { border-right: 1px solid var(--hair); }
+  .title-block div:last-child { border-right: 0; }
+  .title-block .ratio-cell { grid-column: auto; order: 0; border-right: 1px solid var(--hair); }
+  .title-block div:last-child { grid-column: auto; }
 }
-.cartouche dt { font-variant-caps: all-small-caps; letter-spacing: .08em; color: var(--grey-2); font-size: .8125rem; }
-.cartouche dd { font-family: var(--mono); font-size: var(--fs-data); color: var(--ink); overflow-wrap: anywhere; }
-.cartouche .title dd { font-family: var(--serif); font-weight: 600; font-size: .9375rem; }
-.cartouche .ratio-cell dd { font-family: var(--serif); font-size: .9375rem; }
-.cartouche .ratio-cell b { font-family: var(--mono); font-weight: 700; }
+.title-block dt { font-variant-caps: all-small-caps; letter-spacing: .08em; color: var(--grey-2); font-size: .8125rem; }
+.title-block dd { font-family: var(--mono); font-size: var(--fs-data); color: var(--ink); overflow-wrap: anywhere; }
+.title-block .title dd { font-family: var(--serif); font-weight: 600; font-size: .9375rem; }
+.title-block .ratio-cell dd { font-family: var(--serif); font-size: .9375rem; }
+.title-block .ratio-cell b { font-family: var(--mono); font-weight: 700; }
 
 /* Under the drawing: the margin note (tolerance) beside "Comment lire". */
 .read { display: grid; gap: var(--s-3); margin-top: var(--s-3); }
-@media (min-width: 700px) { .read { grid-template-columns: var(--desig) minmax(0, 1fr); column-gap: var(--s-6); } }
+@media (min-width: 700px) { .read { grid-template-columns: var(--designation) minmax(0, 1fr); column-gap: var(--s-6); } }
 .margin-note { font-size: .875rem; line-height: 1.45; color: var(--grey); border-left: 2px solid var(--hair-soft); padding-left: var(--s-2); }
 @media (min-width: 700px) { .margin-note { border-left: 0; padding-left: 0; text-align: right; } }
 .margin-note b { display: block; font-weight: 600; color: var(--ink); font-variant-caps: all-small-caps; letter-spacing: .06em; font-size: 1.05em; }
@@ -292,7 +292,7 @@ a:active { color: var(--grey); }
 /* Essay. Headings and furniture stay in the catalogue serif; running prose
    switches to Newsreader (A), set larger and looser for reading length. */
 .essay-head { display: grid; padding-top: var(--s-6); }
-@media (min-width: 700px) { .essay-head { grid-template-columns: var(--desig) minmax(0, 1fr); column-gap: var(--s-6); } }
+@media (min-width: 700px) { .essay-head { grid-template-columns: var(--designation) minmax(0, 1fr); column-gap: var(--s-6); } }
 .essay-head .kick { font-family: var(--mono); font-size: var(--fs-meta); color: var(--grey-2); padding-top: .8rem; }
 .essay-head .kick a { color: inherit; }
 .essay-head h1 { font-size: var(--fs-h1); font-weight: 600; line-height: 1.02; letter-spacing: -.025em; font-variation-settings: "opsz" 60; }
@@ -399,7 +399,7 @@ a:active { color: var(--grey); }
   </section>
 
   <section class="item" aria-labelledby="h-band">
-    <div class="desig"><h2 id="h-band">Register</h2><p>predictions, as of 2026-12-04</p></div>
+    <div class="designation"><h2 id="h-band">Register</h2><p>predictions, as of 2026-12-04</p></div>
     <div>
       <table class="spec">
         <caption class="vh">Prediction register, with the standard of proof of each value</caption>
@@ -412,12 +412,12 @@ a:active { color: var(--grey); }
           <tr><th scope="row">sealed</th><td class="ev"><span class="src">counted (JSON)</span></td><td class="v">3</td></tr>
         </tbody>
       </table>
-      <p class="after"><a href="../predictions.html">The register</a><a href="../donnees/registre.json">JSON</a></p>
+      <p class="after"><a href="../predictions.html">The register</a><a href="../data/register.json">JSON</a></p>
     </div>
   </section>
 
   <section class="item" aria-labelledby="h-finding">
-    <div class="desig"><h2 id="h-finding">Latest finding</h2><p>woro, README of 2026-11-26, Cloudflare bot wall</p></div>
+    <div class="designation"><h2 id="h-finding">Latest finding</h2><p>woro, README of 2026-11-26, Cloudflare bot wall</p></div>
     <article aria-labelledby="h-claim">
       <div class="measure-top">
         <div class="ratio-block">
@@ -428,7 +428,7 @@ a:active { color: var(--grey); }
         <div>
           <p class="claim" id="h-claim"><span class="vh">Measured. Thirty-eight times more content. </span>Same browser profile, same IP, same page: with no window, the challenge returns <span class="m">284</span> <span class="u">char.</span> With a real window, <span class="m">10,791</span> <span class="u">char.</span></p>
           <p class="src">The wall only opens for a browser that looks like a browser. The desk’s own measurement, logged in the woro README on 26 Nov 2026; no run file is published for this figure.</p>
-          <p class="links"><a href="#essai">Read the essay</a><a href="#essai">The protocol</a></p>
+          <p class="links"><a href="#essay">Read the essay</a><a href="#essay">The protocol</a></p>
         </div>
       </div>
 
@@ -516,7 +516,7 @@ a:active { color: var(--grey); }
             <text x="276" y="306" font-size="12.5" text-anchor="middle"><tspan class="mono" font-weight="700">10,791</tspan> characters</text>
             <text class="g" x="10" y="336" font-size="12">Both bars share one scale.</text>
           </svg>
-          <dl class="cartouche">
+          <dl class="title-block">
             <div class="title"><dt>Designation</dt><dd>The Cloudflare bot wall</dd></div>
             <div class="ratio-cell"><dt>Ratio</dt><dd><b>×38</b> = 38 times more readable content</dd></div>
             <div><dt>Source</dt><dd>woro README</dd></div>
@@ -532,7 +532,7 @@ a:active { color: var(--grey); }
   </section>
 
   <section class="item" aria-labelledby="h-index">
-    <div class="desig"><h2 id="h-index">Index</h2><p>instruments, writing</p></div>
+    <div class="designation"><h2 id="h-index">Index</h2><p>instruments, writing</p></div>
     <div class="cols">
       <div>
         <h3>Instruments <a href="../instruments.html">All instruments</a></h3>
@@ -546,7 +546,7 @@ a:active { color: var(--grey); }
       <div>
         <h3>Writing <a href="../writing.html">All writing</a></h3>
         <ol>
-          <li class="line"><time class="date" datetime="2026-12-04">2026-12-04</time><span class="q">essay, 5 <span class="u">min</span></span><a class="t" href="#essai">A click costs 68,000 tokens</a><span class="d">An agent that clicks pays on every visit what a script pays once.</span></li>
+          <li class="line"><time class="date" datetime="2026-12-04">2026-12-04</time><span class="q">essay, 5 <span class="u">min</span></span><a class="t" href="#essay">A click costs 68,000 tokens</a><span class="d">An agent that clicks pays on every visit what a script pays once.</span></li>
           <li class="line planned"><time class="date" datetime="2027-01">2027-01</time><span class="q">run, forthcoming</span><span class="t">The four shopping assistants benchmark</span><span class="d">ShopDuck’s “20% cheaper”, checked on 20 identical products. Settles P12.</span></li>
         </ol>
       </div>
@@ -554,7 +554,7 @@ a:active { color: var(--grey); }
   </section>
 
   <section class="item sub" aria-labelledby="h-sub">
-    <div class="desig"><h2>Subscribe</h2><p>one email per publication</p></div>
+    <div class="designation"><h2>Subscribe</h2><p>one email per publication</p></div>
     <div>
       <h3 id="h-sub">Get every measurement and every verdict</h3>
       <p class="form-lead">One email per publication, nothing else. The P12 verdict goes out on the deadline, held or missed.</p>
@@ -573,7 +573,7 @@ a:active { color: var(--grey); }
 
   <p class="endsheet" role="separator" aria-label="End of the home page, start of the essay excerpt"><span>sheet 2: essay, excerpt</span><span>x-rain, Writing</span></p>
 
-  <article id="essai" aria-labelledby="h-essay">
+  <article id="essay" aria-labelledby="h-essay">
     <header class="essay-head">
       <p class="kick"><a href="../writing.html">Writing</a>, essay, doctrine</p>
       <div>
@@ -581,7 +581,7 @@ a:active { color: var(--grey); }
         <dl class="data">
           <div><dt>Date</dt><dd>2026-12-04</dd></div>
           <div><dt>Protocol</dt><dd>Turnstile</dd></div>
-          <div><dt>Run</dt><dd><a href="../donnees/runs/fatou-2026-11-24/results.jsonl">fatou, JSONL</a></dd></div>
+          <div><dt>Run</dt><dd><a href="../data/runs/fatou-2026-11-24/results.jsonl">fatou, JSONL</a></dd></div>
           <div><dt>License</dt><dd>CC BY 4.0</dd></div>
           <div><dt>Reading</dt><dd>5 <span class="u">min</span></dd></div>
         </dl>
@@ -590,7 +590,7 @@ a:active { color: var(--grey); }
     </header>
 
     <section class="item" aria-labelledby="h-lede">
-      <div class="desig"><h2 id="h-lede">Definition</h2><p>rediscovery cost</p></div>
+      <div class="designation"><h2 id="h-lede">Definition</h2><p>rediscovery cost</p></div>
       <div class="prose">
         <p>I call <b>rediscovery cost</b> what an agent pays on every visit to understand a site it has already understood. It is measured in tokens burned before the first useful click: read the page, guess the selectors, try, fail, try again. A script pays that cost once, when it is written, then zero on every run.</p>
         <h3>Two measurements, two sources</h3>
@@ -599,7 +599,7 @@ a:active { color: var(--grey); }
     </section>
 
     <section class="item" aria-labelledby="h-fig">
-      <div class="desig"><h2 id="h-fig">Figure 1</h2><p>two gaps, two standards</p></div>
+      <div class="designation"><h2 id="h-fig">Figure 1</h2><p>two gaps, two standards</p></div>
       <figure class="fig" aria-labelledby="fig1-cap">
         <div class="fig-panels">
           <div>
@@ -645,12 +645,12 @@ a:active { color: var(--grey); }
     </section>
 
     <section class="item verdict" aria-labelledby="h-verdict">
-      <div class="desig"><h2 id="h-verdict">Verdict</h2></div>
+      <div class="designation"><h2 id="h-verdict">Verdict</h2></div>
       <p>Do it your way. But if you have to cross the same site more than three times, freeze the path in a script, and watch it: a dead script gives no warning.</p>
     </section>
 
     <section class="item cite" id="cite" aria-labelledby="h-cite">
-      <div class="desig"><h2 id="h-cite">Citation</h2></div>
+      <div class="designation"><h2 id="h-cite">Citation</h2></div>
       <div>
         <pre id="cite-d">x-rain, “A click costs 68,000 tokens”, 4 Dec 2026, https://h0rowitz.github.io/essay.html, CC BY 4.0.</pre>
         <div class="row"><button class="btn btn--text" type="button" data-copy="cite-d" hidden>copy</button></div>
@@ -658,7 +658,7 @@ a:active { color: var(--grey); }
           <li>reduck.ai: LinkedIn benchmark, self-declared, accessed 2026-12-04</li>
           <li>woro, README (private repo, on request): Turnstile measurements, identical profile and IP, 2026-11-26</li>
           <li>Visa study, 2026-11: 43% failures</li>
-          <li><a href="../donnees/runs/fatou-2026-11-24/results.jsonl">run fatou</a>, 2026-11-24: 6 passes, raw results in JSONL</li>
+          <li><a href="../data/runs/fatou-2026-11-24/results.jsonl">run fatou</a>, 2026-11-24: 6 passes, raw results in JSONL</li>
         </ul>
       </div>
     </section>
@@ -673,7 +673,7 @@ a:active { color: var(--grey); }
     </div>
     <nav aria-label="Machine layer"><ul>
       <li><a href="../llms.txt">llms.txt</a></li>
-      <li><a href="../donnees/registre.json">registre.json</a></li>
+      <li><a href="../data/register.json">register.json</a></li>
       <li><a href="#cite">cite</a></li>
     </ul></nav>
   </div>

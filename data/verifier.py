@@ -1,11 +1,11 @@
 """Recompute the sha256 of a register entry. Python 3 stdlib only.
 
     python3 verifier.py predictions-wave1.md P5 P10 P11
-    python3 verifier.py registre.json
+    python3 verifier.py register.json
 
 The first form reads the markdown register (public for an entry once it is
 revealed) and prints one "ID sha256" line per entry. The second recomputes
-every public entry of registre.json from its own fields and checks each
+every public entry of register.json from its own fields and checks each
 against its published sha256.
 
 What is hashed, exactly:

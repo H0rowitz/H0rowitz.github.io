@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=B612+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
-<link rel="stylesheet" href="styles.css?v=c88e68eb">
+<link rel="stylesheet" href="styles.css?v=85909038">
 <script src="site.js?v=25654822" defer></script>
 <script type="application/ld+json">
 {
@@ -70,24 +70,24 @@
         <legend class="meta">Filter by type</legend>
         <input type="radio" name="f" id="f-all" checked><label for="f-all">All<span class="count">6</span></label>
         <input type="radio" name="f" id="f-pub"><label for="f-pub">Published<span class="count">2</span></label>
-        <input type="radio" name="f" id="f-essai"><label for="f-essai">Essays<span class="count">3</span></label>
+        <input type="radio" name="f" id="f-essay"><label for="f-essay">Essays<span class="count">3</span></label>
         <input type="radio" name="f" id="f-run"><label for="f-run">Runs<span class="count">2</span></label>
-        <input type="radio" name="f" id="f-cas"><label for="f-cas">Cases<span class="count">1</span></label>
+        <input type="radio" name="f" id="f-case"><label for="f-case">Cases<span class="count">1</span></label>
       </fieldset>
 
       <ol class="entries" role="list">
-        <li class="entry" data-type="essai" data-state="published">
+        <li class="entry" data-type="essay" data-state="published">
           <time datetime="2026-12-04">2026-12-04</time>
-          <span class="chip chip--essai">essay</span>
+          <span class="chip chip--essay">essay</span>
           <div class="entry__body">
             <p class="entry__title"><a href="design-slop.html">Your site looks like Claude</a></p>
             <p class="entry__hook">A generated site is the most likely sample of a distribution. Before you touch a pixel, pick the reference class.</p>
           </div>
           <span class="entry__time">4 min</span>
         </li>
-        <li class="entry" data-type="essai" data-state="published">
+        <li class="entry" data-type="essay" data-state="published">
           <time datetime="2026-12-04">2026-12-04</time>
-          <span class="chip chip--essai">essay</span>
+          <span class="chip chip--essay">essay</span>
           <div class="entry__body">
             <p class="entry__title"><a href="essay.html">A click costs 68,000 tokens</a></p>
             <p class="entry__hook">An agent that clicks pays again on every visit what a script pays once. For a repeated measurement, the script is a condition of validity.</p>
@@ -103,12 +103,12 @@
           </div>
           <span class="entry__time">forthcoming</span>
         </li>
-        <li class="entry entry--planned" data-type="cas" data-state="planned">
+        <li class="entry entry--planned" data-type="case" data-state="planned">
           <time class="date" datetime="2027-02">2027-02</time>
-          <span class="chip chip--cas">case</span>
+          <span class="chip chip--case">case</span>
           <div class="entry__body">
             <p class="entry__title">The fatou case: the segment that could not buy</p>
-            <p class="entry__hook">Eleven steps of wandering, one mechanical cause: no amount and term pair in the catalogue fit the budget. Raw results already published: <a href="donnees/runs/fatou-2026-11-24/results.jsonl">run of <time datetime="2026-11-24">2026-11-24</time>, JSONL</a>.</p>
+            <p class="entry__hook">Eleven steps of wandering, one mechanical cause: no amount and term pair in the catalogue fit the budget. Raw results already published: <a href="data/runs/fatou-2026-11-24/results.jsonl">run of <time datetime="2026-11-24">2026-11-24</time>, JSONL</a>.</p>
           </div>
           <span class="entry__time">forthcoming</span>
         </li>
@@ -121,9 +121,9 @@
           </div>
           <span class="entry__time">forthcoming</span>
         </li>
-        <li class="entry entry--planned" data-type="essai" data-state="planned">
+        <li class="entry entry--planned" data-type="essay" data-state="planned">
           <time class="date" datetime="2027-04">2027-04</time>
-          <span class="chip chip--essai">essay</span>
+          <span class="chip chip--essay">essay</span>
           <div class="entry__body">
             <p class="entry__title">The zone is card first: why the agent rail does not exist there</p>
             <p class="entry__hook">Wave, Orange Money, MoMo: no agent token. What <a href="predictions.html#P8">P8</a> bets, and why nobody is building.</p>
@@ -137,8 +137,8 @@
   <section class="block block--tight" aria-labelledby="h-cite">
     <h2 class="rail" id="h-cite"><b>02</b>Cite</h2>
     <div class="cite">
-      <div class="cite__row"><b>Cite this index</b><button class="btn btn--ghost" type="button" data-copy="cite-ecrits" hidden>copy</button></div>
-      <pre id="cite-ecrits">x-rain, “Writing”, as of 4 Dec 2026, https://h0rowitz.github.io/writing.html, CC BY 4.0.</pre>
+      <div class="cite__row"><b>Cite this index</b><button class="btn btn--ghost" type="button" data-copy="cite-writing" hidden>copy</button></div>
+      <pre id="cite-writing">x-rain, “Writing”, as of 4 Dec 2026, https://h0rowitz.github.io/writing.html, CC BY 4.0.</pre>
     </div>
   </section>
 
@@ -147,7 +147,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <p>x-rain, independent analyst. Content CC BY 4.0. Updated <time datetime="2026-12-04">4 Dec 2026</time>. <a href="method.html#cite">Cite this page</a>.</p>
-    <nav aria-label="Data"><p class="data-links">Data: <a href="donnees/registre.json">the prediction register (JSON)</a>, <a href="llms.txt">the map for agents (llms.txt)</a></p></nav>
+    <nav aria-label="Data"><p class="data-links">Data: <a href="data/register.json">the prediction register (JSON)</a>, <a href="llms.txt">the map for agents (llms.txt)</a></p></nav>
   </div>
 </footer>
 </body>

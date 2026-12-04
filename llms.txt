@@ -16,9 +16,9 @@ All content is in English. Figures are dated; data dates are in ISO 8601. Cite w
 
 ## Raw data
 
-- [registre.json](https://h0rowitz.github.io/donnees/registre.json): the prediction register, verbatim text of the source register; every entry carries its sha256; sealed entries carry only the hash, their dates and their status, no text
-- [verifier.py](https://h0rowitz.github.io/donnees/verifier.py): recomputes the register hashes (Python 3, standard library); the hash spec is in its docstring
-- [fatou run, 2026-11-24](https://h0rowitz.github.io/donnees/runs/fatou-2026-11-24/results.jsonl): 6 passes of a woro run on an anonymised credit marketplace, one JSON line per pass
+- [register.json](https://h0rowitz.github.io/data/register.json): the prediction register, verbatim text of the source register; every entry carries its sha256; sealed entries carry only the hash, their dates and their status, no text
+- [verifier.py](https://h0rowitz.github.io/data/verifier.py): recomputes the register hashes (Python 3, standard library); the hash spec is in its docstring
+- [fatou run, 2026-11-24](https://h0rowitz.github.io/data/runs/fatou-2026-11-24/results.jsonl): 6 passes of a woro run on an anonymised credit marketplace, one JSON line per pass
 
 ## Optional
 

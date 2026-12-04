@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=B612+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
-<link rel="stylesheet" href="styles.css?v=c88e68eb">
+<link rel="stylesheet" href="styles.css?v=85909038">
 <script src="site.js?v=25654822" defer></script>
 <script type="application/ld+json">
 {
@@ -57,10 +57,10 @@
     <h1 class="title visually-hidden">Method</h1>
   </header>
 
-  <section class="contradict" id="contradict" aria-labelledby="h-contra">
+  <section class="contradiction" id="contradiction" aria-labelledby="h-contra">
     <p class="kicker"><b>Before anything else</b></p>
     <h2 class="title" id="h-contra">How to contradict me</h2>
-    <p class="contradict__lead">Everything is dated, so everything can be attacked. Three routes, each published next to what it refutes, never in a footnote.</p>
+    <p class="contradiction__lead">Everything is dated, so everything can be attacked. Three routes, each published next to what it refutes, never in a footnote.</p>
     <ol>
       <li>
         <h3>A public re-run</h3>
@@ -144,7 +144,7 @@
     <div class="prose" id="verify-hash">
       <h3 class="h3">Check a hash</h3>
       <p><b>What is hashed.</b> For every entry, public or sealed: <code>ID|YYYY-MM-DD|prediction|condition|deadline</code>. The last three fields are the cells of the source register, word for word, without the padding spaces. The registration date is ISO 8601; dates inside the cells stay as written in English (<code>31 Dec 2027</code>). Unicode NFC normalisation and nothing else: symbols and quotes are kept as they are. UTF-8, <code>|</code> separator, no trailing newline, sha256 in hexadecimal.</p>
-      <p><b>Check.</b> <code>python3 verifier.py registre.json</code> recomputes the nine public entries with the <a href="donnees/verifier.py">verification script</a> (Python 3, standard library) and the <a href="donnees/registre.json">register as JSON</a>. At reveal, <code>python3 verifier.py predictions-wave1.md P5</code> recomputes a sealed entry from the source register.</p>
+      <p><b>Check.</b> <code>python3 verifier.py register.json</code> recomputes the nine public entries with the <a href="data/verifier.py">verification script</a> (Python 3, standard library) and the <a href="data/register.json">register as JSON</a>. At reveal, <code>python3 verifier.py predictions-wave1.md P5</code> recomputes a sealed entry from the source register.</p>
       <p><b>Translation.</b> The register was written in French and translated to English on <time datetime="2026-12-04">4 Dec 2026</time>, before any deadline, with no change of meaning, date or condition. The hashes shown since then are those of the English cells. The French hashes published until that day stay valid commitments: the French source is kept unchanged and private, and at reveal <code>python3 verifier.py predictions-wave1.fr.md P5</code> recomputes them, so you can check both texts against both hashes. Each entry of the JSON lists its French hash under <code>superseded_sha256</code>. Sealed entries:</p>
       <table class="data">
         <caption class="meta">Sealed entries, hash of the French text (published until 2026-12-04) and of the English text (from 2026-12-04).</caption>
@@ -175,7 +175,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <p>x-rain, independent analyst. Content CC BY 4.0. Updated <time datetime="2026-12-04">4 Dec 2026</time>. <a href="method.html#cite">Cite this page</a>.</p>
-    <nav aria-label="Data"><p class="data-links">Data: <a href="donnees/registre.json">the prediction register (JSON)</a>, <a href="llms.txt">the map for agents (llms.txt)</a></p></nav>
+    <nav aria-label="Data"><p class="data-links">Data: <a href="data/register.json">the prediction register (JSON)</a>, <a href="llms.txt">the map for agents (llms.txt)</a></p></nav>
   </div>
 </footer>
 </body>

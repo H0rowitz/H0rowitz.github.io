@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=B612+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
-<link rel="stylesheet" href="styles.css?v=c88e68eb">
+<link rel="stylesheet" href="styles.css?v=85909038">
 <script src="site.js?v=25654822" defer></script>
 <script type="application/ld+json">
 {
@@ -31,7 +31,7 @@
   "isPartOf": { "@id": "https://h0rowitz.github.io/#site" },
   "isBasedOn": [
     { "@type": "CreativeWork", "name": "woro, README: opening a page behind Cloudflare (Turnstile measurement)", "dateModified": "2026-11-26" },
-    { "@type": "Dataset", "name": "woro run fatou, 2026-11-24: 6 passes, anonymised marketplace", "url": "https://h0rowitz.github.io/donnees/runs/fatou-2026-11-24/results.jsonl", "encodingFormat": "application/jsonl", "temporalCoverage": "2026-11-24" },
+    { "@type": "Dataset", "name": "woro run fatou, 2026-11-24: 6 passes, anonymised marketplace", "url": "https://h0rowitz.github.io/data/runs/fatou-2026-11-24/results.jsonl", "encodingFormat": "application/jsonl", "temporalCoverage": "2026-11-24" },
     { "@type": "WebPage", "name": "Reduck, LinkedIn benchmark (self-declared)", "url": "https://reduck.ai" }
   ],
   "abstract": "An agent that clicks pays the rediscovery cost again on every visit. For a repeated task, the script is the only form that does not pay it again; for a repeated measurement, it is a condition of validity."
@@ -67,7 +67,7 @@
     <h1 class="title" id="h-essay">A click costs 68,000 tokens</h1>
     <p class="spec">
       <a href="#protocol">protocol <b>Turnstile</b></a>
-      <a href="donnees/runs/fatou-2026-11-24/results.jsonl">run <b>fatou</b> → JSONL</a>
+      <a href="data/runs/fatou-2026-11-24/results.jsonl">run <b>fatou</b> → JSONL</a>
       <span>license <b>CC BY 4.0</b></span>
       <span>reading <b>5 min</b></span>
       <a href="#cite">cite</a>
@@ -88,7 +88,7 @@
         <div>
           <div class="panel-h">
             <h3>A: tokens for one LinkedIn search<span>Reduck's figures, in tokens</span></h3>
-            <span class="tampon tampon--non tampon--sm">Not measured<small>self-declared</small></span>
+            <span class="stamp stamp--unmeasured stamp--sm">Not measured<small>self-declared</small></span>
           </div>
           <svg class="dw" viewBox="0 0 320 124" role="img" aria-label="Not measured, figures announced by Reduck. Browsing agent: 68,400 tokens. Agent running a script: 9,800 tokens. About 7 to 1.">
               <line class="ext" x1="10" y1="6" x2="10" y2="114"/>
@@ -104,7 +104,7 @@
         <div>
           <div class="panel-h">
             <h3>B: text returned by the Turnstile challenge<span>my own measurement, in characters</span></h3>
-            <span class="tampon tampon--mesure tampon--sm">Measured<small>woro</small></span>
+            <span class="stamp stamp--measured stamp--sm">Measured<small>woro</small></span>
           </div>
           <svg class="dw" viewBox="0 0 320 124" role="img" aria-label="Measured. No window, the wall: 284 characters, break. With window, the content: 10,791 characters. 38 times more.">
               <line class="ext" x1="10" y1="6" x2="10" y2="114"/>
@@ -146,7 +146,7 @@
     <h2><span class="n">3</span>What it changes when you measure</h2>
     <p>If every edition of the Barometer relearned the sites, two things would mix in the diff: what the site changed, and what the agent changed its mind about. The script separates the two. Same path, same order, same steps: the only variable left is the site. A script does not make the measurement faster; it makes it comparable.</p>
     <p>That is why the fleet runs on per-site scripts and not on free agents. The 43% failure rate of Visa's <time datetime="2026-11">November 2026</time> test measures agents that are discovering. The Barometer has to measure sites that block. Two questions, two instruments.</p>
-    <p>And that is why a single run proves nothing: <a href="donnees/runs/fatou-2026-11-24/results.jsonl">six passes on a credit marketplace</a>, on <time datetime="2026-11-24">24 Nov 2026</time>, showed that a whole segment could not buy, eleven steps of wandering until it gave up, for one mechanical reason: no amount and term pair in the catalogue fit its budget. An agent that clicks could have found the same dead end; it could not have guaranteed the dead end was the same the following month. The script can.</p>
+    <p>And that is why a single run proves nothing: <a href="data/runs/fatou-2026-11-24/results.jsonl">six passes on a credit marketplace</a>, on <time datetime="2026-11-24">24 Nov 2026</time>, showed that a whole segment could not buy, eleven steps of wandering until it gave up, for one mechanical reason: no amount and term pair in the catalogue fit its budget. An agent that clicks could have found the same dead end; it could not have guaranteed the dead end was the same the following month. The script can.</p>
 
     <h2><span class="n">Cost</span>What I pay</h2>
     <p>Writing one script per site, repairing it when it breaks, checking that the repair broke nothing elsewhere. Fifty sites, fifty paths to maintain. Maintaining a corpus of scripts is a trade, not a chore. That is also why the quality of the scripts, more than the tool, is what sells.</p>
@@ -244,7 +244,7 @@
           <text x="271" y="306" font-size="13.5" text-anchor="middle"><tspan class="mono grp" font-weight="700">10<tspan class="sep">,</tspan>791</tspan> characters</text>
           <text class="g" x="10" y="336" font-size="13">Both bars are on the same scale.</text>
         </svg>
-        <dl class="cartouche">
+        <dl class="title-block">
           <div class="title-cell"><dt>Title</dt><dd>Cloudflare's bot wall</dd></div>
           <div class="ratio-cell"><dt>Ratio</dt><dd><b>×38</b> = 38 times more readable content</dd></div>
           <div><dt>Source</dt><dd>woro README</dd></div>
@@ -268,13 +268,13 @@
   </section>
 
   <section class="cite" id="cite" aria-labelledby="h-cite">
-    <div class="cite__row"><h2 class="kicker" id="h-cite">Citation</h2><button class="btn btn--ghost" type="button" data-copy="cite-essai" hidden>copy</button></div>
-    <pre id="cite-essai">x-rain, “A click costs 68,000 tokens”, 4 Dec 2026, https://h0rowitz.github.io/essay.html, CC BY 4.0.</pre>
+    <div class="cite__row"><h2 class="kicker" id="h-cite">Citation</h2><button class="btn btn--ghost" type="button" data-copy="cite-essay" hidden>copy</button></div>
+    <pre id="cite-essay">x-rain, “A click costs 68,000 tokens”, 4 Dec 2026, https://h0rowitz.github.io/essay.html, CC BY 4.0.</pre>
     <ul class="sources">
       <li>reduck.ai: LinkedIn benchmark, self-declared, accessed <time datetime="2026-12-04">2026-12-04</time></li>
       <li>woro, README (private repository, on request)<!-- PLACEHOLDER:woro-public -->: Turnstile measurements, same profile and IP, <time datetime="2026-11-26">2026-11-26</time></li>
       <li>Visa study, <time datetime="2026-11">2026-11</time>: 43% failures</li>
-      <li><a href="donnees/runs/fatou-2026-11-24/results.jsonl">fatou run</a>, <time datetime="2026-11-24">2026-11-24</time>: 6 passes, raw results in JSONL, anonymised marketplace</li>
+      <li><a href="data/runs/fatou-2026-11-24/results.jsonl">fatou run</a>, <time datetime="2026-11-24">2026-11-24</time>: 6 passes, raw results in JSONL, anonymised marketplace</li>
     </ul>
   </section>
 
@@ -289,11 +289,11 @@
     <form action="https://github.com/H0rowitz/H0rowitz.github.io/issues/new" method="get" target="_blank" data-subscribe>
       <input type="hidden" name="title" value="Subscription">
       <div class="field">
-        <label for="email-essai">Email address</label>
-        <input id="email-essai" name="body" type="email" required autocomplete="email" inputmode="email" placeholder="name@domain.com" aria-describedby="email-essai-hint">
+        <label for="email-essay">Email address</label>
+        <input id="email-essay" name="body" type="email" required autocomplete="email" inputmode="email" placeholder="name@domain.com" aria-describedby="email-essay-hint">
         <button class="btn" type="submit">Subscribe</button>
-        <p class="hint" id="email-essai-hint">Subscribing opens a GitHub issue in a new tab, public, address included; emails start once I have an email setup.</p>
-        <p class="error" id="email-essai-err">Incomplete address: the @ or the domain is missing.</p>
+        <p class="hint" id="email-essay-hint">Subscribing opens a GitHub issue in a new tab, public, address included; emails start once I have an email setup.</p>
+        <p class="error" id="email-essay-err">Incomplete address: the @ or the domain is missing.</p>
       </div>
     </form>
   </section>
@@ -306,7 +306,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <p>x-rain, independent analyst. Content CC BY 4.0. Published <time datetime="2026-12-04">4 Dec 2026</time>. <a href="method.html#cite">Cite this page</a>.</p>
-    <nav aria-label="Data"><p class="data-links">Data: <a href="donnees/registre.json">the prediction register (JSON)</a>, <a href="donnees/runs/fatou-2026-11-24/results.jsonl">the fatou run, raw data</a>, <a href="llms.txt">the map for agents (llms.txt)</a></p></nav>
+    <nav aria-label="Data"><p class="data-links">Data: <a href="data/register.json">the prediction register (JSON)</a>, <a href="data/runs/fatou-2026-11-24/results.jsonl">the fatou run, raw data</a>, <a href="llms.txt">the map for agents (llms.txt)</a></p></nav>
   </div>
 </footer>
 </body>
